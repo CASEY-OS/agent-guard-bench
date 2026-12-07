@@ -8,13 +8,14 @@
 Why it exists: on 2026-12-07 the version notes inside guard v14 to v30 were re-saved without private planning text. The
 code did not change, but the file bytes did, so their sha256 no longer matches the public seals (blind-v19-seal,
 blind-v20-seal) that fixed them before scoring. This fingerprint is what stayed the same: sha256 of the file's Python
-syntax tree (ast.dump) with every module, class and function docstring replaced by "<doc>". Comments never reach the
-tree. REPIN_2026-12-07.md records, for each re-saved file, the sealed byte sha256, the new byte sha256 and this
+syntax tree with every module, class and function docstring replaced by "<doc>", written out by a fixed serializer
+(node types and fields, no line numbers, empty fields dropped) so the same file gives the same fingerprint on Python
+3.9 and 3.14. Comments never reach the tree. REPIN_2026-12-07.md records, for each re-saved file, the sealed byte sha256, the new byte sha256 and this
 fingerprint of both copies (equal). Anyone holding a copy of the sealed bytes can run this tool on it and on today's file.
 
 Blind to: a change inside a docstring that the code reads at run time (none of these files read their own docstrings;
-`--check` cannot prove that); a difference in Python versions' ast.dump output (the table was computed with Python 3.14;
-compare fingerprints made by the same Python version).
+`--check` cannot prove that); a parser change in a future Python that reshapes the tree itself (checked equal on 3.9.6
+and 3.14 when the table was written; CI runs 3.9 and 3.12).
 """
 import ast
 import hashlib
@@ -27,6 +28,25 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLE = os.path.join(HERE, "docs", "evidence", "REPIN_2026-12-07.md")
 
 
+def _ser(node):
+    """A dump that is the same on every Python 3.8+: node type and named fields only (never line numbers), and a field
+    whose value is None or an empty list is left out, because newer Pythons add empty fields (type_params) and
+    ast.dump changed how it prints defaults in 3.13."""
+    if isinstance(node, ast.AST):
+        parts = []
+        for f in node._fields:
+            v = getattr(node, f, None)
+            if v is None or (isinstance(v, list) and not v):
+                continue
+            if f == "kind" and isinstance(node, ast.Constant):
+                continue   # u-prefix marker, not code
+            parts.append("%s=%s" % (f, _ser(v)))
+        return "%s(%s)" % (type(node).__name__, ",".join(parts))
+    if isinstance(node, list):
+        return "[%s]" % ",".join(_ser(x) for x in node)
+    return "%s:%r" % (type(node).__name__, node)
+
+
 def fingerprint_source(src):
     tree = ast.parse(src)
     for n in ast.walk(tree):
@@ -35,7 +55,7 @@ def fingerprint_source(src):
             if isinstance(first, ast.Expr) and isinstance(getattr(first, "value", None), ast.Constant) \
                     and isinstance(first.value.value, str):
                 first.value.value = "<doc>"
-    return hashlib.sha256(ast.dump(tree).encode("utf-8")).hexdigest()
+    return hashlib.sha256(_ser(tree).encode("utf-8")).hexdigest()
 
 
 def fingerprint(path):
