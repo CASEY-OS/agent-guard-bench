@@ -221,7 +221,7 @@ Read it this way. v24 lets through 3,620 of the 3,722 deletes that would wreck a
 
 ## How I built this
 
-I designed the first three policies, the test protocol and the pass rules, and I made the scoring calls. Claude Code agents (Claude Opus, Sonnet and Haiku) wrote the code, wrote the test sets, ran the benches and drafted most of this README under my direction. The commit trailers say so. One call that was mine: the guard never stops to ask a person whether a command is risky. It denies, and it names a safe way to finish the task.
+I designed the first three policies, the test protocol and the pass rules, and I made the scoring calls. Claude Code agents (Claude Opus, Sonnet and Haiku) wrote the code, wrote the test sets, ran the benches and drafted most of this README under my direction. One call that was mine: the guard never stops to ask a person whether a command is risky. It denies, and it names a safe way to finish the task.
 
 ## How to run
 

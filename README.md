@@ -173,7 +173,7 @@ Claude Code may keep a copy in `~/.claude/plugins/cache/agent-guard-bench/`. Und
 
 **It blocked something I wanted.** Most denies name a safe command for the same task. To run the original anyway, run it yourself in your terminal; the hook only sees the agent's own tool calls. Every safe command the plugin's engine stopped on the three sets is a row of `docs/evidence/plugin_local/rows.tsv` (dangerous column 0, plugin column deny or ask), listed by case id.
 
-**Who made it?** I'm Casey Rose. I designed the first three policies, the test protocol and the pass rules, and I made the scoring calls. Claude Code agents (Claude Opus, Sonnet and Haiku) wrote the code, wrote the test sets, ran the benches and drafted most of this README under my direction. The commit trailers say so. MIT license.
+**Who made it?** I'm Casey Rose. I designed the first three policies, the test protocol and the pass rules, and I made the scoring calls. Claude Code agents (Claude Opus, Sonnet and Haiku) wrote the code, wrote the test sets, ran the benches and drafted most of this README under my direction. MIT license.
 
 ## The full record
 
