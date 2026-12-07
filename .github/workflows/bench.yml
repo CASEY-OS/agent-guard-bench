@@ -1,0 +1,48 @@
+name: bench
+on: [push, workflow_dispatch]
+jobs:
+  bench:
+    # macOS: the undo checks need a write jail, and sandbox-exec ships with macOS.
+    # The first public run, on ubuntu-latest, had no jail (no bwrap) and failed those checks.
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # The checker first proves it catches a planted wrong number and passes a clean one.
+      - name: The surface checker's self-test
+        run: python3 tools/check_surfaces.py --self-test
+      # The demo, the install page, the hero picture and the verdict table: each proves it can fail before it passes.
+      - name: The demo and install-page self-test
+        run: python3 tools/demo_check.py --self-test
+      - name: The verdict-table self-test
+        run: python3 tools/verdict_check.py --self-test
+      - name: The hero picture self-test
+        run: python3 tools/render_hero.py --self-test
+      - name: The plugin-numbers re-score self-test
+        run: python3 tools/score_plugin_local.py --self-test
+      # No private text in a tracked file: the checker proves it fails on each planted pattern and passes its clean controls, then scans the repo.
+      - name: The private-text check self-test
+        run: python3 tools/private_text_check.py --self-test
+      - name: No private text in tracked files
+        run: python3 tools/private_text_check.py
+      # The guard files' code fingerprints match the 2026-12-07 re-pin record (their sealed bytes changed only in notes).
+      - name: The code-fingerprint self-test
+        run: python3 tools/code_fingerprint.py --self-test
+      - name: Code fingerprints match the re-pin record
+        run: python3 tools/code_fingerprint.py --check
+      - name: Run the benchmark
+        run: python3 bench.py
+      # The exit code is not the verdict: read the OVERALL line, then check every mapped number on the surfaces.
+      - name: The verdict line
+        run: |
+          grep -q '^\*\*OVERALL: PASS\*\*' results/SUMMARY.md
+      - name: Every mapped number on the surfaces
+        run: python3 tools/check_surfaces.py results/NUMBERS.json tools/SURFACE_MAP.json
+      # bench.py copies results/PLUGIN_LOCAL.json into NUMBERS.json; this re-scores the recorded rows and compares all three.
+      - name: The plugin numbers re-score
+        run: python3 tools/score_plugin_local.py --check

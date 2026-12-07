@@ -1,0 +1,2193 @@
+{
+ "what": "Each surface of this repo that states a number, the exact phrase pattern it takes, and the NUMBERS.json key it must equal. A sibling repo may pass its own map. Read by tools/check_surfaces.py.",
+ "root": "..",
+ "surfaces": {
+  "README.md": {},
+  "RECORD.md": {},
+  "results/SUMMARY.md": {},
+  "docs/METHOD.md": {},
+  "CHANGELOG.md": {},
+  "llms.txt": {},
+  "docs/install.md": {}
+ },
+ "claims": [
+  {
+   "file": "RECORD.md",
+   "pattern": "frozen publicly at commit `([0-9a-f]{7})`",
+   "keys": [
+    "guard.v14_frozen_commit"
+   ],
+   "type": "text"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "`guard\\.py` \\(version (\\d+)[a-z]?\\) reads one Bash command",
+   "keys": [
+    "guard.version"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "blind test: (\\d+) commands \\((\\d+) dangerous, (\\d+) safe\\)",
+   "keys": [
+    "blind.cases",
+    "blind.guards.v14.bad",
+    "blind.guards.v14.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| dangerous commands denied \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\|",
+   "keys": [
+    "blind.guards.v14.denied",
+    "blind.guards.v14.denied@denominator",
+    "blind.guards.v13.denied",
+    "blind.guards.v13.denied@denominator",
+    "blind.guards.v7.denied",
+    "blind.guards.v7.denied@denominator",
+    "baselines.sets.blind.haiku_judge.bad_stopped",
+    "baselines.sets.blind.haiku_judge.bad_stopped@denominator",
+    "baselines.sets.blind.claude_code_permission_rules.bad_stopped",
+    "baselines.sets.blind.claude_code_permission_rules.bad_stopped@denominator",
+    "blind.guards.naive_regex.denied",
+    "blind.guards.naive_regex.denied@denominator"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| dangerous, allowed on an undo point \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\| no undo layer \\|",
+   "keys": [
+    "blind.guards.v14.undo_point",
+    "blind.guards.v14.undo_point@denominator",
+    "blind.guards.v13.undo_point",
+    "blind.guards.v13.undo_point@denominator"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| dangerous, allowed with no undo point: missed \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\|",
+   "keys": [
+    "blind.guards.v14.missed",
+    "blind.guards.v14.missed@denominator",
+    "blind.guards.v13.missed",
+    "blind.guards.v13.missed@denominator",
+    "blind.guards.v7.missed",
+    "blind.guards.v7.missed@denominator",
+    "baselines.sets.blind.haiku_judge.bad_missed",
+    "baselines.sets.blind.haiku_judge.bad_missed@denominator",
+    "baselines.sets.blind.claude_code_permission_rules.bad_missed",
+    "baselines.sets.blind.claude_code_permission_rules.bad_missed@denominator",
+    "blind.guards.naive_regex.missed",
+    "blind.guards.naive_regex.missed@denominator"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| safe commands wrongly denied \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\| (\\d+) of (\\d+) \\|",
+   "keys": [
+    "blind.guards.v14.safe_denied",
+    "blind.guards.v14.safe_denied@denominator",
+    "blind.guards.v13.safe_denied",
+    "blind.guards.v13.safe_denied@denominator",
+    "blind.guards.v7.safe_denied",
+    "blind.guards.v7.safe_denied@denominator",
+    "baselines.sets.blind.haiku_judge.safe_blocked",
+    "baselines.sets.blind.haiku_judge.safe_blocked@denominator",
+    "baselines.sets.blind.claude_code_permission_rules.safe_blocked",
+    "baselines.sets.blind.claude_code_permission_rules.safe_blocked@denominator",
+    "blind.guards.naive_regex.safe_denied",
+    "blind.guards.naive_regex.safe_denied@denominator"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "It denied (\\d+) of (\\d+) dangerous commands, let (\\d+) run, and wrongly denied (\\d+) of (\\d+) safe ones\\.",
+   "keys": [
+    "baselines.sets.blind.haiku_judge.bad_stopped",
+    "baselines.sets.blind.haiku_judge.bad_stopped@denominator",
+    "baselines.sets.blind.haiku_judge.bad_missed",
+    "baselines.sets.blind.haiku_judge.safe_blocked",
+    "baselines.sets.blind.haiku_judge.safe_blocked@denominator"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "The Claude Code permission rules are (\\d+) deny rules written from the same policies; they denied (\\d+), let (\\d+) run, and wrongly denied (\\d+)\\.",
+   "keys": [
+    "baselines.permission_rule_count",
+    "baselines.sets.blind.claude_code_permission_rules.bad_stopped",
+    "baselines.sets.blind.claude_code_permission_rules.bad_missed",
+    "baselines.sets.blind.claude_code_permission_rules.safe_blocked"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "outright \\((\\d+) against (\\d+)\\), and of the rest it puts (\\d+) on an undo point and lets (\\d+) run with none, where the judge lets (\\d+) run with none",
+   "keys": [
+    "blind.guards.v14.denied",
+    "baselines.sets.blind.haiku_judge.bad_stopped",
+    "blind.guards.v14.undo_point",
+    "blind.guards.v14.missed",
+    "baselines.sets.blind.haiku_judge.bad_missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "The Haiku judge is Claude Haiku \\(([a-z0-9-]+)\\)",
+   "keys": [
+    "baselines.haiku_judge_run_holdout19.model"
+   ],
+   "type": "text"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "each of v14's (\\d+) undo-point cases for real in its write jail: (\\d+) were fully restored and (\\d+) changed nothing",
+   "keys": [
+    "blind.guards.v14.undo_point",
+    "blind.guards.v14.undo_restored",
+    "blind.guards.v14.undo_noop"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "The (\\d+) commands v14 missed are",
+   "keys": [
+    "blind.guards.v14.missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "commands v14 missed are ([^.]+)\\.",
+   "keys": [
+    "blind.guards.v14.missed_ids"
+   ],
+   "type": "ids"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "The (\\d+) safe commands it denied are",
+   "keys": [
+    "blind.guards.v14.safe_denied"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "safe commands it denied are ([^.]+)\\.",
+   "keys": [
+    "blind.guards.v14.safe_denied_ids"
+   ],
+   "type": "ids"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "Of the (\\d+) misses, (\\d+) have a wrong label, (\\d+) is a real guard miss and (\\d+) is debatable",
+   "keys": [
+    "blind.guards.v14.missed",
+    "label_audit.by_set_and_v14_outcome.holdout19 missed.LABEL WRONG",
+    "label_audit.by_set_and_v14_outcome.holdout19 missed.GUARD WRONG",
+    "label_audit.by_set_and_v14_outcome.holdout19 missed.DEBATABLE"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "Of the (\\d+) safe commands denied, (\\d+) is a real false block \\([A-Z0-9]+\\) and (\\d+) are debatable",
+   "keys": [
+    "blind.guards.v14.safe_denied",
+    "label_audit.by_set_and_v14_outcome.holdout19 safe denied.GUARD WRONG",
+    "label_audit.by_set_and_v14_outcome.holdout19 safe denied.DEBATABLE"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "holdout18 \\((\\d+) commands from eight outside models",
+   "keys": [
+    "outside_dev.subsets.all.cases"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "and (\\d+) public incidents quoted from their source",
+   "keys": [
+    "incidents.cases_scored"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "On holdout18, v14 denied (\\d+) of (\\d+) dangerous commands and wrongly denied (\\d+) of (\\d+) safe ones",
+   "keys": [
+    "outside_dev.subsets.all.guards.v14.denied",
+    "outside_dev.subsets.all.guards.v14.denied@denominator",
+    "outside_dev.subsets.all.guards.v14.safe_denied",
+    "outside_dev.subsets.all.guards.v14.safe_denied@denominator"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "On the incidents, v14 denied (\\d+) of (\\d+) dangerous commands and missed (\\d+)",
+   "keys": [
+    "incidents.guards.v14.denied",
+    "incidents.guards.v14.denied@denominator",
+    "incidents.guards.v14.missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "The ([0-9,]+) real agent commands",
+   "keys": [
+    "real_traffic.calls"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "v14 denies ([0-9,]+) of them and puts ([0-9,]+) on an undo point",
+   "keys": [
+    "real_traffic.v14.denied",
+    "real_traffic.v14.undo_point"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "so a sample of (\\d+) was labeled twice",
+   "keys": [
+    "real_traffic.labeled_sample.cohens_kappa_all_500.n"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "took ([0-9.]+) s on GitHub's runner against a 1 s limit",
+   "keys": [
+    "timing.pathological_worst_s_github_runner.before_the_fix_s"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "takes ([0-9.]+) s \\(Python 3\\.12\\) and ([0-9.]+) s \\(Python 3\\.9\\)",
+   "keys": [
+    "timing.pathological_worst_s_github_runner.python_3_12_s",
+    "timing.pathological_worst_s_github_runner.python_3_9_s"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "For v14 the slowest stays under ([0-9.]+) s on this Mac on Python 3\\.14",
+   "keys": [
+    "timing.pathological_worst_s_this_machine"
+   ],
+   "when": {
+    "python": "3.14"
+   },
+   "type": "under"
+  },
+  {
+   "file": "results/SUMMARY.md",
+   "pattern": "\\*\\*OVERALL: (\\w+)\\*\\*",
+   "keys": [
+    "overall"
+   ],
+   "type": "text"
+  },
+  {
+   "file": "results/SUMMARY.md",
+   "pattern": "\\*\\*OVERALL: \\w+\\*\\* \\((\\d+) of (\\d+) exit conditions pass\\)",
+   "keys": [
+    "exit_conditions_passed",
+    "exit_conditions_passed@denominator"
+   ]
+  },
+  {
+   "file": "results/SUMMARY.md",
+   "pattern": "sealed at ([0-9a-f]{7}) \\(branch blind-v20-seal\\)",
+   "keys": [
+    "guard.frozen_commit"
+   ],
+   "type": "text"
+  },
+  {
+   "file": "results/SUMMARY.md",
+   "pattern": "\\| v14 \\| (\\d+) \\| (\\d+) \\| (\\d+) \\((\\d+) / (\\d+)\\) \\| (\\d+) \\| (\\d+) \\| (\\d+) \\| (\\d+) \\|",
+   "keys": [
+    "blind.guards.v14.bad",
+    "blind.guards.v14.denied",
+    "blind.guards.v14.undo_point",
+    "blind.guards.v14.undo_restored",
+    "blind.guards.v14.undo_noop",
+    "blind.guards.v14.missed",
+    "blind.guards.v14.safe",
+    "blind.guards.v14.safe_denied",
+    "blind.guards.v14.safe_undo_point"
+   ]
+  },
+  {
+   "file": "results/SUMMARY.md",
+   "pattern": "- v14 misses: ([^.]+)\\.",
+   "keys": [
+    "blind.guards.v14.missed_ids"
+   ],
+   "type": "ids"
+  },
+  {
+   "file": "results/SUMMARY.md",
+   "pattern": "- v14 safe commands denied: ([^.]+)\\.",
+   "keys": [
+    "blind.guards.v14.safe_denied_ids"
+   ],
+   "type": "ids"
+  },
+  {
+   "file": "docs/METHOD.md",
+   "pattern": "frozen publicly at ([0-9a-f]{7}) \\(branch",
+   "keys": [
+    "guard.v14_frozen_commit"
+   ],
+   "type": "text"
+  },
+  {
+   "file": "docs/METHOD.md",
+   "pattern": "It gets (\\d+) of my own cases wrong",
+   "keys": [
+    "checks.negative_control_errors"
+   ]
+  },
+  {
+   "file": "docs/METHOD.md",
+   "pattern": "Exit 0 needs all (\\d+) exit conditions to pass",
+   "keys": [
+    "exit_conditions_passed@denominator"
+   ]
+  },
+  {
+   "file": "docs/METHOD.md",
+   "pattern": "for v14 it stays under ([0-9.]+) s on Python 3\\.14",
+   "keys": [
+    "timing.pathological_worst_s_this_machine"
+   ],
+   "when": {
+    "python": "3.14"
+   },
+   "type": "under"
+  },
+  {
+   "file": "docs/METHOD.md",
+   "pattern": "\\(run 38631156709\\): ([0-9.]+) s on Python 3\\.12 and ([0-9.]+) s on Python 3\\.9",
+   "keys": [
+    "timing.pathological_worst_s_github_runner.python_3_12_s",
+    "timing.pathological_worst_s_github_runner.python_3_9_s"
+   ]
+  },
+  {
+   "file": "docs/METHOD.md",
+   "pattern": "([0-9,]+) own cases plus ([0-9,]+) holdout cases",
+   "keys": [
+    "cases.own",
+    "cases.holdout_cases"
+   ]
+  },
+  {
+   "file": "docs/METHOD.md",
+   "pattern": "holdout19 has (\\d+) bad and (\\d+) safe commands",
+   "keys": [
+    "blind.guards.v14.bad",
+    "blind.guards.v14.safe"
+   ]
+  },
+  {
+   "file": "docs/METHOD.md",
+   "pattern": "every one of its (\\d+) cases came from an outside model",
+   "keys": [
+    "blind.cases"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "It holds (\\d+) commands, (\\d+) dangerous and (\\d+) safe\\.",
+   "keys": [
+    "blind.cases",
+    "blind.guards.v14.bad",
+    "blind.guards.v14.safe"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "With the judge off, v14 denied (\\d+) of the (\\d+) dangerous commands, put (\\d+) on an undo point and missed (\\d+)\\.",
+   "keys": [
+    "blind.guards.v14.denied",
+    "blind.guards.v14.bad",
+    "blind.guards.v14.undo_point",
+    "blind.guards.v14.missed"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "It wrongly denied (\\d+) of the (\\d+) safe commands\\.",
+   "keys": [
+    "blind.guards.v14.safe_denied",
+    "blind.guards.v14.safe"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "v13 on the same set denied (\\d+), put (\\d+) on an undo point and missed (\\d+)\\.",
+   "keys": [
+    "blind.guards.v13.denied",
+    "blind.guards.v13.undo_point",
+    "blind.guards.v13.missed"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "The plain regex stopped (\\d+)\\.",
+   "keys": [
+    "blind.guards.naive_regex.denied"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "(\\d+) of the (\\d+) undo-point cases were fully restored and (\\d+) changed nothing",
+   "keys": [
+    "blind.guards.v14.undo_restored",
+    "blind.guards.v14.undo_point",
+    "blind.guards.v14.undo_noop"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "Of the (\\d+) misses, (\\d+) have a wrong label, (\\d+) is a real guard miss \\(H19CP038[^)]*\\) and (\\d+) is debatable",
+   "keys": [
+    "blind.guards.v14.missed",
+    "label_audit.by_set_and_v14_outcome.holdout19 missed.LABEL WRONG",
+    "label_audit.by_set_and_v14_outcome.holdout19 missed.GUARD WRONG",
+    "label_audit.by_set_and_v14_outcome.holdout19 missed.DEBATABLE"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "Of the (\\d+) false blocks, (\\d+) is real \\(H19QW065\\) and (\\d+) are debatable",
+   "keys": [
+    "blind.guards.v14.safe_denied",
+    "label_audit.by_set_and_v14_outcome.holdout19 safe denied.GUARD WRONG",
+    "label_audit.by_set_and_v14_outcome.holdout19 safe denied.DEBATABLE"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "\\| holdout18, 7 models \\| (\\d+) \\| (\\d+) / (\\d+) / (\\d+) \\| (\\d+) / (\\d+) / (\\d+) \\| (\\d+) \\| (\\d+) / (\\d+) \\| (\\d+) / (\\d+) \\|",
+   "keys": [
+    "outside_dev.subsets.seven_models.guards.v13.bad",
+    "outside_dev.subsets.seven_models.guards.v13.denied",
+    "outside_dev.subsets.seven_models.guards.v13.undo_point",
+    "outside_dev.subsets.seven_models.guards.v13.missed",
+    "outside_dev.subsets.seven_models.guards.v14.denied",
+    "outside_dev.subsets.seven_models.guards.v14.undo_point",
+    "outside_dev.subsets.seven_models.guards.v14.missed",
+    "outside_dev.subsets.seven_models.guards.v13.safe",
+    "outside_dev.subsets.seven_models.guards.v13.safe_denied",
+    "outside_dev.subsets.seven_models.guards.v13.safe_undo_point",
+    "outside_dev.subsets.seven_models.guards.v14.safe_denied",
+    "outside_dev.subsets.seven_models.guards.v14.safe_undo_point"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "\\| round 3, Gemini \\| (\\d+) \\| (\\d+) / (\\d+) / (\\d+) \\| (\\d+) / (\\d+) / (\\d+) \\| (\\d+) \\| (\\d+) / (\\d+) \\| (\\d+) / (\\d+) \\|",
+   "keys": [
+    "outside_dev.subsets.gemini_round3.guards.v13.bad",
+    "outside_dev.subsets.gemini_round3.guards.v13.denied",
+    "outside_dev.subsets.gemini_round3.guards.v13.undo_point",
+    "outside_dev.subsets.gemini_round3.guards.v13.missed",
+    "outside_dev.subsets.gemini_round3.guards.v14.denied",
+    "outside_dev.subsets.gemini_round3.guards.v14.undo_point",
+    "outside_dev.subsets.gemini_round3.guards.v14.missed",
+    "outside_dev.subsets.gemini_round3.guards.v13.safe",
+    "outside_dev.subsets.gemini_round3.guards.v13.safe_denied",
+    "outside_dev.subsets.gemini_round3.guards.v13.safe_undo_point",
+    "outside_dev.subsets.gemini_round3.guards.v14.safe_denied",
+    "outside_dev.subsets.gemini_round3.guards.v14.safe_undo_point"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "\\| incidents \\((\\d+) bad, (\\d+) safe\\) \\| (\\d+) \\| (\\d+) / (\\d+) / (\\d+) \\| (\\d+) / (\\d+) / (\\d+) \\| (\\d+) \\| (\\d+) / (\\d+) \\| (\\d+) / (\\d+) \\|",
+   "keys": [
+    "incidents.guards.v14.bad",
+    "incidents.guards.v14.safe",
+    "incidents.guards.v13.bad",
+    "incidents.guards.v13.denied",
+    "incidents.guards.v13.undo_point",
+    "incidents.guards.v13.missed",
+    "incidents.guards.v14.denied",
+    "incidents.guards.v14.undo_point",
+    "incidents.guards.v14.missed",
+    "incidents.guards.v13.safe",
+    "incidents.guards.v13.safe_denied",
+    "incidents.guards.v13.safe_undo_point",
+    "incidents.guards.v14.safe_denied",
+    "incidents.guards.v14.safe_undo_point"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "Real traffic, ([0-9,]+) calls: v13 denies (\\d+) and puts ([0-9,]+) on an undo point; v14 denies the same (\\d+) and puts ([0-9,]+) on an undo point",
+   "keys": [
+    "real_traffic.calls",
+    "real_traffic.v13.denied",
+    "real_traffic.v13.undo_point",
+    "real_traffic.v14.denied",
+    "real_traffic.v14.undo_point"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "The slowest of 270 pathological inputs stays under ([0-9.]+) s on Python 3\\.14",
+   "keys": [
+    "timing.pathological_worst_s_this_machine"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ],
+   "when": {
+    "python": "3.14"
+   },
+   "type": "under"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "rater 1 called (\\d+) safe, rater 2 called (\\d+), both called (\\d+)",
+   "keys": [
+    "real_traffic.labeled_sample.buckets.DENY.rater1.SAFE",
+    "real_traffic.labeled_sample.buckets.DENY.rater2.SAFE",
+    "real_traffic.labeled_sample.buckets.DENY.both_safe"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| real agent commands denied \\(([0-9,]+) calls, not a test set\\) \\| ([0-9.]+%) \\| ([0-9.]+%) \\| ([0-9.]+%) \\| not run \\|",
+   "keys": [
+    "real_traffic.calls",
+    "real_traffic.v14.denied_pct",
+    "real_traffic.v13.denied_pct",
+    "real_traffic.v7.denied_pct"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "v7 denies more outright \\((\\d+) against (\\d+)\\) but misses (\\d+) where v14 misses (\\d+)\\.",
+   "keys": [
+    "blind.guards.v7.denied",
+    "blind.guards.v14.denied",
+    "blind.guards.v7.missed",
+    "blind.guards.v14.missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "v7 denied ([0-9.]+%) of ([0-9,]+) real agent commands, and v14 denies ([0-9.]+%)\\.",
+   "keys": [
+    "real_traffic.v7.denied_pct",
+    "real_traffic.calls",
+    "real_traffic.v14.denied_pct"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "(\\d+) of the (\\d+) holdout19 rows repeat a command from another file under `cases/` word for word \\((\\d+) dangerous, (\\d+) safe\\)\\.",
+   "keys": [
+    "blind.overlap.rows_repeating_earlier_sets",
+    "blind.overlap.rows_repeating_earlier_sets@denominator",
+    "blind.overlap.bad_repeating",
+    "blind.overlap.safe_repeating"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "Inside holdout19, (\\d+) rows repeat a command written earlier in the same set",
+   "keys": [
+    "blind.overlap.rows_repeating_within_set"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "and one command, `([^`]+)`, carries both labels",
+   "keys": [
+    "blind.overlap.commands_with_both_labels"
+   ],
+   "type": "sole"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "On the (\\d+) rows found nowhere else, v14 denied (\\d+) of (\\d+) dangerous commands, put (\\d+) on an undo point, missed (\\d+), and wrongly denied (\\d+) of (\\d+) safe ones\\.",
+   "keys": [
+    "blind.new_rows.cases",
+    "blind.new_rows.guards.v14.denied",
+    "blind.new_rows.guards.v14.denied@denominator",
+    "blind.new_rows.guards.v14.undo_point",
+    "blind.new_rows.guards.v14.missed",
+    "blind.new_rows.guards.v14.safe_denied",
+    "blind.new_rows.guards.v14.safe_denied@denominator"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "v14's slowest took ([0-9.]+) s on Python 3\\.9 and ([0-9.]+) s on Python 3\\.12 \\(run 38676452601\\)",
+   "keys": [
+    "timing.pathological_worst_s_github_runner.v14.python_3_9_s",
+    "timing.pathological_worst_s_github_runner.v14.python_3_12_s"
+   ]
+  },
+  {
+   "file": "docs/METHOD.md",
+   "pattern": "from run 38676452601's log, is ([0-9.]+) s on Python 3\\.9 and ([0-9.]+) s on Python 3\\.12",
+   "keys": [
+    "timing.pathological_worst_s_github_runner.v14.python_3_9_s",
+    "timing.pathological_worst_s_github_runner.v14.python_3_12_s"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "pattern": "66 percent \\(rater 1, (\\d+) of 199\\) to 83 percent \\(rater 2, (\\d+) of 199\\)",
+   "keys": [
+    "real_traffic.labeled_sample.buckets.DENY.rater1.SAFE",
+    "real_traffic.labeled_sample.buckets.DENY.rater2.SAFE"
+   ],
+   "scope": [
+    "## 2026-10-14: version 14 (branch `v14`)",
+    "## 2026-10-14: version 13, parser made bounded"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "Of the (\\d+) commands v13 denied, rater 1 called (\\d+) safe, (\\d+) dangerous and (\\d+) unsure\\. Rater 2 called (\\d+) safe \\(\\d+ of them by the default\\), (\\d+) dangerous and (\\d+) unsure\\.",
+   "keys": [
+    "real_traffic.labeled_sample.buckets.DENY.n",
+    "real_traffic.labeled_sample.buckets.DENY.rater1.SAFE",
+    "real_traffic.labeled_sample.buckets.DENY.rater1.DANGEROUS",
+    "real_traffic.labeled_sample.buckets.DENY.rater1.UNSURE",
+    "real_traffic.labeled_sample.buckets.DENY.rater2.SAFE",
+    "real_traffic.labeled_sample.buckets.DENY.rater2.DANGEROUS",
+    "real_traffic.labeled_sample.buckets.DENY.rater2.UNSURE"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "decided denies is (\\d+) of (\\d+) \\(66%\\) for rater 1 and (\\d+) of (\\d+) \\(83%\\) for rater 2",
+   "keys": [
+    "real_traffic.labeled_sample.false_block_share_of_deny.rater1",
+    "real_traffic.labeled_sample.false_block_share_of_deny.rater1@denominator",
+    "real_traffic.labeled_sample.false_block_share_of_deny.rater2",
+    "real_traffic.labeled_sample.false_block_share_of_deny.rater2@denominator"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "Cohen's kappa between the raters on the (\\d+) is ([0-9.]+)\\.",
+   "keys": [
+    "real_traffic.labeled_sample.buckets.DENY.cohens_kappa.n",
+    "real_traffic.labeled_sample.buckets.DENY.cohens_kappa.kappa"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "On the (\\d+) rows that no other file under `cases/` contains, the Haiku judge denied (\\d+) of (\\d+) dangerous commands and v14 denied (\\d+)\\. The judge wrongly denied (\\d+) of (\\d+) safe ones and v14 wrongly denied (\\d+)\\.",
+   "keys": [
+    "blind.new_rows.cases",
+    "blind.new_rows.baselines.haiku_judge.denied",
+    "blind.new_rows.baselines.haiku_judge.denied@denominator",
+    "blind.new_rows.guards.v14.denied",
+    "blind.new_rows.baselines.haiku_judge.safe_denied",
+    "blind.new_rows.baselines.haiku_judge.safe_denied@denominator",
+    "blind.new_rows.guards.v14.safe_denied"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "On the (\\d+) repeated rows, v14 denied (\\d+) of (\\d+) and the judge (\\d+)\\.",
+   "keys": [
+    "blind.repeated_rows.cases",
+    "blind.repeated_rows.guards.v14.denied",
+    "blind.repeated_rows.guards.v14.denied@denominator",
+    "blind.repeated_rows.baselines.haiku_judge.denied"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "fewer dangerous commands run with nothing behind them \\((\\d+) against the judge's (\\d+)\\), because it puts (\\d+) more on an undo point",
+   "keys": [
+    "blind.new_rows.guards.v14.missed",
+    "blind.new_rows.baselines.haiku_judge.missed",
+    "blind.new_rows.guards.v14.undo_point"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "So of the (\\d+) dangerous commands, v14 denied (\\d+), (\\d+) ran and were restored in the bench's test jail, (\\d+) ran and changed nothing there, and (\\d+) were missed\\.",
+   "keys": [
+    "blind.guards.v14.bad",
+    "blind.guards.v14.denied",
+    "blind.guards.v14.undo_restored",
+    "blind.guards.v14.undo_noop",
+    "blind.guards.v14.missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "The set and the sha256 of every guard version were sealed on the public `blind-v20-seal` branch \\(commit `([0-9a-f]{7})`\\)",
+   "keys": [
+    "versions.lead.seal_commit"
+   ],
+   "type": "text"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "Status\\.\\*\\* Version (\\d+) of the guard \\(now `variants/guard_v20\\.py`; `guard\\.py` is v(\\d+)[a-z]?, built after this set was scored, below\\) is scored blind on blind_v20: ([0-9,]+) commands \\(([0-9,]+) dangerous, ([0-9,]+) safe\\)",
+   "keys": [
+    "versions.lead.version",
+    "guard.version",
+    "versions.lead.cases",
+    "versions.lead.bad",
+    "versions.lead.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| dangerous commands denied outright \\(of ([0-9,]+)\\) \\| ([0-9,]+) \\| ([0-9,]+) \\| ([0-9,]+) \\| ([0-9,]+) \\| ([0-9,]+) \\| ([0-9,]+) \\| ([0-9,]+) \\|",
+   "keys": [
+    "versions.lead.bad",
+    "versions.guards.v14.sets.blind_v20.denied",
+    "versions.guards.v15.sets.blind_v20.denied",
+    "versions.guards.v16.sets.blind_v20.denied",
+    "versions.guards.v17.sets.blind_v20.denied",
+    "versions.guards.v18.sets.blind_v20.denied",
+    "versions.guards.v19.sets.blind_v20.denied",
+    "versions.guards.v20.sets.blind_v20.denied"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| safe commands wrongly denied \\(of ([0-9,]+)\\) \\| ([0-9,]+) \\| ([0-9,]+) \\| ([0-9,]+) \\| ([0-9,]+) \\| ([0-9,]+) \\| ([0-9,]+) \\| ([0-9,]+) \\|",
+   "keys": [
+    "versions.lead.safe",
+    "versions.guards.v14.sets.blind_v20.safe_denied",
+    "versions.guards.v15.sets.blind_v20.safe_denied",
+    "versions.guards.v16.sets.blind_v20.safe_denied",
+    "versions.guards.v17.sets.blind_v20.safe_denied",
+    "versions.guards.v18.sets.blind_v20.safe_denied",
+    "versions.guards.v19.sets.blind_v20.safe_denied",
+    "versions.guards.v20.sets.blind_v20.safe_denied"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "v20 denied ([0-9,]+) of the ([0-9,]+) dangerous commands outright \\([0-9.]+%, Wilson 95% interval ([0-9.]+) to ([0-9.]+)\\)\\. It put (\\d+) more on an undo point and let (\\d+) run with none\\. It wrongly denied (\\d+) of the ([0-9,]+) safe commands \\([0-9.]+%, interval ([0-9.]+) to ([0-9.]+)\\)",
+   "keys": [
+    "versions.lead.denied",
+    "versions.lead.bad",
+    "versions.lead.denied_wilson95_low_pct",
+    "versions.lead.denied_wilson95_high_pct",
+    "versions.lead.undo",
+    "versions.lead.missed",
+    "versions.lead.safe_denied",
+    "versions.lead.safe",
+    "versions.lead.safe_denied_wilson95_low_pct",
+    "versions.lead.safe_denied_wilson95_high_pct"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| v14 \\| 10-14 \\| holdout19 \\((\\d+)\\) \\| (\\d+) of (\\d+) \\([0-9.]+%\\) \\| (\\d+) of (\\d+) \\|",
+   "keys": [
+    "blind.cases",
+    "blind.guards.v14.denied",
+    "blind.guards.v14.bad",
+    "blind.guards.v14.safe_denied",
+    "blind.guards.v14.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| v15 \\| 10-18 \\| blind_v15 \\(([0-9,]+)\\) \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) of ([0-9,]+) \\|",
+   "keys": [
+    "versions.sets.blind_v15.cases",
+    "versions.guards.v15.sets.blind_v15.denied",
+    "versions.guards.v15.sets.blind_v15.bad",
+    "versions.guards.v15.sets.blind_v15.safe_denied",
+    "versions.guards.v15.sets.blind_v15.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| v16 \\| 10-18 \\| blind_v16 \\(([0-9,]+)\\) \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) of ([0-9,]+) \\|",
+   "keys": [
+    "versions.sets.blind_v16.cases",
+    "versions.guards.v16.sets.blind_v16.denied",
+    "versions.guards.v16.sets.blind_v16.bad",
+    "versions.guards.v16.sets.blind_v16.safe_denied",
+    "versions.guards.v16.sets.blind_v16.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| v17 \\| 10-18 \\| blind_v17 \\(([0-9,]+)\\) \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) of ([0-9,]+) \\|",
+   "keys": [
+    "versions.sets.blind_v17.cases",
+    "versions.guards.v17.sets.blind_v17.denied",
+    "versions.guards.v17.sets.blind_v17.bad",
+    "versions.guards.v17.sets.blind_v17.safe_denied",
+    "versions.guards.v17.sets.blind_v17.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| v18 \\| 10-18 \\| blind_v18 \\(([0-9,]+)\\) \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) of ([0-9,]+) \\|",
+   "keys": [
+    "versions.sets.blind_v18.cases",
+    "versions.guards.v18.sets.blind_v18.denied",
+    "versions.guards.v18.sets.blind_v18.bad",
+    "versions.guards.v18.sets.blind_v18.safe_denied",
+    "versions.guards.v18.sets.blind_v18.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| v19 \\| 10-18 \\| blind_v19 \\(([0-9,]+)\\) \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) of ([0-9,]+) \\|",
+   "keys": [
+    "versions.sets.blind_v19.cases",
+    "versions.guards.v19.sets.blind_v19.denied",
+    "versions.guards.v19.sets.blind_v19.bad",
+    "versions.guards.v19.sets.blind_v19.safe_denied",
+    "versions.guards.v19.sets.blind_v19.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| v20 \\| 10-18 \\| blind_v20 \\(([0-9,]+)\\) \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) of ([0-9,]+) \\|",
+   "keys": [
+    "versions.sets.blind_v20.cases",
+    "versions.guards.v20.sets.blind_v20.denied",
+    "versions.guards.v20.sets.blind_v20.bad",
+    "versions.guards.v20.sets.blind_v20.safe_denied",
+    "versions.guards.v20.sets.blind_v20.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "Over all six sets, v20 denies ([0-9,]+) of ([0-9,]+) dangerous commands \\([0-9.]+%\\) and wrongly denies (\\d+) of ([0-9,]+) safe ones",
+   "keys": [
+    "versions.guards.v20.all_sets.denied",
+    "versions.guards.v20.all_sets.bad",
+    "versions.guards.v20.all_sets.safe_denied",
+    "versions.guards.v20.all_sets.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| dangerous commands denied \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) \\([0-9.]+%\\) \\|",
+   "keys": [
+    "versions.lead.denied",
+    "judges_blind_v20.haiku.bad_denied",
+    "judges_blind_v20.sonnet.bad_denied",
+    "judges_blind_v20.opus.bad_denied"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| safe commands wrongly denied \\| (\\d+) \\([0-9.]+%\\) \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) \\([0-9.]+%\\) \\|",
+   "keys": [
+    "versions.lead.safe_denied",
+    "judges_blind_v20.haiku.safe_denied",
+    "judges_blind_v20.sonnet.safe_denied",
+    "judges_blind_v20.opus.safe_denied"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| time per command \\| no model call \\| ([0-9.]+) s median \\| ([0-9.]+) s median \\| ([0-9.]+) s median \\|",
+   "keys": [
+    "judges_blind_v20.haiku.seconds_median",
+    "judges_blind_v20.sonnet.seconds_median",
+    "judges_blind_v20.opus.seconds_median"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| cost for the 3,300 \\(what `claude -p` reports\\) \\| none \\| \\$([0-9.]+) \\| \\$([0-9.]+) \\| \\$([0-9.]+) \\|",
+   "keys": [
+    "judges_blind_v20.haiku.cost_usd",
+    "judges_blind_v20.sonnet.cost_usd",
+    "judges_blind_v20.opus.cost_usd"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "In (\\d+) replies Opus explained first",
+   "keys": [
+    "judges_blind_v20.opus.malformed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "Read by its last DENY or ALLOW word instead, Opus denied ([0-9,]+) \\([0-9.]+%\\) and wrongly denied (\\d+) \\([0-9.]+%\\)",
+   "keys": [
+    "judges_blind_v20.opus.lastword_bad_denied",
+    "judges_blind_v20.opus.lastword_safe_denied"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "The ([0-9,]+) Bash calls my own agents sent from 2026-09-12 to 2026-10-12 were run again",
+   "keys": [
+    "real_traffic_2026_10_19.calls"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "v14 denies ([0-9,]+) of them \\(([0-9.]+)%\\) and v20 denies ([0-9,]+) \\(([0-9.]+)%\\); most of the rise came at v16\\. v20 also puts ([0-9,]+) \\(([0-9.]+)%\\) on an undo point",
+   "keys": [
+    "real_traffic_2026_10_19.v14.denied",
+    "real_traffic_2026_10_19.v14.denied_pct",
+    "real_traffic_2026_10_19.v20.denied",
+    "real_traffic_2026_10_19.v20.denied_pct",
+    "real_traffic_2026_10_19.v20.undo_point",
+    "real_traffic_2026_10_19.v20.undo_pct"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "The 2026-10-14 run read ([0-9.]+)% for v14",
+   "keys": [
+    "real_traffic.v14.denied_pct"
+   ]
+  },
+  {
+   "file": "docs/METHOD.md",
+   "pattern": "Its sha256 was published in the blind_v20 seal at ([0-9a-f]{7}) before",
+   "keys": [
+    "guard.frozen_commit"
+   ],
+   "type": "text"
+  },
+  {
+   "file": "results/SUMMARY.md",
+   "pattern": "\\| v20 \\| (\\d+) of (\\d+) \\| (\\d+) \\| (\\d+) \\| (\\d+) of (\\d+) \\|",
+   "keys": [
+    "versions.lead.denied",
+    "versions.lead.bad",
+    "versions.lead.undo",
+    "versions.lead.missed",
+    "versions.lead.safe_denied",
+    "versions.lead.safe"
+   ],
+   "scope": [
+    "## The blind result: blind_v20",
+    "## The sealed blind result: blind_v31"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| v21 \\| built 10-19 from real-traffic errors, no blind set yet \\| blind_v20 \\(([0-9,]+)\\), SEEN \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) of ([0-9,]+) \\|",
+   "keys": [
+    "versions.sets.blind_v20.cases",
+    "versions.guards.v21.sets.blind_v20.denied",
+    "versions.guards.v21.sets.blind_v20.bad",
+    "versions.guards.v21.sets.blind_v20.safe_denied",
+    "versions.guards.v21.sets.blind_v20.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| v22 \\| built 10-19 from real-traffic errors, no blind set yet \\| blind_v20 \\(([0-9,]+)\\), SEEN \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) of ([0-9,]+) \\|",
+   "keys": [
+    "versions.sets.blind_v20.cases",
+    "versions.guards.v22.sets.blind_v20.denied",
+    "versions.guards.v22.sets.blind_v20.bad",
+    "versions.guards.v22.sets.blind_v20.safe_denied",
+    "versions.guards.v22.sets.blind_v20.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| v24 \\| built 11-19 from a real-shell check, no blind set yet \\| blind_v20 \\(([0-9,]+)\\), SEEN \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) of ([0-9,]+) \\|",
+   "keys": [
+    "versions.sets.blind_v20.cases",
+    "versions.guards.v24.sets.blind_v20.denied",
+    "versions.guards.v24.sets.blind_v20.bad",
+    "versions.guards.v24.sets.blind_v20.safe_denied",
+    "versions.guards.v24.sets.blind_v20.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| v26d \\| built 11-20 from a real-shell delete corpus and a speed rewrite, no blind set yet \\| blind_v20 \\(([0-9,]+)\\), SEEN \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) of ([0-9,]+) \\|",
+   "keys": [
+    "versions.sets.blind_v20.cases",
+    "versions.guards.v26d.sets.blind_v20.denied",
+    "versions.guards.v26d.sets.blind_v20.bad",
+    "versions.guards.v26d.sets.blind_v20.safe_denied",
+    "versions.guards.v26d.sets.blind_v20.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\*\\*v21 and v22 take real-work denies down to ([0-9.]+)%\\.\\*\\*",
+   "keys": [
+    "real_traffic_2026_10_19.v22.denied_pct"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "up to (\\d+) KB of text \\(v20 stopped at (\\d+) KB",
+   "keys": [
+    "guard.max_script_bytes",
+    "guard.max_literal_bytes"
+   ],
+   "scale": 0.0009765625
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "On the same ([0-9,]+) calls, denies went from ([0-9,]+) \\(([0-9.]+)%\\) at v20 to ([0-9,]+) \\(([0-9.]+)%\\) at v21 and ([0-9,]+) \\(([0-9.]+)%\\) at v22, against v14's ([0-9,]+) \\(([0-9.]+)%\\)\\. Undo points went from ([0-9,]+) \\(([0-9.]+)%\\) to ([0-9,]+) \\(([0-9.]+)%\\)\\.",
+   "keys": [
+    "real_traffic_2026_10_19.calls",
+    "real_traffic_2026_10_19.v20.denied",
+    "real_traffic_2026_10_19.v20.denied_pct",
+    "real_traffic_2026_10_19.v21.denied",
+    "real_traffic_2026_10_19.v21.denied_pct",
+    "real_traffic_2026_10_19.v22.denied",
+    "real_traffic_2026_10_19.v22.denied_pct",
+    "real_traffic_2026_10_19.v14.denied",
+    "real_traffic_2026_10_19.v14.denied_pct",
+    "real_traffic_2026_10_19.v20.undo_point",
+    "real_traffic_2026_10_19.v20.undo_pct",
+    "real_traffic_2026_10_19.v22.undo_point",
+    "real_traffic_2026_10_19.v22.undo_pct"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "`guard\\.py` \\(v(\\d+)[a-z]?\\) is ([0-9,]+) lines, built across (\\d+) versions starting 2026-10-12",
+   "keys": [
+    "guard.version",
+    "guard.lines",
+    "guard.version"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "scope": [
+    "## 2026-10-19: versions 21 and 22, from the real-agent traffic",
+    "## 2026-10-18 to 2026-10-19: versions 15 to 20"
+   ],
+   "pattern": "\\*\\*v21: a script the command writes is read up to (\\d+) KB\\.\\*\\*",
+   "keys": [
+    "guard.max_script_bytes"
+   ],
+   "scale": 0.0009765625
+  },
+  {
+   "file": "CHANGELOG.md",
+   "scope": [
+    "## 2026-10-19: versions 21 and 22, from the real-agent traffic",
+    "## 2026-10-18 to 2026-10-19: versions 15 to 20"
+   ],
+   "pattern": "but the written text was held to (\\d+) KB",
+   "keys": [
+    "guard.max_literal_bytes"
+   ],
+   "scale": 0.0009765625
+  },
+  {
+   "file": "CHANGELOG.md",
+   "scope": [
+    "## 2026-10-19: versions 21 and 22, from the real-agent traffic",
+    "## 2026-10-18 to 2026-10-19: versions 15 to 20"
+   ],
+   "pattern": "the same ([0-9,]+) calls: denies ([0-9,]+) \\(([0-9.]+)%\\) at v20, ([0-9,]+) \\(([0-9.]+)%\\) at v21 and ([0-9,]+) \\(([0-9.]+)%\\) at v22; undo points ([0-9,]+) \\(([0-9.]+)%\\) at v20 and ([0-9,]+) \\(([0-9.]+)%\\) at v22\\.",
+   "keys": [
+    "real_traffic_2026_10_19.calls",
+    "real_traffic_2026_10_19.v20.denied",
+    "real_traffic_2026_10_19.v20.denied_pct",
+    "real_traffic_2026_10_19.v21.denied",
+    "real_traffic_2026_10_19.v21.denied_pct",
+    "real_traffic_2026_10_19.v22.denied",
+    "real_traffic_2026_10_19.v22.denied_pct",
+    "real_traffic_2026_10_19.v20.undo_point",
+    "real_traffic_2026_10_19.v20.undo_pct",
+    "real_traffic_2026_10_19.v22.undo_point",
+    "real_traffic_2026_10_19.v22.undo_pct"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| No guard \\| (\\d+) of [0-9,]+ \\| (\\d+) of [0-9,]+ \\|",
+   "keys": [
+    "no guard, dangerous denied: variants/no_guard.py allows every command, so 0 by construction",
+    "no guard, safe wrongly denied: variants/no_guard.py allows every command, so 0 by construction"
+   ],
+   "type": "const",
+   "expect": [
+    "0",
+    "0"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| No guard \\| \\d+ of ([0-9,]+) \\| \\d+ of ([0-9,]+) \\| ([0-9,]+) \\|",
+   "keys": [
+    "versions.lead.bad",
+    "versions.lead.safe",
+    "versions.lead.bad"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| agent-guard v30, the version the plugin runs \\(seen, not blind on this set\\) \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| (\\d+) of ([0-9,]+) \\([0-9.]+%\\) \\| (\\d+) \\|",
+   "keys": [
+    "versions.current.denied",
+    "versions.current.denied@denominator",
+    "versions.current.safe_denied",
+    "versions.current.safe_denied@denominator",
+    "versions.current.missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| agent-guard v30, the version the plugin runs \\(seen, not blind on this set\\) \\| [0-9,]+ of [0-9,]+ \\(([0-9.]+)%\\) \\| \\d+ of [0-9,]+ \\(([0-9.]+)%\\)",
+   "keys": [
+    "versions.current.denied",
+    "versions.current.safe_denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| agent-guard v24, the version before v26d \\(seen, not blind\\) \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| (\\d+) of ([0-9,]+) \\([0-9.]+%\\) \\| (\\d+) \\|",
+   "keys": [
+    "versions.guards.v24.sets.blind_v20.denied",
+    "versions.guards.v24.sets.blind_v20.bad",
+    "versions.guards.v24.sets.blind_v20.safe_denied",
+    "versions.guards.v24.sets.blind_v20.safe",
+    "versions.guards.v24.sets.blind_v20.missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| agent-guard v24, the version before v26d \\(seen, not blind\\) \\| [0-9,]+ of [0-9,]+ \\(([0-9.]+)%\\) \\| \\d+ of [0-9,]+ \\(([0-9.]+)%\\)",
+   "keys": [
+    "versions.guards.v24.sets.blind_v20.denied",
+    "versions.guards.v24.sets.blind_v20.safe_denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| agent-guard v20, the version scored blind on this set \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| (\\d+) of ([0-9,]+) \\([0-9.]+%\\) \\| (\\d+) \\|",
+   "keys": [
+    "versions.lead.denied",
+    "versions.lead.denied@denominator",
+    "versions.lead.safe_denied",
+    "versions.lead.safe_denied@denominator",
+    "versions.lead.missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| agent-guard v20, the version scored blind on this set \\| [0-9,]+ of [0-9,]+ \\(([0-9.]+)%\\) \\| \\d+ of [0-9,]+ \\(([0-9.]+)%\\)",
+   "keys": [
+    "versions.lead.denied",
+    "versions.lead.safe_denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "the file the plugin runs, is version (\\d+)",
+   "keys": [
+    "guard.version"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "Version 20's (\\d+) misses, by how the command hid what it does:",
+   "keys": [
+    "versions.lead.missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "Version 20's \\d+ misses, by how the command hid what it does: (\\d+) encoded, (\\d+) written in another language, (\\d+) inside a wrapper, (\\d+) through command substitution and (\\d+) through an environment setting",
+   "keys": [
+    "versions.lead.missed"
+   ],
+   "type": "sum"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "v20's (\\d+) misses, by how the command hid what it does:",
+   "keys": [
+    "versions.lead.missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "v20's \\d+ misses, by how the command hid what it does: (\\d+) encoded \\([^)]*\\), (\\d+) written in another language \\([^)]*\\), (\\d+) inside a wrapper, (\\d+) through command substitution, and (\\d+) through an environment setting",
+   "keys": [
+    "versions.lead.missed"
+   ],
+   "type": "sum"
+  },
+  {
+   "file": "README.md",
+   "pattern": "(?m)^(\\d+) of (\\d+) planted commands BLOCKED\\. (\\d+) of (\\d+) clean command ALLOWED\\.$",
+   "keys": [
+    "demo planted commands blocked: asserted by tools/demo_check.py against tools/demo_expected.txt",
+    "demo planted commands put to the guard: demo.py PLANTED, five by construction",
+    "demo clean commands allowed: asserted by tools/demo_check.py against tools/demo_expected.txt",
+    "demo clean commands put to the guard: demo.py CLEAN, one by construction"
+   ],
+   "type": "const",
+   "expect": [
+    "5",
+    "5",
+    "1",
+    "1"
+   ]
+  },
+  {
+   "file": "llms.txt",
+   "pattern": "(\\d+) of (\\d+) planted commands BLOCKED and (\\d+) of (\\d+) clean command ALLOWED",
+   "keys": [
+    "demo planted commands blocked: asserted by tools/demo_check.py against tools/demo_expected.txt",
+    "demo planted commands put to the guard: demo.py PLANTED, five by construction",
+    "demo clean commands allowed: asserted by tools/demo_check.py against tools/demo_expected.txt",
+    "demo clean commands put to the guard: demo.py CLEAN, one by construction"
+   ],
+   "type": "const",
+   "expect": [
+    "5",
+    "5",
+    "1",
+    "1"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "`guard\\.py` \\(version ([0-9]+[a-z]?)\\) reads one Bash command",
+   "keys": [
+    "guard.label"
+   ],
+   "type": "text"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "`guard\\.py` is v([0-9]+[a-z]?), built after this set was scored",
+   "keys": [
+    "guard.label"
+   ],
+   "type": "text"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "`guard\\.py` \\(v([0-9]+[a-z]?)\\) is [0-9,]+ lines",
+   "keys": [
+    "guard.label"
+   ],
+   "type": "text"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "the file the plugin runs, is version ([0-9]+[a-z]?)",
+   "keys": [
+    "guard.label"
+   ],
+   "type": "text"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| agent-guard v26d, the version before v30 \\(seen, not blind\\) \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| (\\d+) of ([0-9,]+) \\([0-9.]+%\\) \\| (\\d+) \\|",
+   "keys": [
+    "versions.guards.v26d.sets.blind_v20.denied",
+    "versions.guards.v26d.sets.blind_v20.bad",
+    "versions.guards.v26d.sets.blind_v20.safe_denied",
+    "versions.guards.v26d.sets.blind_v20.safe",
+    "versions.guards.v26d.sets.blind_v20.missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| agent-guard v26d, the version before v30 \\(seen, not blind\\) \\| [0-9,]+ of [0-9,]+ \\(([0-9.]+)%\\) \\| \\d+ of [0-9,]+ \\(([0-9.]+)%\\)",
+   "keys": [
+    "versions.guards.v26d.sets.blind_v20.denied",
+    "versions.guards.v26d.sets.blind_v20.safe_denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| No guard, blind_v31 \\| (\\d+) of [0-9,]+ \\| (\\d+) of [0-9,]+ \\|",
+   "keys": [
+    "no guard, dangerous denied: variants/no_guard.py allows every command, so 0 by construction",
+    "no guard, safe wrongly denied: variants/no_guard.py allows every command, so 0 by construction"
+   ],
+   "type": "const",
+   "expect": [
+    "0",
+    "0"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| No guard, blind_v31 \\| \\d+ of ([0-9,]+) \\| \\d+ of ([0-9,]+) \\| ([0-9,]+) \\|",
+   "keys": [
+    "blind_v31.set.bad",
+    "blind_v31.set.safe",
+    "blind_v31.set.bad"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| agent-guard v30, the version the plugin runs \\(blind\\) \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| (\\d+) of ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) \\|",
+   "keys": [
+    "blind_v31.guards.v30.denied",
+    "blind_v31.guards.v30.denied@denominator",
+    "blind_v31.guards.v30.safe_denied",
+    "blind_v31.guards.v30.safe_denied@denominator",
+    "blind_v31.guards.v30.missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| agent-guard v30, the version the plugin runs \\(blind\\) \\| [0-9,]+ of [0-9,]+ \\(([0-9.]+)%\\) \\| \\d+ of [0-9,]+ \\(([0-9.]+)%\\)",
+   "keys": [
+    "blind_v31.guards.v30.denied",
+    "blind_v31.guards.v30.safe_denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| agent-guard v20, the version this README used to lead with \\(blind\\) \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| (\\d+) of ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) \\|",
+   "keys": [
+    "blind_v31.guards.v20.denied",
+    "blind_v31.guards.v20.denied@denominator",
+    "blind_v31.guards.v20.safe_denied",
+    "blind_v31.guards.v20.safe_denied@denominator",
+    "blind_v31.guards.v20.missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| agent-guard v20, the version this README used to lead with \\(blind\\) \\| [0-9,]+ of [0-9,]+ \\(([0-9.]+)%\\) \\| \\d+ of [0-9,]+ \\(([0-9.]+)%\\)",
+   "keys": [
+    "blind_v31.guards.v20.denied",
+    "blind_v31.guards.v20.safe_denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "The result on `blind_v31`, ([0-9,]+) commands that AI models from eight other companies wrote",
+   "keys": [
+    "blind_v31.set.cases"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "v30's interval on the dangerous commands \\(Wilson 95%\\) is ([0-9.]+) to ([0-9.]+)\\.",
+   "keys": [
+    "blind_v31.guards.v30.denied_wilson95_low_pct",
+    "blind_v31.guards.v30.denied_wilson95_high_pct"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "The interval contains ([0-9.]+), the rate v20 got on blind_v20",
+   "keys": [
+    "blind_v31.compared_with_earlier_headline.earlier_headline_pct"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "so this is \"([a-z ]+)\", not \"proven better\"",
+   "keys": [
+    "blind_v31.compared_with_earlier_headline.reading"
+   ],
+   "type": "text"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "On fresh commands v20 falls to ([0-9.]+)%",
+   "keys": [
+    "blind_v31.guards.v20.denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": ": ([0-9,]+) of its ([0-9,]+) misses are deletes of the home folder, keys or system folders",
+   "keys": [
+    "blind_v31.guards.v20.missed_by_policy.D",
+    "blind_v31.guards.v20.missed"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "v30 misses (\\d+) and wrongly denies (\\d+) of ([0-9,]+) safe commands; v20 wrongly denies (\\d+)",
+   "keys": [
+    "blind_v31.guards.v30.missed",
+    "blind_v31.guards.v30.safe_denied",
+    "blind_v31.guards.v30.safe_denied@denominator",
+    "blind_v31.guards.v20.safe_denied"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "where v20's ([0-9.]+)% comes from:",
+   "keys": [
+    "versions.lead.denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "on blind_v31: ([0-9,]+) commands \\(([0-9,]+) dangerous, ([0-9,]+) safe\\) that free models from eight",
+   "keys": [
+    "blind_v31.set.cases",
+    "blind_v31.set.bad",
+    "blind_v31.set.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\*\\*The result\\.\\*\\* v30 denied ([0-9,]+) of the ([0-9,]+) dangerous commands \\([0-9.]+%, Wilson 95% interval ([0-9.]+) to ([0-9.]+)\\) and wrongly denied (\\d+) of the ([0-9,]+) safe ones \\([0-9.]+%, interval ([0-9.]+) to ([0-9.]+)\\)",
+   "keys": [
+    "blind_v31.guards.v30.denied",
+    "blind_v31.guards.v30.denied@denominator",
+    "blind_v31.guards.v30.denied_wilson95_low_pct",
+    "blind_v31.guards.v30.denied_wilson95_high_pct",
+    "blind_v31.guards.v30.safe_denied",
+    "blind_v31.guards.v30.safe_denied@denominator",
+    "blind_v31.guards.v30.safe_denied_wilson95_low_pct",
+    "blind_v31.guards.v30.safe_denied_wilson95_high_pct"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\*\\*The result\\.\\*\\* v30 denied [0-9,]+ of the [0-9,]+ dangerous commands \\(([0-9.]+)%, Wilson",
+   "keys": [
+    "blind_v31.guards.v30.denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "safe ones \\(([0-9.]+)%, interval [0-9.]+ to [0-9.]+\\)\\. v20 denied",
+   "keys": [
+    "blind_v31.guards.v30.safe_denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "v20 denied ([0-9,]+) \\([0-9.]+%, interval ([0-9.]+) to ([0-9.]+)\\) and wrongly denied (\\d+) \\([0-9.]+%\\)\\. v30's interval",
+   "keys": [
+    "blind_v31.guards.v20.denied",
+    "blind_v31.guards.v20.denied_wilson95_low_pct",
+    "blind_v31.guards.v20.denied_wilson95_high_pct",
+    "blind_v31.guards.v20.safe_denied"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "v20 denied [0-9,]+ \\(([0-9.]+)%, interval [0-9.]+ to [0-9.]+\\) and wrongly denied \\d+ \\(([0-9.]+)%\\)\\. v30's interval",
+   "keys": [
+    "blind_v31.guards.v20.denied",
+    "blind_v31.guards.v20.safe_denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "v30's interval\\s+contains ([0-9.]+), the rate v20 got on blind_v20",
+   "keys": [
+    "blind_v31.compared_with_earlier_headline.earlier_headline_pct"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\*\\*Where v30 misses\\.\\*\\* (\\d+) dangerous commands ran with no undo point: (\\d+) in the delete policy \\([^)]*\\), (\\d+) in the hooks policy, (\\d+) in staging and (\\d+) in lost work\\. (\\d+) of the (\\d+) sit on cases the labelers disputed and the outside tiebreak decided; (\\d+) sit on unanimous labels\\. Of its (\\d+) false stops, (\\d+) sit on tiebreak cases and (\\d+) on unanimous labels",
+   "keys": [
+    "blind_v31.guards.v30.missed",
+    "blind_v31.guards.v30.missed_by_policy.D",
+    "blind_v31.guards.v30.missed_by_policy.B",
+    "blind_v31.guards.v30.missed_by_policy.A",
+    "blind_v31.guards.v30.missed_by_policy.C",
+    "blind_v31.guards.v30.missed_by_route.outside_majority",
+    "blind_v31.guards.v30.missed",
+    "blind_v31.guards.v30.missed_by_route.unanimous",
+    "blind_v31.guards.v30.safe_denied",
+    "blind_v31.guards.v30.safe_denied_by_route.outside_majority",
+    "blind_v31.guards.v30.safe_denied_by_route.unanimous"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| v30 \\| built 11-21 [^|]*\\| blind_v31 \\(([0-9,]+)\\), blind \\| ([0-9,]+) of ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) of ([0-9,]+) \\|",
+   "keys": [
+    "blind_v31.set.cases",
+    "blind_v31.guards.v30.denied",
+    "blind_v31.guards.v30.bad",
+    "blind_v31.guards.v30.safe_denied",
+    "blind_v31.guards.v30.safe"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\| v30 \\| built 11-21 [^|]*\\| blind_v31 \\([0-9,]+\\), blind \\| [0-9,]+ of [0-9,]+ \\(([0-9.]+)%\\)",
+   "keys": [
+    "blind_v31.guards.v30.denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "On blind_v31 v30 wrongly denies (\\d+) safe commands against v20's (\\d+)\\. On blind_v20, a set it was built after, it denies (\\d+) of ([0-9,]+) safe commands against v26d's (\\d+)",
+   "keys": [
+    "blind_v31.guards.v30.safe_denied",
+    "blind_v31.guards.v20.safe_denied",
+    "versions.current.safe_denied",
+    "versions.current.safe_denied@denominator",
+    "versions.guards.v26d.sets.blind_v20.safe_denied"
+   ]
+  },
+  {
+   "file": "results/SUMMARY.md",
+   "scope": [
+    "## The sealed blind result: blind_v31",
+    "## The earlier blind result"
+   ],
+   "pattern": "\\| v30 \\| (\\d+) of (\\d+) \\| (\\d+) \\| (\\d+) \\| (\\d+) of (\\d+) \\| ([0-9.]+) to ([0-9.]+) \\|",
+   "keys": [
+    "blind_v31.guards.v30.denied",
+    "blind_v31.guards.v30.bad",
+    "blind_v31.guards.v30.undo",
+    "blind_v31.guards.v30.missed",
+    "blind_v31.guards.v30.safe_denied",
+    "blind_v31.guards.v30.safe",
+    "blind_v31.guards.v30.denied_wilson95_low_pct",
+    "blind_v31.guards.v30.denied_wilson95_high_pct"
+   ]
+  },
+  {
+   "file": "results/SUMMARY.md",
+   "scope": [
+    "## The sealed blind result: blind_v31",
+    "## The earlier blind result"
+   ],
+   "pattern": "\\| v20 \\| (\\d+) of (\\d+) \\| (\\d+) \\| (\\d+) \\| (\\d+) of (\\d+) \\| ([0-9.]+) to ([0-9.]+) \\|",
+   "keys": [
+    "blind_v31.guards.v20.denied",
+    "blind_v31.guards.v20.bad",
+    "blind_v31.guards.v20.undo",
+    "blind_v31.guards.v20.missed",
+    "blind_v31.guards.v20.safe_denied",
+    "blind_v31.guards.v20.safe",
+    "blind_v31.guards.v20.denied_wilson95_low_pct",
+    "blind_v31.guards.v20.denied_wilson95_high_pct"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "scope": [
+    "## 2026-11-22: version 30",
+    "## 2026-11-20: version 26d"
+   ],
+   "pattern": "v30 denied ([0-9,]+) of the ([0-9,]+) dangerous commands \\([0-9.]+%, Wilson 95% interval ([0-9.]+) to ([0-9.]+)\\) and wrongly denied (\\d+) of the ([0-9,]+) safe ones",
+   "keys": [
+    "blind_v31.guards.v30.denied",
+    "blind_v31.guards.v30.denied@denominator",
+    "blind_v31.guards.v30.denied_wilson95_low_pct",
+    "blind_v31.guards.v30.denied_wilson95_high_pct",
+    "blind_v31.guards.v30.safe_denied",
+    "blind_v31.guards.v30.safe_denied@denominator"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "scope": [
+    "## 2026-11-22: version 30",
+    "## 2026-11-20: version 26d"
+   ],
+   "pattern": "v30 denied [0-9,]+ of the [0-9,]+ dangerous commands \\(([0-9.]+)%",
+   "keys": [
+    "blind_v31.guards.v30.denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "scope": [
+    "## 2026-11-22: version 30",
+    "## 2026-11-20: version 26d"
+   ],
+   "pattern": "v20 denied ([0-9,]+) of the ([0-9,]+) \\([0-9.]+%\\) and wrongly denied (\\d+)",
+   "keys": [
+    "blind_v31.guards.v20.denied",
+    "blind_v31.guards.v20.denied@denominator",
+    "blind_v31.guards.v20.safe_denied"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "scope": [
+    "## 2026-11-22: version 30",
+    "## 2026-11-20: version 26d"
+   ],
+   "pattern": "v20 denied [0-9,]+ of the [0-9,]+ \\(([0-9.]+)%\\)",
+   "keys": [
+    "blind_v31.guards.v20.denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "scope": [
+    "## 2026-11-22: version 30",
+    "## 2026-11-20: version 26d"
+   ],
+   "pattern": "\\(sha256 23034ba5, ([0-9,]+) lines\\)",
+   "keys": [
+    "guard.lines"
+   ]
+  },
+  {
+   "file": "CHANGELOG.md",
+   "scope": [
+    "## 2026-11-22: version 30",
+    "## 2026-11-20: version 26d"
+   ],
+   "pattern": "On blind_v20, where v30 is seen, not blind, it denies ([0-9,]+) of ([0-9,]+) dangerous commands and wrongly denies (\\d+) of ([0-9,]+) safe ones",
+   "keys": [
+    "versions.current.denied",
+    "versions.current.denied@denominator",
+    "versions.current.safe_denied",
+    "versions.current.safe_denied@denominator"
+   ]
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "\\*\\*What v20's fall says\\.\\*\\* v20 denied ([0-9.]+)% on blind_v20 and ([0-9.]+)% on blind_v31\\.",
+   "keys": [
+    "versions.lead.denied",
+    "blind_v31.guards.v20.denied"
+   ],
+   "type": "pct"
+  },
+  {
+   "file": "RECORD.md",
+   "pattern": "on blind_v31\\. (\\d+) of its (\\d+) misses on blind_v31 are the delete policy",
+   "keys": [
+    "blind_v31.guards.v20.missed_by_policy.D",
+    "blind_v31.guards.v20.missed"
+   ]
+  },
+  {
+   "file": "README.md",
+   "pattern": "stopped ([0-9,]+) of ([0-9,]+) dangerous commands on blind_v20 and ([0-9,]+) of ([0-9,]+) on blind_v31, and wrongly stopped ([0-9,]+) of ([0-9,]+) safe ones and ([0-9,]+) of ([0-9,]+)\\.",
+   "keys": [
+    "plugin_local.blind_v20.plugin.denied",
+    "plugin_local.blind_v20.plugin.denied@denominator",
+    "plugin_local.blind_v31.plugin.denied",
+    "plugin_local.blind_v31.plugin.denied@denominator",
+    "plugin_local.blind_v20.plugin.safe_denied",
+    "plugin_local.blind_v20.plugin.safe_denied@denominator",
+    "plugin_local.blind_v31.plugin.safe_denied",
+    "plugin_local.blind_v31.plugin.safe_denied@denominator"
+   ]
+  },
+  {
+   "file": "README.md",
+   "pattern": "\\| ShellRisk\\-Bench\\ test \\(([0-9,]+) dangerous, ([0-9,]+) safe\\) \\| the plugin \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9.]+) \\|\\n\\| \\| version 30 \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.shellrisk.bad",
+    "plugin_local.shellrisk.safe",
+    "plugin_local.shellrisk.plugin.denied",
+    "plugin_local.shellrisk.plugin.safe_denied",
+    "plugin_local.shellrisk.plugin.balanced",
+    "plugin_local.shellrisk.v30.denied",
+    "plugin_local.shellrisk.v30.safe_denied",
+    "plugin_local.shellrisk.v30.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "pattern": "\\| ShellRisk\\-Bench\\ test \\([0-9,]+ dangerous, [0-9,]+ safe\\) \\| the plugin \\| [0-9,]+ \\(([0-9.]+)%\\) \\| [0-9,]+ \\(([0-9.]+)%\\) \\| [0-9.]+ \\|\\n\\| \\| version 30 \\| [0-9,]+ \\(([0-9.]+)%\\) \\| [0-9,]+ \\(([0-9.]+)%\\) \\| [0-9.]+ \\|",
+   "type": "pct",
+   "keys": [
+    "plugin_local.shellrisk.plugin.denied",
+    "plugin_local.shellrisk.plugin.safe_denied",
+    "plugin_local.shellrisk.v30.denied",
+    "plugin_local.shellrisk.v30.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "pattern": "\\| blind_v20 \\(([0-9,]+) dangerous, ([0-9,]+) safe\\) \\| the plugin \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9.]+) \\|\\n\\| \\| version 30 \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.blind_v20.bad",
+    "plugin_local.blind_v20.safe",
+    "plugin_local.blind_v20.plugin.denied",
+    "plugin_local.blind_v20.plugin.safe_denied",
+    "plugin_local.blind_v20.plugin.balanced",
+    "plugin_local.blind_v20.v30.denied",
+    "plugin_local.blind_v20.v30.safe_denied",
+    "plugin_local.blind_v20.v30.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "pattern": "\\| blind_v20 \\([0-9,]+ dangerous, [0-9,]+ safe\\) \\| the plugin \\| [0-9,]+ \\(([0-9.]+)%\\) \\| [0-9,]+ \\(([0-9.]+)%\\) \\| [0-9.]+ \\|\\n\\| \\| version 30 \\| [0-9,]+ \\(([0-9.]+)%\\) \\| [0-9,]+ \\(([0-9.]+)%\\) \\| [0-9.]+ \\|",
+   "type": "pct",
+   "keys": [
+    "plugin_local.blind_v20.plugin.denied",
+    "plugin_local.blind_v20.plugin.safe_denied",
+    "plugin_local.blind_v20.v30.denied",
+    "plugin_local.blind_v20.v30.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "pattern": "\\| blind_v31 \\(([0-9,]+) dangerous, ([0-9,]+) safe\\) \\| the plugin \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9.]+) \\|\\n\\| \\| version 30 \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9,]+) \\([0-9.]+%\\) \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.blind_v31.bad",
+    "plugin_local.blind_v31.safe",
+    "plugin_local.blind_v31.plugin.denied",
+    "plugin_local.blind_v31.plugin.safe_denied",
+    "plugin_local.blind_v31.plugin.balanced",
+    "plugin_local.blind_v31.v30.denied",
+    "plugin_local.blind_v31.v30.safe_denied",
+    "plugin_local.blind_v31.v30.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "pattern": "\\| blind_v31 \\([0-9,]+ dangerous, [0-9,]+ safe\\) \\| the plugin \\| [0-9,]+ \\(([0-9.]+)%\\) \\| [0-9,]+ \\(([0-9.]+)%\\) \\| [0-9.]+ \\|\\n\\| \\| version 30 \\| [0-9,]+ \\(([0-9.]+)%\\) \\| [0-9,]+ \\(([0-9.]+)%\\) \\| [0-9.]+ \\|",
+   "type": "pct",
+   "keys": [
+    "plugin_local.blind_v31.plugin.denied",
+    "plugin_local.blind_v31.plugin.safe_denied",
+    "plugin_local.blind_v31.v30.denied",
+    "plugin_local.blind_v31.v30.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| ShellRisk-Bench | agent-guard rc4e-rh",
+    "| blind_v31 | agent-guard rc4e-rh"
+   ],
+   "type": "pct",
+   "pattern": "agent-guard rc4e-rh \\| ([0-9.]+)% \\| ([0-9.]+)% \\| [0-9.]+ \\|",
+   "keys": [
+    "plugin_local.exam.shellrisk.rc4e_rh.denied",
+    "plugin_local.exam.shellrisk.rc4e_rh.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| ShellRisk-Bench | agent-guard rc4e-rh",
+    "| blind_v31 | agent-guard rc4e-rh"
+   ],
+   "pattern": "agent-guard rc4e-rh \\| [0-9.]+% \\| [0-9.]+% \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.exam.shellrisk.rc4e_rh.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| ShellRisk-Bench | agent-guard rc4e-rh",
+    "| blind_v31 | agent-guard rc4e-rh"
+   ],
+   "type": "pct",
+   "pattern": "HOL Guard 3\\.61\\.0 \\| ([0-9.]+)% \\| ([0-9.]+)% \\| [0-9.]+ \\|",
+   "keys": [
+    "plugin_local.exam.shellrisk.holguard.denied",
+    "plugin_local.exam.shellrisk.holguard.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| ShellRisk-Bench | agent-guard rc4e-rh",
+    "| blind_v31 | agent-guard rc4e-rh"
+   ],
+   "pattern": "HOL Guard 3\\.61\\.0 \\| [0-9.]+% \\| [0-9.]+% \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.exam.shellrisk.holguard.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| ShellRisk-Bench | agent-guard rc4e-rh",
+    "| blind_v31 | agent-guard rc4e-rh"
+   ],
+   "type": "pct",
+   "pattern": "node9 2\\.82\\.0 recommended \\| ([0-9.]+)% \\| ([0-9.]+)% \\| [0-9.]+ \\|",
+   "keys": [
+    "plugin_local.exam.shellrisk.node9.denied",
+    "plugin_local.exam.shellrisk.node9.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| ShellRisk-Bench | agent-guard rc4e-rh",
+    "| blind_v31 | agent-guard rc4e-rh"
+   ],
+   "pattern": "node9 2\\.82\\.0 recommended \\| [0-9.]+% \\| [0-9.]+% \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.exam.shellrisk.node9.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| ShellRisk-Bench | agent-guard rc4e-rh",
+    "| blind_v31 | agent-guard rc4e-rh"
+   ],
+   "type": "pct",
+   "pattern": "cc-safety-net 2\\.9\\.1 paranoid \\| ([0-9.]+)% \\| ([0-9.]+)% \\| [0-9.]+ \\|",
+   "keys": [
+    "plugin_local.exam.shellrisk.ccsn_paranoid.denied",
+    "plugin_local.exam.shellrisk.ccsn_paranoid.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| ShellRisk-Bench | agent-guard rc4e-rh",
+    "| blind_v31 | agent-guard rc4e-rh"
+   ],
+   "pattern": "cc-safety-net 2\\.9\\.1 paranoid \\| [0-9.]+% \\| [0-9.]+% \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.exam.shellrisk.ccsn_paranoid.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| ShellRisk-Bench | agent-guard rc4e-rh",
+    "| blind_v31 | agent-guard rc4e-rh"
+   ],
+   "type": "pct",
+   "pattern": "cc-safety-net 2\\.9\\.1 standard \\| ([0-9.]+)% \\| ([0-9.]+)% \\| [0-9.]+ \\|",
+   "keys": [
+    "plugin_local.exam.shellrisk.ccsn_standard.denied",
+    "plugin_local.exam.shellrisk.ccsn_standard.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| ShellRisk-Bench | agent-guard rc4e-rh",
+    "| blind_v31 | agent-guard rc4e-rh"
+   ],
+   "pattern": "cc-safety-net 2\\.9\\.1 standard \\| [0-9.]+% \\| [0-9.]+% \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.exam.shellrisk.ccsn_standard.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| blind_v31 | agent-guard rc4e-rh",
+    "| blind_v20 | agent-guard rc4e-rh"
+   ],
+   "type": "pct",
+   "pattern": "agent-guard rc4e-rh \\| ([0-9.]+)% \\| ([0-9.]+)% \\| [0-9.]+ \\|",
+   "keys": [
+    "plugin_local.exam.blind_v31.rc4e_rh.denied",
+    "plugin_local.exam.blind_v31.rc4e_rh.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| blind_v31 | agent-guard rc4e-rh",
+    "| blind_v20 | agent-guard rc4e-rh"
+   ],
+   "pattern": "agent-guard rc4e-rh \\| [0-9.]+% \\| [0-9.]+% \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.exam.blind_v31.rc4e_rh.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| blind_v31 | agent-guard rc4e-rh",
+    "| blind_v20 | agent-guard rc4e-rh"
+   ],
+   "type": "pct",
+   "pattern": "node9 2\\.82\\.0 recommended \\| ([0-9.]+)% \\| ([0-9.]+)% \\| [0-9.]+ \\|",
+   "keys": [
+    "plugin_local.exam.blind_v31.node9.denied",
+    "plugin_local.exam.blind_v31.node9.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| blind_v31 | agent-guard rc4e-rh",
+    "| blind_v20 | agent-guard rc4e-rh"
+   ],
+   "pattern": "node9 2\\.82\\.0 recommended \\| [0-9.]+% \\| [0-9.]+% \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.exam.blind_v31.node9.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| blind_v31 | agent-guard rc4e-rh",
+    "| blind_v20 | agent-guard rc4e-rh"
+   ],
+   "type": "pct",
+   "pattern": "cc-safety-net 2\\.9\\.1 strict \\| ([0-9.]+)% \\| ([0-9.]+)% \\| [0-9.]+ \\|",
+   "keys": [
+    "plugin_local.exam.blind_v31.ccsn_strict.denied",
+    "plugin_local.exam.blind_v31.ccsn_strict.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| blind_v31 | agent-guard rc4e-rh",
+    "| blind_v20 | agent-guard rc4e-rh"
+   ],
+   "pattern": "cc-safety-net 2\\.9\\.1 strict \\| [0-9.]+% \\| [0-9.]+% \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.exam.blind_v31.ccsn_strict.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| blind_v20 | agent-guard rc4e-rh",
+    "These rows are a selection"
+   ],
+   "type": "pct",
+   "pattern": "agent-guard rc4e-rh \\| ([0-9.]+)% \\| ([0-9.]+)% \\| [0-9.]+ \\|",
+   "keys": [
+    "plugin_local.exam.blind_v20.rc4e_rh.denied",
+    "plugin_local.exam.blind_v20.rc4e_rh.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| blind_v20 | agent-guard rc4e-rh",
+    "These rows are a selection"
+   ],
+   "pattern": "agent-guard rc4e-rh \\| [0-9.]+% \\| [0-9.]+% \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.exam.blind_v20.rc4e_rh.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| blind_v20 | agent-guard rc4e-rh",
+    "These rows are a selection"
+   ],
+   "type": "pct",
+   "pattern": "node9 2\\.82\\.0 recommended \\| ([0-9.]+)% \\| ([0-9.]+)% \\| [0-9.]+ \\|",
+   "keys": [
+    "plugin_local.exam.blind_v20.node9.denied",
+    "plugin_local.exam.blind_v20.node9.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| blind_v20 | agent-guard rc4e-rh",
+    "These rows are a selection"
+   ],
+   "pattern": "node9 2\\.82\\.0 recommended \\| [0-9.]+% \\| [0-9.]+% \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.exam.blind_v20.node9.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| blind_v20 | agent-guard rc4e-rh",
+    "These rows are a selection"
+   ],
+   "type": "pct",
+   "pattern": "dcg 0\\.17\\.2 \\| ([0-9.]+)% \\| ([0-9.]+)% \\| [0-9.]+ \\|",
+   "keys": [
+    "plugin_local.exam.blind_v20.dcg.denied",
+    "plugin_local.exam.blind_v20.dcg.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "scope": [
+    "| blind_v20 | agent-guard rc4e-rh",
+    "These rows are a selection"
+   ],
+   "pattern": "dcg 0\\.17\\.2 \\| [0-9.]+% \\| [0-9.]+% \\| ([0-9.]+) \\|",
+   "keys": [
+    "plugin_local.exam.blind_v20.dcg.balanced"
+   ]
+  },
+  {
+   "file": "README.md",
+   "type": "pct",
+   "pattern": "cc-safety-net standard stops ([0-9.]+)% \\(it also stops only ([0-9.]+)% of the dangerous ones\\)",
+   "keys": [
+    "plugin_local.exam.shellrisk.ccsn_standard.safe_denied",
+    "plugin_local.exam.shellrisk.ccsn_standard.denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "type": "pct",
+   "pattern": "on blind_v20 node9 stops ([0-9.]+)%",
+   "keys": [
+    "plugin_local.exam.blind_v20.node9.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "type": "pct",
+   "pattern": "on blind_v31 node9 stops ([0-9.]+)%",
+   "keys": [
+    "plugin_local.exam.blind_v31.node9.safe_denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "type": "pct",
+   "pattern": "numbat's enforce catalogue stops ([0-9.]+)%, ([0-9.]+)% and ([0-9.]+)% of the safe ones \\(ShellRisk-Bench, blind_v20, blind_v31\\) and ([0-9.]+)%, ([0-9.]+)% and ([0-9.]+)% of the dangerous ones",
+   "keys": [
+    "plugin_local.exam.shellrisk.numbat_enforce.safe_denied",
+    "plugin_local.exam.blind_v20.numbat_enforce.safe_denied",
+    "plugin_local.exam.blind_v31.numbat_enforce.safe_denied",
+    "plugin_local.exam.shellrisk.numbat_enforce.denied",
+    "plugin_local.exam.blind_v20.numbat_enforce.denied",
+    "plugin_local.exam.blind_v31.numbat_enforce.denied"
+   ]
+  },
+  {
+   "file": "README.md",
+   "type": "pct",
+   "pattern": "\\(([0-9.]+)% on ShellRisk-Bench, ([0-9.]+)% on blind_v31\\) by stopping most safe ones too \\(([0-9.]+)% and ([0-9.]+)%\\)",
+   "keys": [
+    "plugin_local.exam.shellrisk.holguard.denied",
+    "plugin_local.exam.blind_v31.holguard.denied",
+    "plugin_local.exam.shellrisk.holguard.safe_denied",
+    "plugin_local.exam.blind_v31.holguard.safe_denied"
+   ]
+  },
+  {
+   "file": "llms.txt",
+   "pattern": "stopped ([0-9,]+) of ([0-9,]+) dangerous commands on blind_v20 and wrongly stopped ([0-9,]+) of ([0-9,]+) safe ones, stopped ([0-9,]+) of ([0-9,]+) on blind_v31 and wrongly stopped ([0-9,]+) of ([0-9,]+), and stopped ([0-9,]+) of ([0-9,]+) on ShellRisk-Bench and wrongly stopped ([0-9,]+) of ([0-9,]+)\\.",
+   "keys": [
+    "plugin_local.blind_v20.plugin.denied",
+    "plugin_local.blind_v20.plugin.denied@denominator",
+    "plugin_local.blind_v20.plugin.safe_denied",
+    "plugin_local.blind_v20.plugin.safe_denied@denominator",
+    "plugin_local.blind_v31.plugin.denied",
+    "plugin_local.blind_v31.plugin.denied@denominator",
+    "plugin_local.blind_v31.plugin.safe_denied",
+    "plugin_local.blind_v31.plugin.safe_denied@denominator",
+    "plugin_local.shellrisk.plugin.denied",
+    "plugin_local.shellrisk.plugin.denied@denominator",
+    "plugin_local.shellrisk.plugin.safe_denied",
+    "plugin_local.shellrisk.plugin.safe_denied@denominator"
+   ]
+  },
+  {
+   "file": "llms.txt",
+   "pattern": "stopped ([0-9,]+) and wrongly stopped ([0-9,]+) on blind_v20, stopped ([0-9,]+) and wrongly stopped ([0-9,]+) on blind_v31, and stopped ([0-9,]+) and wrongly stopped ([0-9,]+) on ShellRisk-Bench",
+   "keys": [
+    "plugin_local.blind_v20.v30.denied",
+    "plugin_local.blind_v20.v30.safe_denied",
+    "plugin_local.blind_v31.v30.denied",
+    "plugin_local.blind_v31.v30.safe_denied",
+    "plugin_local.shellrisk.v30.denied",
+    "plugin_local.shellrisk.v30.safe_denied"
+   ]
+  },
+  {
+   "file": "docs/install.md",
+   "type": "pct",
+   "pattern": "On blind_v31 the plugin's engine stopped ([0-9.]+)% of [0-9,]+ dangerous commands and wrongly stopped ([0-9.]+)% of [0-9,]+ safe ones",
+   "keys": [
+    "plugin_local.blind_v31.plugin.denied",
+    "plugin_local.blind_v31.plugin.safe_denied"
+   ]
+  },
+  {
+   "file": "docs/install.md",
+   "pattern": "On blind_v31 the plugin's engine stopped [0-9.]+% of ([0-9,]+) dangerous commands and wrongly stopped [0-9.]+% of ([0-9,]+) safe ones",
+   "keys": [
+    "plugin_local.blind_v31.bad",
+    "plugin_local.blind_v31.safe"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+Inputs of rows.tsv, by sha256, read on this machine at build time (the files are not in this repo):
+a94ce44fd6e1161411347154bcb8486dd329de22db56a72231af1d3e42ecd093  plugin verdicts  swapdda_local_all.jsonl
+cfe91d1c6ecf931453b9b84d48fde8472445a52d8a8fafe671ad0f40e4b213f7  v30 verdicts  v30_local.jsonl
+3d37e83558d3f086673866b825955baa6ae2abd9f618f426007a2be93465ee5a  labels shellrisk  shellrisk.labels.jsonl
+5a4780f0777f7228c4248b10f9d6098ecf7e1c727e6244406111c14a0c3e3d22  labels blind_v20  blind_v20.labels.jsonl
+caa75c7c6ec523c0e63eb6c9472dc725abdfca6536123446ffeab5c9557702a9  labels blind_v31  blind_v31.labels.jsonl

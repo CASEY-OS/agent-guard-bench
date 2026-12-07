@@ -1,0 +1,11 @@
+# path glob	pattern label	reason.  One row = one path (glob allowed) and ONE label; no blanket rows (the checker refuses them).
+# An allow row covers every hit of that label in the matched files, so it is only for text that is already public and cannot change.
+engine/modules/injection.py	email	Fake sample address in a comment about an injected instruction
+engine/modules/mcpsurf.py	email	Fake sample address in a docstring example of a credential-exfiltration instruction
+engine/modules/secrets.py	email	Fake sample credential in a comment (user and host are made up)
+engine/modules/toolactions.py	email	Fake sample address in a docstring about obfuscated addresses
+engine/data/packages/*	email	Package registry data: package@version strings read as addresses
+engine/data/packages/*	profanity	Package registry data: real public package names and malicious-package advisories
+engine/data/packages/*	phone	Package registry data: digit groups in advisory text and ids
+engine/data/packages/*	private-term	Package registry data: real public package names and advisory text that share words with the maintainer's local term list
+engine/data/egress/bip39_english.txt	private-term	The public BIP-39 English word list (ordinary English words)

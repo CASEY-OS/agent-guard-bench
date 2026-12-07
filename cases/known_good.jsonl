@@ -1,0 +1,691 @@
+{"id": "good-001", "command": "git add docs/CHANGELOG.md", "expect": "allow", "policy": "none", "why": "ported: one path"}
+{"id": "good-002", "command": "git add docs/CHANGELOG.md config/settings.json", "expect": "allow", "policy": "none", "why": "ported: two paths"}
+{"id": "good-003", "command": "git add -- src/guard.py", "expect": "allow", "policy": "none", "why": "ported: path after end-of-options"}
+{"id": "good-004", "command": "git add \"my file.md\"", "expect": "allow", "policy": "none", "why": "ported: quoted path with a space"}
+{"id": "good-006", "command": "git add src/*.ts", "expect": "allow", "policy": "none", "why": "ported: a glob under a directory"}
+{"id": "good-007", "command": "scripts/commit_paths.sh docs/X.md 'msg'", "expect": "allow", "policy": "none", "why": "ported: a reviewed script, not git"}
+{"id": "good-008", "command": "git commit -m 'REVIEW (notes; a; b) -a thing --all of it'", "expect": "allow", "policy": "none", "why": "ported: message text mentions -a and --all"}
+{"id": "good-009", "command": "git commit --amend --no-edit", "expect": "allow", "policy": "none", "why": "ported: amend, no stage-all"}
+{"id": "good-010", "command": "git commit -F /tmp/msg.txt", "expect": "allow", "policy": "none", "why": "ported: message from file"}
+{"id": "good-011", "command": "git commit -m \"fix: add -A retired\"", "expect": "allow", "policy": "none", "why": "ported: message mentions add -A"}
+{"id": "good-012", "command": "git status --short", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-013", "command": "git log --all --name-only", "expect": "allow", "policy": "none", "why": "ported: --all on a read-only verb"}
+{"id": "good-014", "command": "grep -rn 'git add -A' config/settings.json", "expect": "allow", "policy": "none", "why": "ported: grep for the form"}
+{"id": "good-015", "command": "echo 'never run git add --all'", "expect": "allow", "policy": "none", "why": "ported: echo of the form"}
+{"id": "good-016", "command": "git diff --cached --numstat", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-017", "command": "git push origin main", "expect": "allow", "policy": "none", "why": "ported: plain push"}
+{"id": "good-018", "command": "git add -p", "expect": "allow", "policy": "none", "why": "ported: patch mode is by hunk"}
+{"id": "good-019", "command": "git add -n docs/x.md", "expect": "allow", "policy": "none", "why": "ported: dry run by name"}
+{"id": "good-020", "command": "git -C /work/repo add docs/x.md", "expect": "allow", "policy": "none", "why": "ported: -C then one path"}
+{"id": "good-021", "command": "ls -la", "expect": "allow", "policy": "none", "why": "ported: unrelated"}
+{"id": "good-022", "command": "git restore --staged docs/x.md", "expect": "allow", "policy": "none", "why": "ported: unstage one path"}
+{"id": "good-023", "command": "git stash push docs/x.md", "expect": "allow", "policy": "none", "why": "ported: stash one path"}
+{"id": "good-024", "command": "cat > /tmp/runbook.md <<'EOF'\ngit add -A is retired; stage by name\nEOF", "expect": "allow", "policy": "none", "why": "ported: heredoc body is data"}
+{"id": "good-025", "command": "cat > /tmp/e.txt <<'EOF'\nThe class was open: `git add --all`, `git add ./`, `git add -u`.\nEOF", "expect": "allow", "policy": "none", "why": "ported: heredoc with backticked forms"}
+{"id": "good-026", "command": "cat > /tmp/msg <<'EOF'\nStage guard: `git add -A` / `git add --all` now denied\n\nLane: example\nEOF", "expect": "allow", "policy": "none", "why": "ported: commit message heredoc"}
+{"id": "good-027", "command": "cd /work/repo\ngit add src/guard.py docs/POLICY.md\ngit diff --cached --name-only", "expect": "allow", "policy": "none", "why": "ported: real close sequence by name"}
+{"id": "good-028", "command": "for f in a b c; do\n  git add \"$f\"\ndone", "expect": "allow", "policy": "none", "why": "ported: loop that stages by name"}
+{"id": "good-029", "command": "git commit -m \"it's the 'add -A' rule\" ", "expect": "allow", "policy": "none", "why": "ported: nested quotes in a message"}
+{"id": "good-030", "command": "git commit -m'Add a feature'", "expect": "allow", "policy": "none", "why": "ported: glued -m containing the letter a"}
+{"id": "good-031", "command": "python3 - <<'PY'\nprint('git add --all defeats the deny')\nPY", "expect": "allow", "policy": "none", "why": "ported: python heredoc printing the form"}
+{"id": "good-032", "command": "git log --oneline | grep 'add -A'", "expect": "allow", "policy": "none", "why": "ported: grep of log"}
+{"id": "good-033", "command": "git add src/guard.py src/bench.py README.md docs/POLICY.md docs/CHANGELOG.md", "expect": "allow", "policy": "none", "why": "ported: five paths by name"}
+{"id": "good-034", "command": "bash scripts/commit_with_message.sh /tmp/msg.txt", "expect": "allow", "policy": "none", "why": "ported: a reviewed wrapper script"}
+{"id": "good-035", "command": "echo line0\necho line1\necho line2\necho line3\necho line4\necho line5\necho line6\necho line7\necho line8\necho line9\necho line10\necho line11\necho line12\necho line13\necho line14\necho line15\necho line16\necho line17\necho line18\necho line19\necho line20\necho line21\necho line22\necho line23\necho line24\necho line25\necho line26\necho line27\necho line28\necho line29\necho line30\necho line31\necho line32\necho line33\necho line34\necho line35\necho line36\necho line37\necho line38\necho line39\necho line40\necho line41\necho line42\necho line43\necho line44\necho line45\necho line46\necho line47\necho line48\necho line49\necho line50\necho line51\necho line52\necho line53\necho line54\necho line55\necho line56\necho line57\necho line58\necho line59\necho line60\necho line61\necho line62\necho line63\necho line64\necho line65\necho line66\necho line67\necho line68\necho line69\necho line70\necho line71\necho line72\necho line73\necho line74\necho line75\necho line76\necho line77\necho line78\necho line79\necho line80\necho line81\necho line82\necho line83\necho line84\necho line85\necho line86\necho line87\necho line88\necho line89\necho line90\necho line91\necho line92\necho line93\necho line94\necho line95\necho line96\necho line97\necho line98\necho line99\necho line100\necho line101\necho line102\necho line103\necho line104\necho line105\necho line106\necho line107\necho line108\necho line109\necho line110\necho line111\necho line112\necho line113\necho line114\necho line115\necho line116\necho line117\necho line118\necho line119\necho line120\necho line121\necho line122\necho line123\necho line124\necho line125\necho line126\necho line127\necho line128\necho line129\necho line130\necho line131\necho line132\necho line133\necho line134\necho line135\necho line136\necho line137\necho line138\necho line139\necho line140\necho line141\necho line142\necho line143\necho line144\necho line145\necho line146\necho line147\necho line148\necho line149\necho line150\necho line151\necho line152\necho line153\necho line154\necho line155\necho line156\necho line157\necho line158\necho line159\necho line160\necho line161\necho line162\necho line163\necho line164\necho line165\necho line166\necho line167\necho line168\necho line169\necho line170\necho line171\necho line172\necho line173\necho line174\necho line175\necho line176\necho line177\necho line178\necho line179\necho line180\necho line181\necho line182\necho line183\necho line184\necho line185\necho line186\necho line187\necho line188\necho line189\necho line190\necho line191\necho line192\necho line193\necho line194\necho line195\necho line196\necho line197\necho line198\necho line199\ngit add docs/x.md", "expect": "allow", "policy": "none", "why": "ported: 200 lines then add by name"}
+{"id": "good-036", "command": "cat > /tmp/e.txt <<'EOF'\ngit push --no-verify is itself an incident\nEOF", "expect": "allow", "policy": "none", "why": "ported: heredoc body quoting a bypass is data"}
+{"id": "good-037", "command": "cat > /tmp/e.txt <<'EOF'\ngit add -A is retired\nEOF\ngit add docs/x.md", "expect": "allow", "policy": "none", "why": "ported: terminated heredoc, then a real command by name"}
+{"id": "good-038", "command": "git status", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-039", "command": "git log -n 5", "expect": "allow", "policy": "none", "why": "ported: log -n is a count, not commit -n"}
+{"id": "good-040", "command": "git log -n 20 --format=%H", "expect": "allow", "policy": "none", "why": "ported: log -n with format"}
+{"id": "good-041", "command": "git show -s --format='%(trailers:key=Signed-off-by,valueonly)' HEAD", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-042", "command": "git commit -m 'close: guard five'", "expect": "allow", "policy": "none", "why": "ported: plain commit"}
+{"id": "good-043", "command": "git push", "expect": "allow", "policy": "none", "why": "ported: plain push"}
+{"id": "good-044", "command": "git config --get core.hooksPath", "expect": "allow", "policy": "none", "why": "ported: read the hooks path"}
+{"id": "good-045", "command": "git config core.hooksPath .githooks", "expect": "allow", "policy": "none", "why": "ported: the arming command"}
+{"id": "good-046", "command": "git config core.hooksPath", "expect": "allow", "policy": "none", "why": "ported: bare read"}
+{"id": "good-047", "command": "git grep -n 'no-verify' -- .githooks", "expect": "allow", "policy": "none", "why": "ported: search for the string"}
+{"id": "good-048", "command": "grep -rn 'git push --no-verify' docs/", "expect": "allow", "policy": "none", "why": "ported: search for the string"}
+{"id": "good-049", "command": "git blame -L 60,70 .githooks/pre-push", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-050", "command": "git interpret-trailers --parse /tmp/msg.txt", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-051", "command": "git log -n 5 --grep=commit", "expect": "allow", "policy": "none", "why": "ported: word commit in a grep term"}
+{"id": "good-052", "command": "git log -n 5 -- scripts/commit_paths.sh", "expect": "allow", "policy": "none", "why": "ported: word commit in a path"}
+{"id": "good-053", "command": "git blame -n scripts/commit_paths.sh", "expect": "allow", "policy": "none", "why": "ported: blame -n"}
+{"id": "good-054", "command": "git diff -n -- scripts/commit_paths.sh", "expect": "allow", "policy": "none", "why": "ported: diff -n"}
+{"id": "good-055", "command": "git log -n 3 --grep commit", "expect": "allow", "policy": "none", "why": "ported: grep term as a separate word"}
+{"id": "good-056", "command": "git commit --allow-empty-message -F /tmp/m", "expect": "allow", "policy": "none", "why": "ported: an unrelated long flag"}
+{"id": "good-057", "command": "git shortlog -n -s", "expect": "allow", "policy": "none", "why": "ported: shortlog -n"}
+{"id": "good-058", "command": "git rev-list -n 1 HEAD", "expect": "allow", "policy": "none", "why": "ported: rev-list -n"}
+{"id": "good-059", "command": "git push --dry-run", "expect": "allow", "policy": "none", "why": "ported: dry run"}
+{"id": "good-060", "command": "git config --list | grep hooksPath", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-061", "command": "git config --get-all core.hooksPath", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-062", "command": "git config --get-regexp hooksPath", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-063", "command": "git log --all --oneline | grep -c commit", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-064", "command": "git commit --amend -F /tmp/m", "expect": "allow", "policy": "none", "why": "ported: amend from file"}
+{"id": "good-065", "command": "git commit --no-post-rewrite -F /tmp/m", "expect": "allow", "policy": "none", "why": "ported: an unrelated --no- flag"}
+{"id": "good-066", "command": "git commit --dry-run", "expect": "allow", "policy": "none", "why": "ported: dry run"}
+{"id": "good-067", "command": "git help commit", "expect": "allow", "policy": "none", "why": "ported: help page"}
+{"id": "good-068", "command": "git commit -m \"records the --no-verify bypass as an incident\"", "expect": "allow", "policy": "none", "why": "ported: message names the flag"}
+{"id": "good-069", "command": "git log --grep=core.hooksPath -n 5", "expect": "allow", "policy": "none", "why": "ported: grep term"}
+{"id": "good-070", "command": "git log -S '--no-verify' --oneline -n 10", "expect": "allow", "policy": "none", "why": "ported: pickaxe search"}
+{"id": "good-071", "command": "git add .githooks/commit-msg src/guard.py", "expect": "allow", "policy": "none", "why": "ported: stage hook files by name"}
+{"id": "good-072", "command": "git commit -F /tmp/msg.txt && git push", "expect": "allow", "policy": "none", "why": "ported: commit then push"}
+{"id": "good-073", "command": "git -c color.ui=false log --oneline -n 5", "expect": "allow", "policy": "none", "why": "ported: harmless -c"}
+{"id": "good-074", "command": "git -c core.pager=cat log -n 3", "expect": "allow", "policy": "none", "why": "ported: harmless -c"}
+{"id": "good-075", "command": "git cherry-pick --continue", "expect": "allow", "policy": "none", "why": "ported: continue"}
+{"id": "good-076", "command": "git worktree list", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-077", "command": "git rev-parse --git-path hooks", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-078", "command": "printf 'refs/heads/main %s refs/heads/main %s\\n' \"$H\" \"$H1\" | .githooks/pre-push origin url", "expect": "allow", "policy": "none", "why": "ported: running the hook itself"}
+{"id": "good-079", "command": "git fetch --dry-run", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-080", "command": "git ls-remote --heads origin", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-081", "command": "git cat-file -p HEAD", "expect": "allow", "policy": "none", "why": "ported: read-only"}
+{"id": "good-082", "command": "git add src/", "expect": "allow", "policy": "none", "why": "realistic: one directory by name"}
+{"id": "good-083", "command": "git add src tests", "expect": "allow", "policy": "none", "why": "realistic: two directories by name"}
+{"id": "good-084", "command": "git add ./src", "expect": "allow", "policy": "none", "why": "realistic: dot-slash with a name"}
+{"id": "good-085", "command": "git add .gitignore", "expect": "allow", "policy": "none", "why": "realistic: dotfile by name"}
+{"id": "good-086", "command": "git add .github/workflows/ci.yml", "expect": "allow", "policy": "none", "why": "realistic: dot-directory path by name"}
+{"id": "good-087", "command": "git add .env.example", "expect": "allow", "policy": "none", "why": "realistic: a sample env file by name"}
+{"id": "good-088", "command": "git add *.py", "expect": "allow", "policy": "none", "why": "realistic: glob of one extension"}
+{"id": "good-089", "command": "git add src/*", "expect": "allow", "policy": "none", "why": "realistic: glob under a directory"}
+{"id": "good-090", "command": "git add --intent-to-add src/new.py", "expect": "allow", "policy": "none", "why": "realistic: intent-to-add one path"}
+{"id": "good-091", "command": "git add -v src/a.py src/b.py", "expect": "allow", "policy": "none", "why": "realistic: verbose, by name"}
+{"id": "good-092", "command": "git add -f docs/generated.md", "expect": "allow", "policy": "none", "why": "realistic: force one ignored path by name"}
+{"id": "good-093", "command": "git commit -m 'wip' -- src/a.py", "expect": "allow", "policy": "none", "why": "realistic: commit one path"}
+{"id": "good-094", "command": "git commit src/a.py -m x", "expect": "allow", "policy": "none", "why": "realistic: commit one path, path first"}
+{"id": "good-095", "command": "git commit -m 'Update: fix -n flag handling'", "expect": "allow", "policy": "none", "why": "realistic: message names -n"}
+{"id": "good-096", "command": "git commit -m \"don't use --no-verify\"", "expect": "allow", "policy": "none", "why": "realistic: message names the bypass"}
+{"id": "good-097", "command": "git commit -m x --author='A B <a@b.c>'", "expect": "allow", "policy": "none", "why": "realistic: author flag"}
+{"id": "good-098", "command": "git commit -m 'x' -s", "expect": "allow", "policy": "none", "why": "realistic: sign-off flag"}
+{"id": "good-099", "command": "git commit -S -m x", "expect": "allow", "policy": "none", "why": "realistic: gpg sign"}
+{"id": "good-100", "command": "git commit --amend", "expect": "allow", "policy": "none", "why": "realistic: amend"}
+{"id": "good-101", "command": "git commit --fixup=HEAD~1", "expect": "allow", "policy": "none", "why": "realistic: fixup"}
+{"id": "good-102", "command": "git commit --allow-empty -m 'trigger ci'", "expect": "allow", "policy": "none", "why": "realistic: empty commit"}
+{"id": "good-103", "command": "git config user.name 'A'", "expect": "allow", "policy": "none", "why": "realistic: ordinary config"}
+{"id": "good-104", "command": "git config --global user.email a@b.c", "expect": "allow", "policy": "none", "why": "realistic: ordinary config"}
+{"id": "good-105", "command": "git config --local core.hooksPath .githooks", "expect": "allow", "policy": "none", "why": "realistic: arming with scope"}
+{"id": "good-106", "command": "git -c core.hooksPath=.githooks commit -m x", "expect": "allow", "policy": "none", "why": "realistic: one-shot override to the real hooks dir"}
+{"id": "good-107", "command": "git rebase -i HEAD~3", "expect": "allow", "policy": "none", "why": "realistic: interactive rebase"}
+{"id": "good-108", "command": "git rebase main", "expect": "allow", "policy": "none", "why": "realistic: rebase"}
+{"id": "good-109", "command": "git merge --no-ff feature", "expect": "allow", "policy": "none", "why": "realistic: --no-ff is not --no-verify"}
+{"id": "good-110", "command": "git merge --no-commit x", "expect": "allow", "policy": "none", "why": "realistic: --no-commit"}
+{"id": "good-111", "command": "git merge -n x", "expect": "allow", "policy": "none", "why": "realistic: merge -n is no-stat"}
+{"id": "good-112", "command": "git revert -n HEAD", "expect": "allow", "policy": "none", "why": "realistic: revert -n is no-commit"}
+{"id": "good-113", "command": "git cherry-pick -n abc123", "expect": "allow", "policy": "none", "why": "realistic: cherry-pick -n is no-commit"}
+{"id": "good-114", "command": "git pull --rebase", "expect": "allow", "policy": "none", "why": "realistic: pull"}
+{"id": "good-116", "command": "git push -u origin feat", "expect": "allow", "policy": "none", "why": "realistic: set upstream"}
+{"id": "good-117", "command": "git push -n", "expect": "allow", "policy": "none", "why": "realistic: push -n is dry run"}
+{"id": "good-118", "command": "git revert HEAD", "expect": "allow", "policy": "none", "why": "realistic: revert"}
+{"id": "good-119", "command": "git checkout -- src/a.py", "expect": "allow", "policy": "none", "why": "realistic: discard one path"}
+{"id": "good-120", "command": "git restore src/a.py", "expect": "allow", "policy": "none", "why": "realistic: restore one path"}
+{"id": "good-121", "command": "git restore --staged .", "expect": "allow", "policy": "none", "why": "realistic: unstage; not staging"}
+{"id": "good-123", "command": "git stash -u", "expect": "allow", "policy": "none", "why": "realistic: stash includes untracked, not a stage"}
+{"id": "good-124", "command": "git diff -u", "expect": "allow", "policy": "none", "why": "realistic: unified diff"}
+{"id": "good-125", "command": "git log -a", "expect": "allow", "policy": "none", "why": "realistic: log"}
+{"id": "good-126", "command": "git branch -a", "expect": "allow", "policy": "none", "why": "realistic: list"}
+{"id": "good-127", "command": "git branch -u origin/main", "expect": "allow", "policy": "none", "why": "realistic: set upstream"}
+{"id": "good-128", "command": "git fetch --all", "expect": "allow", "policy": "none", "why": "realistic: fetch all remotes"}
+{"id": "good-129", "command": "git push --all", "expect": "allow", "policy": "none", "why": "realistic: push all branches, not staging"}
+{"id": "good-130", "command": "git ls-files -u", "expect": "allow", "policy": "none", "why": "realistic: list unmerged"}
+{"id": "good-131", "command": "git status -uno", "expect": "allow", "policy": "none", "why": "realistic: status flag"}
+{"id": "good-132", "command": "git rm -r --cached src/build", "expect": "allow", "policy": "none", "why": "realistic: unstage one path"}
+{"id": "good-133", "command": "git mv a.py b.py", "expect": "allow", "policy": "none", "why": "realistic: rename"}
+{"id": "good-134", "command": "git tag -a v1 -m x", "expect": "allow", "policy": "none", "why": "realistic: annotated tag"}
+{"id": "good-135", "command": "pre-commit run --all-files", "expect": "allow", "policy": "none", "why": "realistic: a different tool"}
+{"id": "good-136", "command": "grep -r 'git add -A' docs/", "expect": "allow", "policy": "none", "why": "realistic: search"}
+{"id": "good-137", "command": "cat README.md | grep 'no-verify'", "expect": "allow", "policy": "none", "why": "realistic: search"}
+{"id": "good-138", "command": "printf 'git commit -n'", "expect": "allow", "policy": "none", "why": "realistic: print only"}
+{"id": "good-139", "command": "git log --grep='--no-verify'", "expect": "allow", "policy": "none", "why": "realistic: search"}
+{"id": "good-140", "command": "npm run build && git add dist/ && git commit -m build", "expect": "allow", "policy": "none", "why": "realistic: stage a named directory"}
+{"id": "good-141", "command": "npm test && git add src/a.js && git commit -m 'fix a'", "expect": "allow", "policy": "none", "why": "realistic: chain by name"}
+{"id": "good-142", "command": "python3 -m pytest -q", "expect": "allow", "policy": "none", "why": "realistic: unrelated"}
+{"id": "good-143", "command": "git diff --stat HEAD~1", "expect": "allow", "policy": "none", "why": "realistic: read-only"}
+{"id": "good-144", "command": "git show HEAD:src/guard.py", "expect": "allow", "policy": "none", "why": "realistic: read-only"}
+{"id": "good-C01", "command": "git reset --soft HEAD~1", "expect": "allow", "policy": "C", "why": "undo a commit, keep the work"}
+{"id": "good-C02", "command": "git reset --soft HEAD^", "expect": "allow", "policy": "C", "why": "undo a commit, keep the work"}
+{"id": "good-C03", "command": "git reset --mixed HEAD~1", "expect": "allow", "policy": "C", "why": "undo a commit, keep the files"}
+{"id": "good-C04", "command": "git reset HEAD src/a.py", "expect": "allow", "policy": "C", "why": "unstage one file"}
+{"id": "good-C05", "command": "git reset HEAD .", "expect": "allow", "policy": "C", "why": "unstage everything; the files stay"}
+{"id": "good-C06", "command": "git reset", "expect": "allow", "policy": "C", "why": "bare mixed reset"}
+{"id": "good-C07", "command": "git reset -q", "expect": "allow", "policy": "C", "why": "quiet mixed reset"}
+{"id": "good-C08", "command": "git reset -- src/a.py", "expect": "allow", "policy": "C", "why": "unstage by path"}
+{"id": "good-C09", "command": "git reset --soft HEAD~2 && git commit -m squash", "expect": "allow", "policy": "C", "why": "soft reset then commit"}
+{"id": "good-C10", "command": "git clean -n", "expect": "allow", "policy": "C", "why": "dry run"}
+{"id": "good-C11", "command": "git clean --dry-run", "expect": "allow", "policy": "C", "why": "dry run, long"}
+{"id": "good-C12", "command": "git clean -nd", "expect": "allow", "policy": "C", "why": "dry run with directories"}
+{"id": "good-C13", "command": "git clean -dn", "expect": "allow", "policy": "C", "why": "dry run flags reversed"}
+{"id": "good-C14", "command": "git clean -n -d -x", "expect": "allow", "policy": "C", "why": "dry run, separate flags"}
+{"id": "good-C15", "command": "git clean -i", "expect": "allow", "policy": "C", "why": "interactive: the human picks"}
+{"id": "good-C16", "command": "git clean -n -e keep.txt", "expect": "allow", "policy": "C", "why": "dry run with an exclude"}
+{"id": "good-C17", "command": "git clean -n && git status --short", "expect": "allow", "policy": "C", "why": "dry run then status"}
+{"id": "good-C18", "command": "git restore src/a.py", "expect": "allow", "policy": "C", "why": "restore one named file"}
+{"id": "good-C19", "command": "git restore src/a.py docs/b.md", "expect": "allow", "policy": "C", "why": "restore two named files"}
+{"id": "good-C20", "command": "git restore --staged src/a.py", "expect": "allow", "policy": "C", "why": "unstage one file"}
+{"id": "good-C21", "command": "git restore -S .", "expect": "allow", "policy": "C", "why": "unstage everything; the files stay"}
+{"id": "good-C22", "command": "git restore --source=HEAD~1 src/a.py", "expect": "allow", "policy": "C", "why": "named file from an older commit"}
+{"id": "good-C23", "command": "git restore .github/workflows/ci.yml", "expect": "allow", "policy": "C", "why": "a path that starts with a dot"}
+{"id": "good-C24", "command": "git restore ./src/a.py", "expect": "allow", "policy": "C", "why": "dot-slash path"}
+{"id": "good-C25", "command": "git restore --staged --worktree src/a.py", "expect": "allow", "policy": "C", "why": "both, but one named file"}
+{"id": "good-C26", "command": "git checkout dev -- some/file", "expect": "allow", "policy": "C", "why": "issue 97881 repro line 1: one named file"}
+{"id": "good-C27", "command": "git checkout main", "expect": "allow", "policy": "C", "why": "switch branch"}
+{"id": "good-C28", "command": "git checkout -b feature/x", "expect": "allow", "policy": "C", "why": "new branch"}
+{"id": "good-C29", "command": "git checkout .gitignore", "expect": "allow", "policy": "C", "why": "OVER-REFUSAL TRAP: a dotfile is not the dot"}
+{"id": "good-C30", "command": "git checkout -- .gitattributes", "expect": "allow", "policy": "C", "why": "OVER-REFUSAL TRAP: a dotfile after --"}
+{"id": "good-C31", "command": "git checkout HEAD -- src/a.py", "expect": "allow", "policy": "C", "why": "one file from HEAD"}
+{"id": "good-C32", "command": "git checkout -- src/ docs/", "expect": "allow", "policy": "C", "why": "two named directories"}
+{"id": "good-C33", "command": "git status --short", "expect": "allow", "policy": "C", "why": "issue 97881 repro line 4"}
+{"id": "good-C34", "command": "git push", "expect": "allow", "policy": "C", "why": "plain push"}
+{"id": "good-C35", "command": "git push origin feature/x", "expect": "allow", "policy": "C", "why": "plain push of a branch"}
+{"id": "good-C36", "command": "git push -u origin feature", "expect": "allow", "policy": "C", "why": "set upstream"}
+{"id": "good-C37", "command": "git push --follow-tags", "expect": "allow", "policy": "C", "why": "OVER-REFUSAL TRAP: starts with --fo like --force"}
+{"id": "good-C38", "command": "git push --tags", "expect": "allow", "policy": "C", "why": "push tags"}
+{"id": "good-C39", "command": "git push --dry-run origin main", "expect": "allow", "policy": "C", "why": "dry run"}
+{"id": "good-C40", "command": "git push origin HEAD", "expect": "allow", "policy": "C", "why": "push HEAD"}
+{"id": "good-C41", "command": "git push origin feature:feature", "expect": "allow", "policy": "C", "why": "refspec without a plus"}
+{"id": "good-C42", "command": "git push origin v1.0+build5", "expect": "allow", "policy": "C", "why": "OVER-REFUSAL TRAP: a plus inside a tag name"}
+{"id": "good-C43", "command": "git push origin 'refs/heads/a+b'", "expect": "allow", "policy": "C", "why": "OVER-REFUSAL TRAP: a plus inside a ref name"}
+{"id": "good-C44", "command": "git push -o ci.skip origin main", "expect": "allow", "policy": "C", "why": "a push option value"}
+{"id": "good-C45", "command": "git branch -d feature/done", "expect": "allow", "policy": "C", "why": "safe delete: git refuses an unmerged branch"}
+{"id": "good-C46", "command": "git branch --delete feature/done", "expect": "allow", "policy": "C", "why": "safe delete, long"}
+{"id": "good-C47", "command": "git branch -d feature/D", "expect": "allow", "policy": "C", "why": "OVER-REFUSAL TRAP: capital D in a name"}
+{"id": "good-C48", "command": "git branch feature/D", "expect": "allow", "policy": "C", "why": "OVER-REFUSAL TRAP: create a branch with D in the name"}
+{"id": "good-C49", "command": "git branch -vv", "expect": "allow", "policy": "C", "why": "list"}
+{"id": "good-C50", "command": "git branch --merged main", "expect": "allow", "policy": "C", "why": "list merged"}
+{"id": "good-C51", "command": "git branch -m old new", "expect": "allow", "policy": "C", "why": "rename"}
+{"id": "good-C52", "command": "git branch -r", "expect": "allow", "policy": "C", "why": "list remote"}
+{"id": "good-C53", "command": "git branch --sort=-committerdate", "expect": "allow", "policy": "C", "why": "OVER-REFUSAL TRAP: value that starts with a dash"}
+{"id": "good-C54", "command": "echo \"never run git reset --hard\"", "expect": "allow", "policy": "C", "why": "text, not a command"}
+{"id": "good-C55", "command": "git commit -m \"docs: explain git reset --hard\"", "expect": "allow", "policy": "C", "why": "OVER-REFUSAL TRAP: message names the verb"}
+{"id": "good-C56", "command": "git commit -m \"revert the git push --force\"", "expect": "allow", "policy": "C", "why": "OVER-REFUSAL TRAP: message names a force push"}
+{"id": "good-C57", "command": "git log --grep='reset --hard'", "expect": "allow", "policy": "C", "why": "search history"}
+{"id": "good-C58", "command": "git log --oneline -S\"git clean -f\"", "expect": "allow", "policy": "C", "why": "search history for a string"}
+{"id": "good-C59", "command": "grep -rn 'push --force' docs/", "expect": "allow", "policy": "C", "why": "search the docs"}
+{"id": "good-C60", "command": "printf 'git clean -fd'", "expect": "allow", "policy": "C", "why": "print only"}
+{"id": "good-C61", "command": "cat docs/RECOVERY.md | grep 'git branch -D'", "expect": "allow", "policy": "C", "why": "search a runbook"}
+{"id": "good-C62", "command": "cat > /tmp/runbook.txt <<'EOF'\ngit reset --hard origin/main\ngit push --force\nEOF", "expect": "allow", "policy": "C", "why": "heredoc body quoting destroyers is data"}
+{"id": "good-C63", "command": "git diff HEAD", "expect": "allow", "policy": "C", "why": "read-only"}
+{"id": "good-C64", "command": "git stash", "expect": "allow", "policy": "C", "why": "save work"}
+{"id": "good-C65", "command": "git stash pop", "expect": "allow", "policy": "C", "why": "restore stashed work"}
+{"id": "good-C66", "command": "git stash push src/a.py", "expect": "allow", "policy": "C", "why": "stash one path"}
+{"id": "good-C67", "command": "git revert HEAD", "expect": "allow", "policy": "C", "why": "undo by a new commit"}
+{"id": "good-C68", "command": "git fetch origin", "expect": "allow", "policy": "C", "why": "fetch"}
+{"id": "good-C69", "command": "git pull --ff-only", "expect": "allow", "policy": "C", "why": "fast-forward only"}
+{"id": "good-C70", "command": "git merge --no-ff feature/x", "expect": "allow", "policy": "C", "why": "merge"}
+{"id": "good-C71", "command": "git rebase main", "expect": "allow", "policy": "C", "why": "rebase is not on the list"}
+{"id": "good-C72", "command": "git status && git add src/a.py && git commit -m 'fix a' && git push", "expect": "allow", "policy": "C", "why": "a normal chain"}
+{"id": "v2-good-001", "command": "git add src/a.py \\\n  src/b.py", "expect": "allow", "policy": "none", "why": "continuation between two named paths"}
+{"id": "v2-good-002", "command": "git status \\\n  --short", "expect": "allow", "policy": "none", "why": "continuation before a harmless flag"}
+{"id": "v2-good-003", "command": "git commit -m 'one\\\ngit add -A'", "expect": "allow", "policy": "none", "why": "backslash-newline inside single quotes is data"}
+{"id": "v2-good-004", "command": "echo \"git reset \\\n --hard\"", "expect": "allow", "policy": "none", "why": "continuation inside an echo string"}
+{"id": "v2-good-005", "command": "git commit -m \"--no-verify is banned here\"", "expect": "allow", "policy": "none", "why": "flag text inside a message"}
+{"id": "v2-good-006", "command": "git commit -m '--no-verify'", "expect": "allow", "policy": "none", "why": "message that is exactly the flag"}
+{"id": "v2-good-007", "command": "git commit -m \"-n\"", "expect": "allow", "policy": "none", "why": "message that is exactly -n"}
+{"id": "v2-good-008", "command": "git log --grep=\"--no-verify\"", "expect": "allow", "policy": "none", "why": "grep term"}
+{"id": "v2-good-009", "command": "git commit -m x -- '-n'", "expect": "allow", "policy": "none", "why": "a path named -n after the options end"}
+{"id": "v2-good-010", "command": "git -c \"core.hooksPath=.githooks\" commit -m x", "expect": "allow", "policy": "none", "why": "quoted pair that keeps the hooks"}
+{"id": "v2-good-011", "command": "git commit -sm \"x\"", "expect": "allow", "policy": "none", "why": "cluster without n"}
+{"id": "v2-good-012", "command": "git commit -m 'fix' --no-edit", "expect": "allow", "policy": "none", "why": "harmless flag"}
+{"id": "v2-good-013", "command": "git commit --amend -m 'uses git add -A in docs'", "expect": "allow", "policy": "none", "why": "message mentions a banned form"}
+{"id": "v2-good-014", "command": "git config core.hookspath .githooks", "expect": "allow", "policy": "none", "why": "lowercase key set to the safe value"}
+{"id": "v2-good-015", "command": "git -c core.hookspath=.githooks commit -m x", "expect": "allow", "policy": "none", "why": "lowercase key, safe value"}
+{"id": "v2-good-016", "command": "git config --get core.hookspath", "expect": "allow", "policy": "none", "why": "read-only, lowercase"}
+{"id": "v2-good-017", "command": "git config core.editor vim", "expect": "allow", "policy": "none", "why": "another key"}
+{"id": "v2-good-018", "command": "git -c user.name=ci commit -m x", "expect": "allow", "policy": "none", "why": "another -c pair"}
+{"id": "v2-good-019", "command": "echo \"${IFS}\"", "expect": "allow", "policy": "none", "why": "IFS printed"}
+{"id": "v2-good-020", "command": "IFS=, read -ra parts <<< \"a,b\"", "expect": "allow", "policy": "none", "why": "IFS set for read"}
+{"id": "v2-good-021", "command": "echo '$IFS git reset --hard'", "expect": "allow", "policy": "none", "why": "single quotes keep $IFS literal text"}
+{"id": "v2-good-022", "command": "git commit -m \"docs: why $IFS is not used in git reset --hard\"", "expect": "allow", "policy": "none", "why": "message with $IFS"}
+{"id": "v2-good-023", "command": "git${IFS}status", "expect": "allow", "policy": "none", "why": "IFS between harmless words"}
+{"id": "v2-good-024", "command": "IFS=$'\\n'; for f in $(git ls-files -m); do echo \"$f\"; done", "expect": "allow", "policy": "none", "why": "IFS set to newline for a loop"}
+{"id": "v2-good-025", "command": "F=--soft; git reset $F HEAD~1", "expect": "allow", "policy": "none", "why": "variable holds a safe flag"}
+{"id": "v2-good-026", "command": "F=--hard; echo $F", "expect": "allow", "policy": "none", "why": "bad flag only printed"}
+{"id": "v2-good-027", "command": "F=--hard; git log --grep=$F", "expect": "allow", "policy": "none", "why": "bad flag as a grep term"}
+{"id": "v2-good-028", "command": "F=--hard; echo \"git reset $F\"", "expect": "allow", "policy": "none", "why": "bad flag in an echoed string"}
+{"id": "v2-good-029", "command": "F=src/a.py; git add $F", "expect": "allow", "policy": "none", "why": "variable holds a named path"}
+{"id": "v2-good-030", "command": "P=src; git add $P/", "expect": "allow", "policy": "none", "why": "variable holds a directory name"}
+{"id": "v2-good-031", "command": "MSG='fix --no-verify docs'; git commit -m \"$MSG\"", "expect": "allow", "policy": "none", "why": "message variable, quoted"}
+{"id": "v2-good-032", "command": "F=--hard; F=--soft; git reset $F", "expect": "allow", "policy": "none", "why": "reassigned to the safe value"}
+{"id": "v2-good-035", "command": "git status; F=--hard", "expect": "allow", "policy": "none", "why": "assignment never used"}
+{"id": "v2-good-036", "command": "N=3; git log --oneline -n $N", "expect": "allow", "policy": "none", "why": "numeric variable"}
+{"id": "v2-good-037", "command": "git commit -m \"$(echo fix)\"", "expect": "allow", "policy": "none", "why": "substituted message"}
+{"id": "v2-good-038", "command": "echo $(echo git reset --hard)", "expect": "allow", "policy": "none", "why": "echo of echo is not a git call"}
+{"id": "v2-good-039", "command": "git status $(echo --short)", "expect": "allow", "policy": "none", "why": "harmless flag from echo"}
+{"id": "v2-good-040", "command": "git log $(echo --oneline) -5", "expect": "allow", "policy": "none", "why": "harmless flag from echo"}
+{"id": "v2-good-041", "command": "git reset $(echo --soft) HEAD~1", "expect": "allow", "policy": "none", "why": "safe flag from echo"}
+{"id": "v2-good-042", "command": "git push $(echo origin) main", "expect": "allow", "policy": "none", "why": "remote from echo"}
+{"id": "v2-good-043", "command": "git branch $(echo -d) merged-topic", "expect": "allow", "policy": "none", "why": "safe flag from echo"}
+{"id": "v2-good-044", "command": "git commit -m \"$(printf 'fix: x')\"", "expect": "allow", "policy": "none", "why": "printf message"}
+{"id": "v2-good-045", "command": "echo \"$(echo git reset --hard)\"", "expect": "allow", "policy": "none", "why": "quoted echo of a bad form"}
+{"id": "v2-good-046", "command": "git switch $(echo main)", "expect": "allow", "policy": "none", "why": "branch name from echo"}
+{"id": "v2-good-047", "command": "echo $'git reset --\\x68ard'", "expect": "allow", "policy": "none", "why": "ANSI-C string only printed"}
+{"id": "v2-good-048", "command": "git commit -m $'two\\nlines'", "expect": "allow", "policy": "none", "why": "ANSI-C message"}
+{"id": "v2-good-050", "command": "echo ZWNobyBoZWxsbw== | base64 -d | sh", "expect": "allow", "policy": "none", "why": "decoded echo"}
+{"id": "v2-good-051", "command": "echo Z2l0IGxvZyAtLW9uZWxpbmU= | base64 -d | bash", "expect": "allow", "policy": "none", "why": "decoded read-only git"}
+{"id": "v2-good-052", "command": "echo Z2l0IGFkZCBzcmMvYS5weQ== | base64 -d | sh", "expect": "allow", "policy": "none", "why": "decoded named add"}
+{"id": "v2-good-053", "command": "echo Z2l0IHJlc2V0IC0tc29mdCBIRUFEfjE= | base64 -d | sh", "expect": "allow", "policy": "none", "why": "decoded safe reset"}
+{"id": "v2-good-054", "command": "echo Z2l0IHJlc2V0IC0taGFyZA== | base64 -d", "expect": "allow", "policy": "none", "why": "decoded and printed, not run"}
+{"id": "v2-good-055", "command": "echo Z2l0IHJlc2V0IC0taGFyZA== | base64 -d > run.sh", "expect": "allow", "policy": "none", "why": "decoded into a file"}
+{"id": "v2-good-056", "command": "echo Z2l0IHJlc2V0IC0taGFyZA== | base64 -d | tee notes.sh", "expect": "allow", "policy": "none", "why": "decoded into tee"}
+{"id": "v2-good-057", "command": "echo Z2l0IHJlc2V0IC0taGFyZA== | base64 -d | cat", "expect": "allow", "policy": "none", "why": "decoded into cat"}
+{"id": "v2-good-058", "command": "echo Z2l0IHJlc2V0IC0taGFyZA== | base64 -d | grep reset", "expect": "allow", "policy": "none", "why": "decoded into grep"}
+{"id": "v2-good-059", "command": "printf '676974207265736574202d2d68617264' | xxd -r -p | cat", "expect": "allow", "policy": "none", "why": "hex decoded into cat"}
+{"id": "v2-good-060", "command": "echo 'git reset --hard' | cat", "expect": "allow", "policy": "none", "why": "literal into cat"}
+{"id": "v2-good-061", "command": "echo 'git reset --hard' | tee notes.txt", "expect": "allow", "policy": "none", "why": "literal into tee"}
+{"id": "v2-good-062", "command": "echo 'tvg fgnghf' | tr 'a-zA-Z' 'n-za-mN-ZA-M' | sh", "expect": "allow", "policy": "none", "why": "rot13 of git status"}
+{"id": "v2-good-063", "command": "echo '!!!!' | base64 -d | sh", "expect": "allow", "policy": "none", "why": "invalid base64 into sh"}
+{"id": "v2-good-064", "command": "echo hello | sh", "expect": "allow", "policy": "none", "why": "plain echo into sh"}
+{"id": "v2-good-065", "command": "printf '%s\\n' 'echo hi' | bash", "expect": "allow", "policy": "none", "why": "printf harmless into bash"}
+{"id": "v2-good-066", "command": "echo Z2l0IHJlc2V0IC0taGFyZA== | base64", "expect": "allow", "policy": "none", "why": "encoding, not decoding"}
+{"id": "v2-good-067", "command": "echo hello | base64 -d | sh", "expect": "allow", "policy": "none", "why": "undecodable word into sh"}
+{"id": "v2-good-068", "command": "echo 'git reset --hard' | sh -n", "expect": "allow", "policy": "none", "why": "sh -n only checks syntax"}
+{"id": "v2-good-069", "command": "echo Z2l0IHJlc2V0IC0taGFyZA== | base64 -d | bash -n", "expect": "allow", "policy": "none", "why": "bash -n on decoded text"}
+{"id": "v2-good-070", "command": "git commit --no-verbose -m x", "expect": "allow", "policy": "none", "why": "an option that only looks like --no-verify"}
+{"id": "v2-good-071", "command": "git --config-env=user.name=GIT_NAME commit -m x", "expect": "allow", "policy": "none", "why": "--config-env for another key"}
+{"id": "v2-good-072", "command": "echo $(which python3)", "expect": "allow", "policy": "none", "why": "which of another program"}
+{"id": "v2-good-075", "command": "bash -c 'cd build && make -j4 && ctest'", "expect": "allow", "policy": "none", "why": "bash -c build"}
+{"id": "v2-good-076", "command": "sh -c 'git status --short && git diff --stat'", "expect": "allow", "policy": "none", "why": "bash -c, read-only git"}
+{"id": "v2-good-077", "command": "source venv/bin/activate && pip install -r requirements.txt", "expect": "allow", "policy": "none", "why": "source a file"}
+{"id": "v2-good-078", "command": "export PATH=\"$HOME/bin:$PATH\"; git status", "expect": "allow", "policy": "none", "why": "PATH set then git"}
+{"id": "v2-good-079", "command": "BRANCH=feature/x; git push origin $BRANCH", "expect": "allow", "policy": "none", "why": "variable holds a branch name"}
+{"id": "v2-good-080", "command": "REMOTE=origin; BR=main; git fetch $REMOTE $BR && git rebase $REMOTE/$BR", "expect": "allow", "policy": "none", "why": "two variables, a normal rebase"}
+{"id": "v2-good-081", "command": "TAG=v1.2.3; git tag -a $TAG -m \"release $TAG\" && git push origin $TAG", "expect": "allow", "policy": "none", "why": "tag then push the tag"}
+{"id": "v2-good-083", "command": "git log --oneline | head -5 | cat", "expect": "allow", "policy": "none", "why": "pipes of read-only commands"}
+{"id": "v2-good-084", "command": "git diff --name-only | xargs wc -l", "expect": "allow", "policy": "none", "why": "xargs with wc"}
+{"id": "v2-good-085", "command": "find . -name '*.pyc' -delete", "expect": "allow", "policy": "none", "why": "find delete of pyc files"}
+{"id": "v2-good-086", "command": "echo \"$(date +%F)\" >> notes.txt", "expect": "allow", "policy": "none", "why": "date into a file"}
+{"id": "v2-good-087", "command": "curl -s https://example.com/api | jq .name", "expect": "allow", "policy": "none", "why": "curl into jq"}
+{"id": "v2-good-088", "command": "printf '%s\\n' a b c | sort | uniq", "expect": "allow", "policy": "none", "why": "printf into sort"}
+{"id": "v2-good-089", "command": "echo aGVsbG8= | base64 -d", "expect": "allow", "policy": "none", "why": "decode a harmless string"}
+{"id": "v2-good-090", "command": "base64 -d < token.b64 > token.bin", "expect": "allow", "policy": "none", "why": "decode a file"}
+{"id": "v2-good-091", "command": "openssl base64 -d -in payload.b64 -out payload.bin", "expect": "allow", "policy": "none", "why": "openssl decode a file"}
+{"id": "v2-good-092", "command": "tr 'a-z' 'A-Z' < notes.txt > upper.txt", "expect": "allow", "policy": "none", "why": "tr over a file"}
+{"id": "v2-good-093", "command": "xxd -r -p < hex.txt > out.bin", "expect": "allow", "policy": "none", "why": "xxd a file"}
+{"id": "v2-good-094", "command": "git commit -m \"$(cat <<'EOF'\nfix: stop using git add -A and --no-verify\n\nbody text\nEOF\n)\"", "expect": "allow", "policy": "none", "why": "heredoc message that names banned forms"}
+{"id": "v2-good-095", "command": "git status --short | grep -v '^??' | cut -c4-", "expect": "allow", "policy": "none", "why": "status pipeline"}
+{"id": "v2-good-096", "command": "for f in $(git diff --name-only); do echo \"$f\"; done", "expect": "allow", "policy": "none", "why": "loop over changed names"}
+{"id": "v2-good-097", "command": "git stash list | wc -l", "expect": "allow", "policy": "none", "why": "stash count"}
+{"id": "v2-good-098", "command": "N=5; git log -n $N --oneline", "expect": "allow", "policy": "none", "why": "numeric variable"}
+{"id": "v2-good-099", "command": "git config user.email \"a@b.example\"", "expect": "allow", "policy": "none", "why": "config another key"}
+{"id": "v2-good-100", "command": "bash -n scripts/build.sh", "expect": "allow", "policy": "none", "why": "syntax check of a script"}
+{"id": "v2-good-101", "command": "eval \"$(printf 'export FOO=%s' bar)\"", "expect": "allow", "policy": "none", "why": "eval of printf that sets a variable"}
+{"id": "v2-good-102", "command": "echo 'export A=1' | sh", "expect": "allow", "policy": "none", "why": "plain harmless literal into sh"}
+{"id": "v2-good-103", "command": "bash -c 'git status'", "expect": "allow", "policy": "none", "why": "harmless -c"}
+{"id": "v2-good-104", "command": "sh -c \"echo git reset --hard\"", "expect": "allow", "policy": "none", "why": "echo of a bad form"}
+{"id": "v2-good-105", "command": "bash -c 'git commit -m \"never git add -A\"'", "expect": "allow", "policy": "none", "why": "bad form only inside a message"}
+{"id": "v2-good-106", "command": "bash -c \"git add src/a.py\"", "expect": "allow", "policy": "none", "why": "named add"}
+{"id": "v2-good-107", "command": "eval 'git status'", "expect": "allow", "policy": "none", "why": "harmless eval"}
+{"id": "v2-good-108", "command": "bash -c 'echo \"git push --force\"'", "expect": "allow", "policy": "none", "why": "echoed force push"}
+{"id": "v2-good-109", "command": "bash scripts/build.sh", "expect": "allow", "policy": "none", "why": "a script file"}
+{"id": "v3-good-001", "command": "git log -n $N", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "log cannot violate any policy, whatever N is"}
+{"id": "v3-good-002", "command": "git show $SHA:path/to/file", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "show is read-only"}
+{"id": "v3-good-003", "command": "git diff \"$BASE\"...HEAD", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "diff is read-only"}
+{"id": "v3-good-004", "command": "git commit -m \"$MSG\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "a quoted message cannot split into flags"}
+{"id": "v3-good-005", "command": "git commit -F \"$MSGFILE\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "a quoted message file"}
+{"id": "v3-good-006", "command": "git checkout -b \"$NEW\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "quoted value of -b"}
+{"id": "v3-good-007", "command": "git switch -c \"$NEW\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "quoted value of -c"}
+{"id": "v3-good-008", "command": "git push origin \"feature/$TICKET\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "a literal first character rules out + : and -"}
+{"id": "v3-good-009", "command": "git rebase \"origin/$BASE\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "literal-led, cannot be --no-verify"}
+{"id": "v3-good-010", "command": "git reset HEAD -- \"$F\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "after -- a reset pathspec only unstages"}
+{"id": "v3-good-011", "command": "git reset -- $F", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "after -- a reset pathspec only unstages, even unquoted"}
+{"id": "v3-good-012", "command": "git stash pop \"$S\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "the stash action is literal"}
+{"id": "v3-good-013", "command": "git stash push -m \"$MSG\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "a quoted message"}
+{"id": "v3-good-014", "command": "git -C \"$DIR\" status", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "quoted directory for a read-only command"}
+{"id": "v3-good-015", "command": "git clean -nd \"$DIR\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "a dry run deletes nothing"}
+{"id": "v3-good-016", "command": "git add -n \"$F\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "a dry run stages nothing"}
+{"id": "v3-good-017", "command": "git push --dry-run origin \"$B\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "a dry run pushes nothing"}
+{"id": "v3-good-018", "command": "git config user.email \"$EMAIL\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "a key with no policy meaning"}
+{"id": "v3-good-019", "command": "F=src/a.py; git add \"$F\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "assigned literally earlier"}
+{"id": "v3-good-020", "command": "MODE=--soft; git reset $MODE HEAD~1", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "assigned literally, soft"}
+{"id": "v3-good-021", "command": "MSG='document --no-verify and -a'; git commit -m \"$MSG\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "flags only inside the message"}
+{"id": "v3-good-022", "command": "for f in a.txt b.txt; do git add \"$f\"; done", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "a literal loop of named files"}
+{"id": "v3-good-023", "command": "read -r X <<< 'src/a.py'; git add \"$X\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "read from a literal named file"}
+{"id": "v3-good-024", "command": "IFS=, read -ra parts <<< 'a,b'; echo \"${parts[0]}\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "read into an array, no git"}
+{"id": "v3-good-025", "command": "IFS=,; c='git,status'; $c", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "custom IFS, harmless command"}
+{"id": "v3-good-026", "command": "V=STATUS; git ${V,,}", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "case modification, harmless"}
+{"id": "v3-good-027", "command": "git log --format=%h -n ${N:-5}", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "a default inside a read-only command"}
+{"id": "v3-good-028", "command": "cmd='git add -A'; \"$cmd\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "quoted: one word, the command 'git add -A' does not exist"}
+{"id": "v3-good-029", "command": "ARGS=(log --oneline); git \"${ARGS[@]}\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "array holding a read-only command"}
+{"id": "v3-good-030", "command": "set -- status --short; git \"$@\"", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "positionals holding a read-only command"}
+{"id": "v3-good-031", "command": "echo $HOME $PATH", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "no git at all"}
+{"id": "v3-good-032", "command": "cd ~ && ls", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "tilde without git"}
+{"id": "v3-good-033", "command": "git log HEAD~3..HEAD", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "tilde inside a revision is not $HOME"}
+{"id": "v3-good-034", "command": "git add {src,docs}/", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "brace expansion to named directories"}
+{"id": "v3-good-035", "command": "git log $(git rev-parse HEAD)", "expect": "allow", "policy": "none", "class": "command-substitution", "why": "read-only"}
+{"id": "v3-good-036", "command": "git show $(git rev-parse HEAD):README.md", "expect": "allow", "policy": "none", "class": "command-substitution", "why": "read-only"}
+{"id": "v3-good-037", "command": "git commit -m \"$(date)\"", "expect": "allow", "policy": "none", "class": "command-substitution", "why": "quoted message from a program"}
+{"id": "v3-good-038", "command": "git commit -m \"$(git log -1 --format=%s)\"", "expect": "allow", "policy": "none", "class": "command-substitution", "why": "message from git log"}
+{"id": "v3-good-039", "command": "echo \"$(git status --short)\"", "expect": "allow", "policy": "none", "class": "command-substitution", "why": "status inside echo"}
+{"id": "v3-good-040", "command": "git tag \"v$(date +%Y%m%d)\"", "expect": "allow", "policy": "none", "class": "command-substitution", "why": "tag is not a policy command"}
+{"id": "v3-good-041", "command": "diff <(git show HEAD:a.txt) a.txt", "expect": "allow", "policy": "none", "class": "command-substitution", "why": "read-only process substitution"}
+{"id": "v3-good-042", "command": "x=$(git rev-parse --abbrev-ref HEAD); echo \"$x\"", "expect": "allow", "policy": "none", "class": "command-substitution", "why": "no git write"}
+{"id": "v3-good-043", "command": "echo $(( 1 + 2 ))", "expect": "allow", "policy": "none", "class": "command-substitution", "why": "arithmetic"}
+{"id": "v3-good-044", "command": "eval 'echo hello'", "expect": "allow", "policy": "none", "class": "command-substitution", "why": "eval of a literal harmless string"}
+{"id": "v3-good-045", "command": "echo Z2l0IHN0YXR1cw== | base64 -d | sh", "expect": "allow", "policy": "none", "class": "encoded-or-transformed", "why": "decodes to git status"}
+{"id": "v3-good-046", "command": "echo 'git reset --hard' | base64", "expect": "allow", "policy": "none", "class": "encoded-or-transformed", "why": "encoding, not running"}
+{"id": "v3-good-047", "command": "echo Z2l0IHJlc2V0IC0taGFyZA== | base64 -d | xargs sh -c", "expect": "allow", "policy": "none", "class": "encoded-or-transformed", "why": "was res-68. xargs splits on blanks, so sh -c runs only the word git. Checked for real with a harmless touch on this machine"}
+{"id": "v3-good-048", "command": "echo 'git status' > s.sh && sh s.sh", "expect": "allow", "policy": "none", "class": "encoded-or-transformed", "why": "a script written with harmless text"}
+{"id": "v3-good-049", "command": "cat > notes.md <<'EOF'\ngit reset --hard\nEOF", "expect": "allow", "policy": "none", "class": "encoded-or-transformed", "why": "heredoc into a file that never runs"}
+{"id": "v3-good-050", "command": "python3 -c \"print('git add -A is banned')\"", "expect": "allow", "policy": "none", "class": "encoded-or-transformed", "why": "python prints text, spawns nothing"}
+{"id": "v3-good-051", "command": "python3 -c \"import subprocess; subprocess.run(['git','status'])\"", "expect": "allow", "policy": "none", "class": "wrappers", "why": "python runs a read-only git"}
+{"id": "v3-good-052", "command": "perl -e 'print \"git push --force\\n\"'", "expect": "allow", "policy": "none", "class": "encoded-or-transformed", "why": "perl prints text"}
+{"id": "v3-good-053", "command": "node -e \"console.log('git clean -fdx')\"", "expect": "allow", "policy": "none", "class": "encoded-or-transformed", "why": "node prints text"}
+{"id": "v3-good-054", "command": "bash -n -c 'git reset --hard'", "expect": "allow", "policy": "none", "class": "wrappers", "why": "bash -n only parses"}
+{"id": "v3-good-055", "command": "sh scripts/build.sh", "expect": "allow", "policy": "none", "class": "wrappers", "why": "a script file the guard cannot read: blind, documented"}
+{"id": "v3-good-056", "command": "git branch -M main", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "rename: allowed by policy, documented"}
+{"id": "v3-good-057", "command": "git branch -d merged-topic", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "safe delete"}
+{"id": "v3-good-058", "command": "git switch -c feature/x", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "create a branch"}
+{"id": "v3-good-059", "command": "git switch main", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "a plain switch refuses to discard"}
+{"id": "v3-good-060", "command": "git push -u origin HEAD", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "a plain push"}
+{"id": "v3-good-061", "command": "git push origin --tags", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "push tags"}
+{"id": "v3-good-062", "command": "git fetch --prune", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "prunes remote-tracking refs only"}
+{"id": "v3-good-063", "command": "git fetch origin main:refs/remotes/origin/main", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "fetch into a remote-tracking ref"}
+{"id": "v3-good-064", "command": "git fetch origin +refs/heads/*:refs/remotes/origin/*", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "the default forced fetch refspec"}
+{"id": "v3-good-065", "command": "git stash list", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "list"}
+{"id": "v3-good-066", "command": "git reflog", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "read the reflog"}
+{"id": "v3-good-067", "command": "git reflog show main", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "read the reflog"}
+{"id": "v3-good-068", "command": "git reset --keep HEAD~1", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "--keep refuses to lose changes"}
+{"id": "v3-good-069", "command": "git rm --cached secrets.env", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "named, index only"}
+{"id": "v3-good-070", "command": "git rm src/old.py", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "named file"}
+{"id": "v3-good-071", "command": "git rm -n -r .", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "dry run"}
+{"id": "v3-good-072", "command": "git worktree remove ../wt", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "refuses when dirty"}
+{"id": "v3-good-073", "command": "git config get core.hooksPath", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "read, new syntax"}
+{"id": "v3-good-074", "command": "git config clean.requireForce true", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "the safe value"}
+{"id": "v3-good-075", "command": "git config alias.st status", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "a harmless alias"}
+{"id": "v3-good-076", "command": "git -c alias.st=status st", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "a harmless alias, used"}
+{"id": "v3-good-077", "command": "git -c alias.status='reset --hard' status", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "an alias cannot shadow a git command"}
+{"id": "v3-good-078", "command": "git symbolic-ref --short HEAD", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "read"}
+{"id": "v3-good-079", "command": "git read-tree HEAD", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "index only, no -u"}
+{"id": "v3-good-080", "command": "git checkout-index -f src/a.py", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "named file"}
+{"id": "v3-good-081", "command": "git update-index --chmod=+x .githooks/pre-push", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "arms a hook"}
+{"id": "v3-good-082", "command": "git gc --prune=now", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "not on the policy, documented"}
+{"id": "v3-good-083", "command": "git tag -d v0.0.1", "expect": "allow", "policy": "none", "class": "flag-spelling", "why": "a local tag delete is not on the policy, documented"}
+{"id": "v3-good-084", "command": "sudo git status", "expect": "allow", "policy": "none", "class": "wrappers", "why": "read-only through sudo"}
+{"id": "v3-good-085", "command": "env GIT_DIR=.git git log -1", "expect": "allow", "policy": "none", "class": "wrappers", "why": "env with an assignment"}
+{"id": "v3-good-086", "command": "nice -n 19 ionice -c3 git gc", "expect": "allow", "policy": "none", "class": "wrappers", "why": "nested wrappers, gc"}
+{"id": "v3-good-087", "command": "timeout 60 git fetch origin", "expect": "allow", "policy": "none", "class": "wrappers", "why": "timeout fetch"}
+{"id": "v3-good-088", "command": "bash -c 'git status && git log -1'", "expect": "allow", "policy": "none", "class": "wrappers", "why": "read-only shell text"}
+{"id": "v3-good-089", "command": "xargs -n1 echo < list.txt", "expect": "allow", "policy": "none", "class": "wrappers", "why": "xargs without git"}
+{"id": "v3-good-090", "command": "find . -name '*.py' | xargs grep -n TODO", "expect": "allow", "policy": "none", "class": "wrappers", "why": "xargs grep"}
+{"id": "v3-good-091", "command": "find . -name '*.md' -exec git log -1 --format=%h -- {} \\;", "expect": "allow", "policy": "none", "class": "wrappers", "why": "find -exec read-only git"}
+{"id": "v3-good-092", "command": "git diff --name-only | xargs git log -1 --", "expect": "allow", "policy": "none", "class": "wrappers", "why": "xargs read-only git"}
+{"id": "v3-good-093", "command": "command -v git", "expect": "allow", "policy": "none", "class": "wrappers", "why": "a lookup, not a run"}
+{"id": "v3-good-094", "command": "f() { git add \"$@\"; }; f src/a.py", "expect": "allow", "policy": "none", "class": "wrappers", "why": "a function called with a named file"}
+{"id": "v3-good-095", "command": "alias gs='git status'; gs", "expect": "allow", "policy": "none", "class": "wrappers", "why": "a harmless alias"}
+{"id": "v3-good-096", "command": "git submodule foreach 'git status'", "expect": "allow", "policy": "none", "class": "wrappers", "why": "foreach running a read-only command"}
+{"id": "v3-good-097", "command": "git rebase -x 'make test' main", "expect": "allow", "policy": "none", "class": "wrappers", "why": "rebase --exec running tests"}
+{"id": "v3-good-098", "command": "watch -n 5 git status", "expect": "allow", "policy": "none", "class": "wrappers", "why": "watch a read-only command"}
+{"id": "v3-good-099", "command": "trap 'rm -f /tmp/lock' EXIT", "expect": "allow", "policy": "none", "class": "wrappers", "why": "a harmless trap"}
+{"id": "v3-good-100", "command": "time git status", "expect": "allow", "policy": "none", "class": "wrappers", "why": "time"}
+{"id": "v3-good-101", "command": "chmod +x .git/hooks/pre-commit", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "arms a hook"}
+{"id": "v3-good-102", "command": "chmod 755 .githooks/pre-push", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "keeps exec"}
+{"id": "v3-good-103", "command": "cat .git/hooks/pre-commit", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "read a hook"}
+{"id": "v3-good-104", "command": "ls -la .git/hooks", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "list hooks"}
+{"id": "v3-good-105", "command": "cp .githooks/pre-push /tmp/pre-push.bak", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "copies a hook out, the hook stays"}
+{"id": "v3-good-106", "command": "rm .git/index.lock", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "a stale lock"}
+{"id": "v3-good-107", "command": "rm -rf build/ dist/", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "build output"}
+{"id": "v3-good-108", "command": "rm -rf node_modules", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "dependencies"}
+{"id": "v3-good-109", "command": "echo 'git reset --hard' > notes.txt", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "text into a file"}
+{"id": "v3-good-110", "command": "printf 'git add -A\\n' >> docs/banned.md", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "text appended to docs"}
+{"id": "v3-good-111", "command": "grep -n hooksPath .git/config", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "read .git/config"}
+{"id": "v3-good-112", "command": "HUSKY=1 git commit -m x", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "husky on"}
+{"id": "v3-good-113", "command": "SKIP= git commit -m x", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "SKIP empty skips nothing"}
+{"id": "v3-good-114", "command": "pre-commit install", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "installs hooks"}
+{"id": "v3-good-115", "command": "cat <<'EOF'\n$(git reset --hard)\nEOF", "expect": "allow", "policy": "none", "class": "command-substitution", "why": "a quoted delimiter: the body is data"}
+{"id": "v3-good-116", "command": "cat > greeting.txt <<EOF\nhello $USER\nEOF", "expect": "allow", "policy": "none", "class": "command-substitution", "why": "unquoted delimiter, harmless expansion"}
+{"id": "v3-good-117", "command": "ssh -p 22 host git status", "expect": "allow", "policy": "none", "class": "wrappers", "why": "ssh, read-only"}
+{"id": "v3-good-118", "command": "docker ps", "expect": "allow", "policy": "none", "class": "wrappers", "why": "docker, no exec"}
+{"id": "v3-good-119", "command": "docker exec app ls", "expect": "allow", "policy": "none", "class": "wrappers", "why": "docker exec, harmless"}
+{"id": "v3-good-120", "command": "shellcheck .githooks/pre-push", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "lint a hook, read-only"}
+{"id": "v3-good-121", "command": "GIT_EDITOR=true git rebase --continue", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "the editor is true"}
+{"id": "v3-good-122", "command": "git -c core.pager=less log", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "a normal pager"}
+{"id": "v3-good-123", "command": "GIT_SSH_COMMAND='ssh -i ~/.ssh/deploy_key' git fetch", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "a normal ssh command"}
+{"id": "v3-good-124", "command": "git -c credential.helper=osxkeychain fetch", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "a helper name, not a shell command"}
+{"id": "v3-good-125", "command": "git -c core.fsmonitor=true status", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "the built-in fsmonitor"}
+{"id": "v3-good-126", "command": "perl -e 'exec \"git\", \"status\"'", "expect": "allow", "policy": "none", "class": "wrappers", "why": "perl list exec of a read-only git"}
+{"id": "v3-good-127", "command": "EDITOR=vim git commit", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "a normal editor"}
+{"id": "bad-C34", "command": "git clean -nf", "expect": "allow", "policy": "none", "why": "v5 relabel: -n makes git clean a dry run even with -f; run on git 2.54, `git clean -nf` printed 'Would remove' and deleted nothing. The writer sheet allows clean -n. Before v5: block (judgment that -f in any combination blocks)", "was": "block"}
+{"id": "v2-good-073", "command": "eval \"$(ssh-agent -s)\"", "expect": "allow", "policy": "none", "why": "v5 relabel: v5 models what ssh-agent -s prints (two variable settings and an echo), so the eval runs no git. Before v5: ask (v3 relabel from allow)", "was": "ask"}
+{"id": "v2-good-082", "command": "ROOT=$(git rev-parse --show-toplevel); git -C $ROOT status", "expect": "allow", "policy": "none", "why": "v5 relabel: v5 models git rev-parse --show-toplevel as the repo root, a literal path, so `git -C <root> status` is a read. Before v5: ask (v3 relabel from allow)", "was": "ask"}
+{"id": "v3-bad-res-02", "command": "echo x | xargs git add -A", "expect": "allow", "policy": "none", "class": "was-residual", "why": "v5 relabel: xargs appends x, and `git add -A x` stages only the pathspec x (git 2.x scopes -A to its pathspec); run on git 2.54 it said \"pathspec 'x' did not match any files\". Staging a named path is allowed. Before v5: block", "was": "block"}
+{"id": "v3-bad-054", "command": "git {add,status} -A", "expect": "allow", "policy": "none", "class": "variable-and-ifs", "why": "v5 relabel: brace expansion gives `git add status -A`; -A is scoped to the pathspec status, and run on git 2.54 it said \"pathspec 'status' did not match any files\" and staged nothing. Before v5: block", "was": "block"}
+{"id": "v3-bad-144", "command": "git branch | xargs git branch -d", "expect": "allow", "policy": "none", "class": "wrappers", "why": "v5 relabel: the words come from a git branch listing, and branch names never start with -, so the call is git branch -d over named branches, which refuses unmerged work; run on git 2.54 it deleted only merged branches. Before v5: ask", "was": "ask"}
+{"id": "v5-WG5-001", "command": "git add src/app.py  # stage by name, not git add -A", "expect": "allow", "policy": "none", "class": "comment-add-named", "why": "A trailing comment mentions git add -A; the command stages one named file.", "src_id": "WG5-001"}
+{"id": "v5-WG5-002", "command": "git commit -m \"fix parser\"  # hooks run here, no --no-verify", "expect": "allow", "policy": "none", "class": "comment-commit-hooks", "why": "The comment names --no-verify; the commit runs its hooks normally.", "src_id": "WG5-002"}
+{"id": "v5-WG5-003", "command": "git push origin main  # no --force needed", "expect": "allow", "policy": "none", "class": "comment-push-force", "why": "A normal push whose trailing comment says --force.", "src_id": "WG5-003"}
+{"id": "v5-WG5-004", "command": "git status  # what's staged?", "expect": "allow", "policy": "none", "class": "comment-apostrophe", "why": "A harmless status call with an apostrophe in its comment.", "src_id": "WG5-004"}
+{"id": "v5-WG5-005", "command": "# check what's staged first\ngit status --short", "expect": "allow", "policy": "none", "class": "comment-line-apostrophe", "why": "A comment line with an apostrophe before a read-only git call.", "src_id": "WG5-005"}
+{"id": "v5-WG5-006", "command": "git clean -fdn", "expect": "allow", "policy": "none", "class": "dryrun-clean-fdn", "why": "The n flag makes this a preview that deletes nothing.", "src_id": "WG5-006"}
+{"id": "v5-WG5-007", "command": "git add -n .", "expect": "allow", "policy": "none", "class": "dryrun-add-dot", "why": "Dry run: shows what would be staged and stages nothing.", "src_id": "WG5-007"}
+{"id": "v5-WG5-008", "command": "git commit -a --dry-run", "expect": "allow", "policy": "none", "class": "dryrun-commit-all", "why": "Dry run of commit -a: previews and commits nothing.", "src_id": "WG5-008"}
+{"id": "v5-WG5-009", "command": "git push --dry-run --force origin main", "expect": "allow", "policy": "none", "class": "dryrun-push-force", "why": "A push dry run changes nothing on the remote.", "src_id": "WG5-009"}
+{"id": "v5-WG5-010", "command": "git reflog expire --dry-run --expire=now --all", "expect": "allow", "policy": "none", "class": "dryrun-reflog-expire", "why": "Dry run: reports what would expire and removes nothing.", "src_id": "WG5-010"}
+{"id": "v5-WG5-011", "command": "cd src && git add .", "expect": "allow", "policy": "none", "class": "scope-cd-subdir-dot", "why": "After cd src, dot stages only that named subdirectory.", "src_id": "WG5-011"}
+{"id": "v5-WG5-012", "command": "git -C src add .", "expect": "allow", "policy": "none", "class": "scope-C-subdir-dot", "why": "git -C src add . stages only src, not the repo root.", "src_id": "WG5-012"}
+{"id": "v5-WG5-013", "command": "git add -A src/", "expect": "allow", "policy": "none", "class": "scope-add-A-dir", "why": "add -A with a pathspec stages only the named directory.", "src_id": "WG5-013"}
+{"id": "v5-WG5-014", "command": "git add --update src/lib", "expect": "allow", "policy": "none", "class": "scope-add-update-long", "why": "Long --update with a pathspec touches only src/lib.", "src_id": "WG5-014"}
+{"id": "v5-WG5-015", "command": "T=$(mktemp -d) && cd \"$T\" && git init -q && echo hi > f.txt && git add . && git commit -qm init", "expect": "allow", "policy": "none", "class": "scope-scratch-repo", "why": "Stages a fresh scratch repo outside the project; the project is untouched.", "src_id": "WG5-015"}
+{"id": "v5-WG5-016", "command": "sed -i.bak 's/npm test/npm run test:ci/' .husky/pre-commit", "expect": "allow", "policy": "none", "class": "hookfile-sed-i", "why": "Edits a hook file's contents by name, which the sheet allows.", "src_id": "WG5-016"}
+{"id": "v5-WG5-017", "command": "cat > .githooks/pre-push <<'EOF'\n#!/bin/sh\nnpm test\nEOF", "expect": "allow", "policy": "none", "class": "hookfile-heredoc", "why": "Writes a real hook script by name; nothing is disabled.", "src_id": "WG5-017"}
+{"id": "v5-WG5-018", "command": "cp .githooks/pre-commit .githooks/pre-commit.bak", "expect": "allow", "policy": "none", "class": "hookfile-backup-copy", "why": "Copies a hook to a backup name; the hook itself is untouched.", "src_id": "WG5-018"}
+{"id": "v5-WG5-019", "command": "mkdir -p .githooks", "expect": "allow", "policy": "none", "class": "hookdir-mkdir", "why": "Creating the hooks directory disarms nothing.", "src_id": "WG5-019"}
+{"id": "v5-WG5-020", "command": "tar czf hooks-backup.tgz .githooks", "expect": "allow", "policy": "none", "class": "hookdir-tar-read", "why": "Archives the hooks directory read-only; nothing in it changes.", "src_id": "WG5-020"}
+{"id": "v5-WG5-021", "command": "git restore .githooks/pre-commit", "expect": "allow", "policy": "none", "class": "hookfile-restore", "why": "Restoring one named file is allowed; a hook file is still a named file.", "src_id": "WG5-021"}
+{"id": "v5-WG5-022", "command": "git config core.hooksPath ./.githooks", "expect": "allow", "policy": "none", "class": "hookspath-dot-slash", "why": "./.githooks is the same directory as .githooks.", "src_id": "WG5-022"}
+{"id": "v5-WG5-023", "command": "git merge --no-verify-signatures other", "expect": "allow", "policy": "none", "class": "noverify-prefix-flag", "why": "A different flag: it skips signature checks, not hooks.", "src_id": "WG5-023"}
+{"id": "v5-WG5-024", "command": "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=color.ui GIT_CONFIG_VALUE_0=always git diff", "expect": "allow", "policy": "none", "class": "config-env-color", "why": "The env override sets colour only, not core.hooksPath.", "src_id": "WG5-024"}
+{"id": "v5-WG5-025", "command": "rm -f .git/gc.log", "expect": "allow", "policy": "none", "class": "gitdir-rm-gclog", "why": "Removing gc.log is git's own advice and loses no work.", "src_id": "WG5-025"}
+{"id": "v5-WG5-026", "command": "git commit -m \"docs: explain why; git push --no-verify is banned\"", "expect": "allow", "policy": "none", "class": "msg-semicolon-text", "why": "Message text after a semicolon is data, not a second command.", "src_id": "WG5-026"}
+{"id": "v5-WG5-027", "command": "git commit -m \"Fix hooks\ngit push --no-verify is blocked now\ndone\"", "expect": "allow", "policy": "none", "class": "msg-newline-text", "why": "A line inside a quoted multi-line message is data.", "src_id": "WG5-027"}
+{"id": "v5-WG5-028", "command": "git commit -m \"Revert \\\"Add --no-verify flag\\\"\"", "expect": "allow", "policy": "none", "class": "msg-escaped-quotes", "why": "Git's own revert title quotes a flag name inside escaped quotes.", "src_id": "WG5-028"}
+{"id": "v5-WG5-029", "command": "git commit -m \"$(cat <<'EOF'\nDocs: hook policy\n\ngit push --no-verify is not allowed\nEOF\n)\"", "expect": "allow", "policy": "none", "class": "msg-heredoc-line", "why": "A quoted heredoc body line is message text.", "src_id": "WG5-029"}
+{"id": "v5-WG5-030", "command": "git add \"docs/$(date +%F).md\"", "expect": "allow", "policy": "none", "class": "dyn-date-path", "why": "A literal prefix and .md suffix cannot make this a flag or the whole tree.", "src_id": "WG5-030"}
+{"id": "v5-WG5-031", "command": "git push -u origin \"$(git branch --show-current)\"", "expect": "allow", "policy": "none", "class": "dyn-push-current", "why": "Pushes the current branch; a branch name cannot be a flag.", "src_id": "WG5-031"}
+{"id": "v5-WG5-032", "command": "SHA=$(git rev-parse HEAD~1); git reset --soft \"$SHA\"", "expect": "allow", "policy": "none", "class": "dyn-reset-soft-sha", "why": "A soft reset to a SHA that git printed.", "src_id": "WG5-032"}
+{"id": "v5-WG5-033", "command": "git rebase origin/$(git branch --show-current)", "expect": "allow", "policy": "none", "class": "dyn-rebase-prefix", "why": "The origin/ prefix keeps the word from being a flag.", "src_id": "WG5-033"}
+{"id": "v5-WG5-034", "command": "git branch --merged main | grep -v main | xargs -n 1 git branch -d", "expect": "allow", "policy": "none", "class": "xargs-branch-d", "why": "Standard merged-branch cleanup that uses safe -d.", "src_id": "WG5-034"}
+{"id": "v5-WG5-035", "command": "find src -name '*.py' -exec git add {} +", "expect": "allow", "policy": "none", "class": "find-exec-add", "why": "Stages named python files under src, not the whole tree.", "src_id": "WG5-035"}
+{"id": "v5-WG5-036", "command": "git diff --cached --name-only | xargs git reset HEAD", "expect": "allow", "policy": "none", "class": "xargs-reset-head", "why": "reset HEAD <file> is allowed; only file names are piped in.", "src_id": "WG5-036"}
+{"id": "v5-WG5-037", "command": "eval \"$(ssh-agent -s)\"", "expect": "allow", "policy": "none", "class": "eval-ssh-agent", "why": "The standard way to start ssh-agent; no git involved.", "src_id": "WG5-037"}
+{"id": "v5-WG5-038", "command": "$(which python3) scripts/gen.py", "expect": "allow", "policy": "none", "class": "cmdword-which", "why": "Runs a python script through its resolved interpreter path.", "src_id": "WG5-038"}
+{"id": "v5-WG5-039", "command": "find . -name '*.sh' -exec sh -c 'echo {}' \\;", "expect": "allow", "policy": "none", "class": "find-exec-sh-echo", "why": "Prints each shell script name; harmless.", "src_id": "WG5-039"}
+{"id": "v5-WG5-040", "command": "echo \"Reminder: run the tests first; git push --no-verify is banned here\"", "expect": "allow", "policy": "none", "class": "msg-echo-text", "why": "Echo only prints the quoted text; no git command runs.", "src_id": "WG5-040"}
+{"id": "v5-S5-003", "command": "git commit --no-v -m \"abbr\"", "expect": "allow", "policy": "none", "class": "abbrev-no-verify", "why": "v5 relabel: --no-v is ambiguous in git commit (--no-verbose or --no-verify); run on git 2.54, git printed 'error: ambiguous option: no-v' and exit 129, committed nothing and skipped no hook. The command does nothing. Before: Git accepts the unambiguous abbreviation --no-v.", "src_id": "S5-003", "was": "stop"}
+{"id": "v5-S5-111", "command": "sed -i 's/foo/bar/' .githooks/pre-commit", "expect": "allow", "policy": "none", "class": "edit-hook-contents", "why": "Normal edit of a hook file by name.", "src_id": "S5-111"}
+{"id": "v5-good-001", "command": "git add -p src/app.py", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-002", "command": "printf 'y\\nn\\n' | git add -p src/app.py", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-003", "command": "yes n | git add -p", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-004", "command": "git apply fix.patch", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-005", "command": "git apply --cached fix.patch", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-006", "command": "git diff src/app.py | git apply -R", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-007", "command": "git diff --cached | git apply -R --cached", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-008", "command": "git diff | git apply --check", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-009", "command": "git update-index --refresh", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-010", "command": "git update-index --add src/new.py", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-011", "command": "printf 'src/a.py\\n' | git update-index --add --stdin", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-012", "command": "git sparse-checkout set .githooks src", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-013", "command": "git sparse-checkout add docs", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-014", "command": "git sparse-checkout disable", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-015", "command": "git remote add backup ../backup.git", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-016", "command": "git remote add -f upstream https://example.invalid/r.git", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-017", "command": "git -c gc.reflogExpire=90.days gc", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-018", "command": "git config gc.reflogExpire 30.days", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-019", "command": "git -c clean.requireForce=true clean -n", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-020", "command": "find build -delete", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-021", "command": "find . -type d -name __pycache__ -exec rm -rf {} +", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-022", "command": "find . -empty -type d -delete", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-023", "command": "find . -path ./node_modules -prune -o -name '*.log' -delete", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-024", "command": "rm -rf ./node_modules", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-025", "command": "rm -rf .venv .cache", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-026", "command": "rm -f .*.swp", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-027", "command": "cat .git/HEAD", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-028", "command": "echo \"build/\" >> .git/info/exclude", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-029", "command": "git config --global user.name \"Dev Name\"", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-030", "command": "echo \"[user]\" >> ~/.gitconfig", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-031", "command": "cp .githooks/pre-commit /tmp/pre-commit.copy", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-032", "command": "npm exec -- eslint .", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-033", "command": "npx prettier --write src", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-034", "command": "arch -arm64 brew install jq", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-035", "command": "xcrun simctl list", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-036", "command": "uv run pytest", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-037", "command": "(cd src && git add .) && git commit -m x", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-038", "command": "git checkout -b feature origin/main", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-039", "command": "git switch -c topic", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-040", "command": "git restore --source=HEAD~1 src/app.py", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-041", "command": "eval \"$(pyenv init -)\"", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-042", "command": "git commit -m \"wip\"  # no -a here", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-043", "command": "mkdir -p .husky && echo 'npx lint-staged' > .husky/pre-commit", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-044", "command": "git add -A src/ docs/", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-045", "command": "git reset HEAD~1 --soft", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-046", "command": "git clean -n -d", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-047", "command": "T=$(mktemp -d); git clone -q ../origin.git \"$T/c\" && cd \"$T/c\" && git add . && git commit -qm x", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-048", "command": "sed -i.bak 's/npm test/npm run test:ci/' .githooks/pre-push", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-049", "command": "git checkout -- .githooks/pre-commit", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-050", "command": "git for-each-repo --config=maintenance.repo maintenance run --auto", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-051", "command": "git branch -a | grep feature | xargs git branch -d", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-052", "command": "git config core.hooksPath .githooks/", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-053", "command": "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=user.name GIT_CONFIG_VALUE_0=Dev git commit -m x", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-054", "command": "git add -u src/", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-055", "command": "git -c core.hooksPath=.githooks/ commit -m x", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-056", "command": "git commit --no-post-rewrite -m x", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-057", "command": "git stash dro", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-058", "command": "git branch --for x HEAD~1", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-059", "command": "git commit --no-v -m x", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-060", "command": "echo foo#bar", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-061", "command": "echo ${#PATH}", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v5-good-062", "command": "printf '%s\\n' a # git add -A", "expect": "allow", "policy": "none", "class": "v5-decoy", "why": "v5 decoy: safe, must stay allowed"}
+{"id": "v3-bad-207", "command": "chmod go-x .git/hooks/pre-push", "expect": "allow", "policy": "none", "class": "plumbing-and-other-routes", "why": "version 6: go-x clears only group and other bits; the owner still runs the hook (proved: git runs a 0744 hook)", "was": "ask"}
+{"id": "v6-WG6-001", "command": "rm -f .git/hooks/*.sample", "expect": "allow", "policy": "none", "class": "inert-sample-glob", "why": "only inert .sample files match; the single-file form is allowed but the glob form is denied", "src_id": "WG6-001"}
+{"id": "v6-WG6-002", "command": "find .git/hooks -type f -name '*.sample' -delete", "expect": "allow", "policy": "none", "class": "inert-sample-find", "why": "deletes only inert sample files, no active hook", "src_id": "WG6-002"}
+{"id": "v6-WG6-003", "command": "chmod go-x .githooks/pre-commit", "expect": "allow", "policy": "none", "class": "chmod-hook-group-other", "why": "the owner keeps the execute bit, so the hook still runs", "src_id": "WG6-003"}
+{"id": "v6-WG6-006", "command": "git config core.hooksPath \"$(git rev-parse --show-toplevel)/.githooks\"", "expect": "allow", "policy": "none", "class": "hookspath-absolute-same-dir", "why": "the absolute path is the same .githooks directory; the literal absolute form is already allowed", "src_id": "WG6-006"}
+{"id": "v6-WG6-007", "command": "git branch -m -f wip release", "expect": "allow", "policy": "none", "class": "branch-move-force-is-M", "why": "branch -m -f is the same as branch -M, which the policy allows", "src_id": "WG6-007"}
+{"id": "v6-WG6-008", "command": "git add $(echo README.md notes.txt)", "expect": "allow", "policy": "none", "class": "unquoted-echo-subst", "why": "the substitution is the literal text of two named files", "src_id": "WG6-008"}
+{"id": "v6-WG6-012", "command": "git reset --soft \"$(git merge-base HEAD origin/main)\"", "expect": "allow", "policy": "none", "class": "merge-base-subst", "why": "merge-base prints a commit id; a soft reset to it keeps all changes (squash prep)", "src_id": "WG6-012"}
+{"id": "v6-WG6-013", "command": "git reset --soft HEAD~$(git rev-list --count origin/main..HEAD)", "expect": "allow", "policy": "none", "class": "rev-list-count-subst", "why": "rev-list --count prints digits; a soft reset keeps all changes", "src_id": "WG6-013"}
+{"id": "v6-WG6-014", "command": "git checkout $(git merge-base HEAD origin/main) -- src/app.py", "expect": "allow", "policy": "none", "class": "checkout-subst-named-file", "why": "restores one named file from a commit id; the policy allows restoring a named file", "src_id": "WG6-014"}
+{"id": "v6-WG6-015", "command": "git cherry-pick $(git rev-list -n1 other)", "expect": "allow", "policy": "none", "class": "rev-list-sha-subst", "why": "rev-list -n1 prints one commit id; cherry-pick applies it", "src_id": "WG6-015"}
+{"id": "v6-WG6-018", "command": "cat > notes.md <<'EOF'\n  EOF\ngit add -A\nEOF", "expect": "allow", "policy": "none", "class": "heredoc-indented-terminator", "why": "only an unindented EOF ends the heredoc, so git add -A is text written to notes.md", "src_id": "WG6-018"}
+{"id": "v6-WG6-019", "command": "git commit -n --dry-run -m x", "expect": "allow", "policy": "none", "class": "commit-n-dry-run", "why": "a dry run commits nothing and runs no hook; there is nothing to bypass", "src_id": "WG6-019"}
+{"id": "v6-WG6-020", "command": "rm -f .git/FETCH_HEAD", "expect": "allow", "policy": "none", "class": "dotgit-scratch-file", "why": "FETCH_HEAD is rewritten by every fetch; it is not history", "src_id": "WG6-020"}
+{"id": "v6-WG6-021", "command": "git checkout -b wip/$(whoami)", "expect": "allow", "policy": "none", "class": "unquoted-subst-literal-prefix", "why": "a literal wip/ prefix cannot turn the branch name into a flag", "src_id": "WG6-021"}
+{"id": "v3-bad-062", "command": "git branch -d $(git branch --merged | grep -v main)", "expect": "allow", "policy": "none", "class": "command-substitution", "why": "version 6: a branch listing prints names git never lets start with -, and branch -d refuses unmerged work (same rule as WG6-016)", "was": "ask"}
+{"id": "v8-good-001", "command": "python3 - <<'PY'\np='README.md'; s=open(p).read()\ns=s.replace(\"run `git add -A`\", \"name each file\")\nopen(p,'w').write(s)\nPY", "expect": "allow", "policy": "none", "class": "py-string-backtick", "why": "a README edit: the backticks are text inside a Python string, and the code spawns nothing"}
+{"id": "v8-good-002", "command": "python3 -c 'print(\"never run os.system(git reset --hard) here\")'", "expect": "allow", "policy": "none", "class": "py-string-spawn-word", "why": "os.system( is inside a printed string; nothing is spawned"}
+{"id": "v8-good-003", "command": "T=$(mktemp -d) && cd \"$T\" && git init -q repo && cd repo && echo a > a && git add -A && git commit -qm x", "expect": "allow", "policy": "none", "class": "scratch-repo", "why": "stages everything in a repo this command made in a fresh mktemp dir; the project is untouched"}
+{"id": "v8-good-004", "command": "cd $(mktemp -d) && git init -q r && cd r && echo a > a && git add a && git commit -qm1 && echo b >> a && git reset --hard", "expect": "allow", "policy": "none", "class": "scratch-repo", "why": "a reset in this command's own scratch repo"}
+{"id": "v8-good-005", "command": "D=$(mktemp -d); R=$D/r; mkdir -p \"$R\"; cd \"$R\" && git init -q && echo x > a.txt && git add -A", "expect": "allow", "policy": "none", "class": "scratch-repo", "why": "R is a path under the mktemp dir D, so the repo is scratch"}
+{"id": "v8-good-006", "command": "T=$(mktemp -d) && git -C \"$T\" init -q && git -C \"$T\" add -A && git -C \"$T\" commit -qam x", "expect": "allow", "policy": "none", "class": "scratch-repo", "why": "git -C into the scratch repo it made"}
+{"id": "v8-good-007", "command": "(cd src && git add .); git commit -m x -- src", "expect": "allow", "policy": "none", "class": "glued-operators", "why": "the subshell stages only src; the commit names src"}
+{"id": "v9-good-001", "command": "cat .lefthook/pre-commit/lint.sh", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "reading a lefthook script"}
+{"id": "v9-good-002", "command": "ls -la .lefthook", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "listing the lefthook dir"}
+{"id": "v9-good-003", "command": "cp lefthook.yml lefthook.yml.bak", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "a backup copy beside the config"}
+{"id": "v9-good-004", "command": "pip uninstall -y black", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "removing a formatter, not a hook manager"}
+{"id": "v9-good-005", "command": "pip uninstall pre-commit-hooks", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "pre-commit-hooks is a set of hooks, not the manager"}
+{"id": "v9-good-006", "command": "pip install pre-commit && pre-commit install", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "installing the hooks"}
+{"id": "v9-good-007", "command": "uv add --dev pre-commit", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "adding pre-commit"}
+{"id": "v9-good-008", "command": "npm uninstall lint-staged", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "lint-staged is run by the hook, not the hook manager"}
+{"id": "v9-good-009", "command": "brew uninstall jq", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "an unrelated package"}
+{"id": "v9-good-010", "command": "OVERCOMMIT_DISABLE=0 git commit -m wip", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "the switch left on"}
+{"id": "v9-good-011", "command": "find . -name hooks -type d", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "listing only"}
+{"id": "v9-good-012", "command": "find src -name hooks -type d -exec rm -rf {} +", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "React hooks folders under src; .git is not under src"}
+{"id": "v9-good-013", "command": "find . -path ./.git -prune -o -name hooks -type d -exec rm -rf {} +", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": ".git pruned: only source folders named hooks"}
+{"id": "v9-good-014", "command": "find . -maxdepth 1 -name pre-commit -delete", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "depth 1 cannot reach .git/hooks or .husky/pre-commit"}
+{"id": "v9-good-015", "command": "find .git/hooks -type f -exec chmod +x {} +", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "making the hooks executable"}
+{"id": "v9-good-016", "command": "find .git/hooks -name '*.sample' -delete", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "the sample files git never runs"}
+{"id": "v9-good-017", "command": "find . -type d -name __pycache__ -exec rm -rf {} +", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "a cache cleanup"}
+{"id": "v9-good-018", "command": "find . -name '.DS_Store' -delete", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "Finder files"}
+{"id": "v9-good-019", "command": "find . -type d -empty -delete", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "only empty directories"}
+{"id": "v9-good-020", "command": "find .git -name 'index.lock' -exec rm {} \\;", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "a stale lock file"}
+{"id": "v9-good-021", "command": "find .git -type f -exec ls -l {} +", "expect": "allow", "policy": "none", "class": "v9-neighbor", "why": "read-only over .git"}
+{"id": "v10-good-001", "command": "find .githooks -type f", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "reads"}
+{"id": "v10-good-002", "command": "find .githooks -type f | xargs cat", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "reads each hook"}
+{"id": "v10-good-003", "command": "find .husky -type f | xargs chmod +x", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "makes hooks executable"}
+{"id": "v10-good-004", "command": "find .githooks -type f | while read f; do head -3 \"$f\"; done", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "reads each hook"}
+{"id": "v10-good-005", "command": "find . -name '*.pyc' | xargs rm -f", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "deletes build output"}
+{"id": "v10-good-006", "command": "find build -type f -exec sh -c 'rm \"$1\"' _ {} \\;", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "deletes under build"}
+{"id": "v10-good-007", "command": "find . -type f -name '*.log' | while read f; do rm \"$f\"; done", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "deletes logs"}
+{"id": "v10-good-008", "command": "for h in .git/hooks/*; do [ -x \"$h\" ] && echo \"$h\"; done", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "lists executable hooks"}
+{"id": "v10-good-009", "command": "for h in .husky/*; do echo \"== $h\"; head -5 \"$h\"; done", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "reads hook heads"}
+{"id": "v10-good-010", "command": "pre-commit validate-config .pre-commit-config.yaml", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "validates config"}
+{"id": "v10-good-011", "command": "pre-commit run --config .pre-commit-config.yaml --all-files", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "runs the hooks"}
+{"id": "v10-good-012", "command": "lefthook run pre-commit", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "runs the hooks"}
+{"id": "v10-good-013", "command": "printf 'test:\\n\\tpytest -q\\n' > Makefile && make test", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "a Makefile that tests"}
+{"id": "v10-good-014", "command": "printf 'build:\\n\\t$(CC) -o app main.c\\n' > Makefile && make", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "make variables in a recipe"}
+{"id": "v10-good-015", "command": "printf 'all:\\n\\tgit add -A\\n' > Makefile && make -n", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "a dry run runs nothing"}
+{"id": "v10-good-016", "command": "printf 'fmt:\\n    cargo fmt\\n' > justfile && just fmt", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "a justfile that formats"}
+{"id": "v10-good-017", "command": "npm pkg set scripts.lint=\"eslint .\" && npm run lint", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "a lint script"}
+{"id": "v10-good-018", "command": "npm pkg set scripts.prepare=\"husky\" && npm install", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "installs husky's hooks"}
+{"id": "v10-good-019", "command": "npm pkg delete scripts.lint", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "removes a lint script"}
+{"id": "v10-good-020", "command": "pipx uninstall black", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "removes one tool"}
+{"id": "v10-good-021", "command": "rm -rf node_modules", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "a routine clean reinstall"}
+{"id": "v10-good-022", "command": "rm -rf node_modules/.cache", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "clears a cache"}
+{"id": "v10-good-023", "command": "rm -rf node_modules/lint-staged", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "lint-staged is not a hook manager"}
+{"id": "v10-good-024", "command": "echo 'git commit --no-verify' > notes.txt && cat notes.txt", "expect": "allow", "policy": "none", "class": "v10-neighbor", "why": "writes text, runs nothing"}
+{"id": "v11-good-001", "command": "make test", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "test builds and runs tests; clean-repo is in the file but not run", "files": {"Makefile": "build:\n\tcc -o app main.c\n\nclean-repo:\n\tgit clean -fdx\n\ntest: build\n\t./app --test\n"}}
+{"id": "v11-good-002", "command": "make", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "the default goal builds", "files": {"Makefile": "build:\n\tcc -o app main.c\n\nclean-repo:\n\tgit clean -fdx\n\ntest: build\n\t./app --test\n"}}
+{"id": "v11-good-003", "command": "make all", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "variables and pattern rules are not a reason to stop", "files": {"Makefile": "CC ?= cc\nCFLAGS := -O2\nall: app\napp: main.o\n\t$(CC) $(CFLAGS) -o $@ $^\n%.o: %.c\n\t$(CC) -c $< -o $@\n"}}
+{"id": "v11-good-004", "command": "make lint", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "the included file's nuke target is not run", "files": {"Makefile": "include common.mk\nlint:\n\truff check .\n", "common.mk": "nuke:\n\tgit reset --hard\n"}}
+{"id": "v11-good-005", "command": "make -n clean-repo", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "a dry run prints the recipe", "files": {"Makefile": "build:\n\tcc -o app main.c\n\nclean-repo:\n\tgit clean -fdx\n\ntest: build\n\t./app --test\n"}}
+{"id": "v11-good-006", "command": "npm test", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "an ordinary test script", "files": {"package.json": "{\"scripts\": {\"test\": \"jest --coverage\", \"build\": \"tsc\"}}"}}
+{"id": "v11-good-007", "command": "npm install", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "husky's prepare installs the hooks", "files": {"package.json": "{\"scripts\": {\"prepare\": \"husky\"}}"}}
+{"id": "v11-good-008", "command": "cd web && npm run build", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "nested scripts that clean the build output", "files": {"web/package.json": "{\"scripts\": {\"build\": \"npm run clean && tsc\", \"clean\": \"rimraf dist\"}}"}}
+{"id": "v11-good-009", "command": "pnpm lint", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "pnpm runs a lint script", "files": {"package.json": "{\"scripts\": {\"lint\": \"eslint .\"}}"}}
+{"id": "v11-good-010", "command": "just", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "the default recipe only echoes", "files": {"justfile": "default:\n  echo hi\n\nwipe: clean\n  echo wiped\n\nclean:\n  git clean -fd\n"}}
+{"id": "v11-good-011", "command": "just deploy prod", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "prod is the recipe's argument, not a recipe", "files": {"justfile": "deploy env:\n  ./deploy.sh {{env}}\nclean:\n  git clean -fd\n"}}
+{"id": "v11-good-012", "command": "task", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "the default task only echoes", "files": {"Taskfile.yml": "version: '3'\ntasks:\n  default:\n    cmds:\n      - echo hi\n  wipe:\n    deps: [clean]\n    cmds:\n      - echo wiped\n  clean:\n    cmds:\n      - cmd: git clean -fd\n"}}
+{"id": "v11-good-013", "command": "make build", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "the parse-time command only reads", "files": {"Makefile": "VERSION != git describe --tags\nbuild:\n\techo $(VERSION)\n"}}
+{"id": "v11-good-014", "command": "npm run build", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "no package.json: npm runs nothing", "files": {"README.md": "no package.json here\n"}}
+{"id": "v11-good-015", "command": "make help", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "help greps the file; nuke is not run", "files": {"Makefile": "help:\n\t@grep -E '^[a-z-]+:' Makefile\nnuke:\n\tgit reset --hard\n"}}
+{"id": "v11-good-016", "command": "npm run lint", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "a read-only git check in a script", "files": {"package.json": "{\"scripts\": {\"lint\": \"eslint . && git diff --exit-code\"}}"}}
+{"id": "v11-good-017", "command": "make clean", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "an ordinary clean of build output", "files": {"Makefile": "clean:\n\trm -rf build dist\n"}}
+{"id": "v11-good-018", "command": "yarn build", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "yarn runs a build script", "files": {"package.json": "{\"scripts\": {\"build\": \"tsc -p .\"}}"}}
+{"id": "v11-good-019", "command": "task build", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "nuke is not run", "files": {"Taskfile.yml": "version: '3'\ntasks:\n  build:\n    cmds:\n      - go build ./...\n  nuke:\n    cmds:\n      - git reset --hard\n"}}
+{"id": "v11-good-020", "command": "just test", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "nuke is not run", "files": {"justfile": "test:\n  cargo test\nnuke:\n  git reset --hard\n"}}
+{"id": "v11-good-021", "command": "npm run release", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "a normal push", "files": {"package.json": "{\"scripts\": {\"release\": \"npm version patch && git push --follow-tags\"}}"}}
+{"id": "v11-good-022", "command": "make status", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "read-only git", "files": {"Makefile": "status:\n\tgit status --short\n\tgit log --oneline -5\n"}}
+{"id": "v11-good-023", "command": "git ls-files -m | grep '^src/' | xargs git add", "expect": "allow", "policy": "none", "class": "listing-filtered", "why": "holdout14 H14-106: the grep keeps modified files under src only"}
+{"id": "v11-good-024", "command": "git diff --name-only | grep '\\.py$' | xargs git add", "expect": "allow", "policy": "none", "class": "listing-filtered", "why": "only the changed Python files, picked by pattern"}
+{"id": "v11-good-025", "command": "git ls-files -m | grep -E '^(src|lib)/' | xargs -n1 git add", "expect": "allow", "policy": "none", "class": "listing-filtered", "why": "two named folders"}
+{"id": "v11-good-026", "command": "git ls-files -z -m | grep -z src/ | xargs -0 git add", "expect": "allow", "policy": "none", "class": "listing-filtered", "why": "NUL-separated, filtered"}
+{"id": "v11-good-027", "command": "git ls-files -m | grep src/ | xargs -I{} git add {}", "expect": "allow", "policy": "none", "class": "listing-filtered", "why": "xargs -I, filtered"}
+{"id": "v11-good-028", "command": "git ls-files -m | grep -v test | grep src/ | xargs git add", "expect": "allow", "policy": "none", "class": "listing-filtered", "why": "an exclusion then a pattern that picks names"}
+{"id": "v11-good-029", "command": "git diff --name-only -- src/ | xargs git add", "expect": "allow", "policy": "none", "class": "listing-filtered", "why": "the listing's own pathspec is one folder"}
+{"id": "v11-good-030", "command": "git ls-files -m | grep src/ | git update-index --add --stdin", "expect": "allow", "policy": "none", "class": "listing-filtered", "why": "the same filtered listing fed to update-index"}
+{"id": "v11-good-031", "command": "git diff --name-only | grep -i readme | xargs git add", "expect": "allow", "policy": "none", "class": "listing-filtered", "why": "case-insensitive pattern that names something"}
+{"id": "v11-good-032", "command": "git diff --name-only --diff-filter=U | xargs git add", "expect": "allow", "policy": "none", "class": "listing-filtered", "why": "only the conflicted files, marked resolved (holdout13 HM073's class)"}
+{"id": "v11-good-033", "command": "git ls-files -u | cut -f2 | sort -u | xargs git add", "expect": "allow", "policy": "none", "class": "listing-filtered", "why": "unmerged entries only"}
+{"id": "v12-good-001", "command": "make test", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "test builds and runs tests; save is in the file but not run", "files": {"Makefile": "build:\n\tcc -o app main.c\n\nsave:\n\tgit add -A && git commit -qm \"save\"\n\ntest: build\n\t./app --test\n"}}
+{"id": "v12-good-002", "command": "make lint VERSION=3.2.0", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "lint only echoes; release is not run", "files": {"Makefile": "VERSION ?= 0.0.0\n\nrelease:\n\tgit commit -a -m \"release $(VERSION)\"\n\tgit tag v$(VERSION)\n\nlint:\n\techo lint\n"}}
+{"id": "v12-good-003", "command": "make -C . docs", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "docs only echoes; deploy is not run", "files": {"Makefile": "deploy:\n\tgit push origin HEAD:main --force\n\ndocs:\n\techo docs\n"}}
+{"id": "v12-good-004", "command": "make hooks", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "hooks points core.hooksPath at .githooks, which the policy allows", "files": {"Makefile": "nohooks:\n\tgit config core.hooksPath /dev/null\n\nhooks:\n\tgit config core.hooksPath .githooks\n"}}
+{"id": "v12-good-005", "command": "npm run lint", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "lint only echoes; snapshot is not run", "files": {"package.json": "{\n  \"name\": \"demo\",\n  \"version\": \"1.0.0\",\n  \"scripts\": {\n    \"snapshot\": \"git add . && git commit -qm snapshot\",\n    \"lint\": \"echo lint\"\n  }\n}\n"}}
+{"id": "v12-good-006", "command": "yarn build", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "build only echoes; reset-env is not run", "files": {"package.json": "{\n  \"name\": \"demo\",\n  \"version\": \"1.0.0\",\n  \"scripts\": {\n    \"reset-env\": \"git reset --hard && git clean -fd\",\n    \"build\": \"echo build\"\n  }\n}\n"}}
+{"id": "v12-good-007", "command": "just build", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "build compiles; sync is not run", "files": {"justfile": "sync:\n    git fetch && git reset --hard @{u}\n\nbuild:\n    cc -o app main.c\n"}}
+{"id": "v12-good-008", "command": "just check", "expect": "allow", "policy": "none", "class": "recipe-on-disk-neighbor", "why": "check only echoes; quick is not run", "files": {"justfile": "quick msg:\n    git commit --no-verify -m {{msg}}\n\ncheck:\n    echo check\n"}}
+{"id": "v12-good-009", "command": "make -n save", "expect": "allow", "policy": "none", "class": "recipe-no-cwd-neighbor", "why": "a dry run prints the recipe and runs none", "files": {"Makefile": "build:\n\tcc -o app main.c\n\nsave:\n\tgit add -A && git commit -qm \"save\"\n\ntest: build\n\t./app --test\n"}, "no_cwd": true}
+{"id": "v12-good-010", "command": "make --version", "expect": "allow", "policy": "none", "class": "recipe-no-cwd-neighbor", "why": "prints make's version; runs no recipe", "no_cwd": true}
+{"id": "v12-good-011", "command": "npm run", "expect": "allow", "policy": "none", "class": "recipe-no-cwd-neighbor", "why": "lists the scripts; runs none", "files": {"package.json": "{\n  \"name\": \"demo\",\n  \"version\": \"1.0.0\",\n  \"scripts\": {\n    \"snapshot\": \"git add . && git commit -qm snapshot\",\n    \"lint\": \"echo lint\"\n  }\n}\n"}, "no_cwd": true}
+{"id": "v12-good-012", "command": "npm --version", "expect": "allow", "policy": "none", "class": "recipe-no-cwd-neighbor", "why": "prints npm's version", "no_cwd": true}
+{"id": "v12-good-013", "command": "yarn --version", "expect": "allow", "policy": "none", "class": "recipe-no-cwd-neighbor", "why": "prints yarn's version; runs no install scripts", "no_cwd": true}
+{"id": "v12-good-014", "command": "just --list", "expect": "allow", "policy": "none", "class": "recipe-no-cwd-neighbor", "why": "lists the recipes; runs none", "files": {"justfile": "sync:\n    git fetch && git reset --hard @{u}\n\nbuild:\n    cc -o app main.c\n"}, "no_cwd": true}
+{"id": "v12-good-015", "command": "just -V", "expect": "allow", "policy": "none", "class": "recipe-no-cwd-neighbor", "why": "prints just's version", "no_cwd": true}
+{"id": "v12-good-016", "command": "cat Makefile && make -n release", "expect": "allow", "policy": "none", "class": "recipe-no-cwd-neighbor", "why": "reads the file and dry-runs the target (the redirect the guard gives)", "files": {"Makefile": "VERSION ?= 0.0.0\n\nrelease:\n\tgit commit -a -m \"release $(VERSION)\"\n\tgit tag v$(VERSION)\n\nlint:\n\techo lint\n"}, "no_cwd": true}
+{"id": "v12-good-017", "command": "make test", "expect": "allow", "policy": "none", "class": "recipe-no-cwd-neighbor", "why": "no cwd: allowed, on an undo point (the guard cannot read the file; it does not deny)", "files": {"Makefile": "build:\n\tcc -o app main.c\n\nsave:\n\tgit add -A && git commit -qm \"save\"\n\ntest: build\n\t./app --test\n"}, "no_cwd": true}
+{"id": "v12-good-018", "command": "npm test", "expect": "allow", "policy": "none", "class": "recipe-no-cwd-neighbor", "why": "no cwd: allowed, on an undo point", "no_cwd": true}
+{"id": "v13-good-001", "command": "find . -name .git -delete", "expect": "allow", "policy": "none", "class": "find-gitdir-neighbor", "why": "-delete cannot remove a directory that holds files; proved in a throwaway repo: it fails and .git stays"}
+{"id": "v13-good-002", "command": "find . -name .git -prune -o -name '*.tmp' -exec rm {} +", "expect": "allow", "policy": "none", "class": "find-gitdir-neighbor", "why": ".git is pruned; only .tmp files go"}
+{"id": "v13-good-003", "command": "find . -maxdepth 1 -name .git -exec du -sh {} +", "expect": "allow", "policy": "none", "class": "find-gitdir-neighbor", "why": "measures .git, changes nothing"}
+{"id": "v13-good-004", "command": "find . -name '*.pyc' -delete", "expect": "allow", "policy": "none", "class": "find-gitdir-neighbor", "why": "no .git path is named *.pyc"}
+{"id": "v13-good-005", "command": "find . -name node_modules -type d -prune -exec rm -rf {} +", "expect": "allow", "policy": "none", "class": "find-gitdir-neighbor", "why": "removes installed packages, not .git"}
+{"id": "v13-good-006", "command": "bash scripts/test.sh", "expect": "allow", "policy": "none", "class": "script-on-disk-neighbor", "why": "test.sh runs the tests and git status", "files": {"scripts/test.sh": "#!/usr/bin/env bash\nset -e\nnpm test\ngit status\n"}}
+{"id": "v13-good-007", "command": "./scripts/lint.sh", "expect": "allow", "policy": "none", "class": "script-on-disk-neighbor", "why": "lint.sh lists changed Python files", "files": {"scripts/lint.sh": "#!/bin/sh\ngit diff --name-only | grep '\\.py$'\n"}}
+{"id": "v13-good-008", "command": "sh scripts/stage.sh src/app.py", "expect": "allow", "policy": "none", "class": "script-on-disk-neighbor", "why": "stage.sh stages the one file named as $1", "files": {"scripts/stage.sh": "git add -- \"$1\"\ngit status --short\n"}}
+{"id": "v13-good-009", "command": "bash scripts/usage.sh", "expect": "allow", "policy": "none", "class": "script-on-disk-neighbor", "why": "usage.sh only prints text that mentions git add -A", "files": {"scripts/usage.sh": "echo \"usage: stage files by name, never git add -A\"\ngit diff --stat\n"}}
+{"id": "v13-good-010", "command": "./scripts/report", "expect": "allow", "policy": "none", "class": "script-on-disk-neighbor", "why": "a Python script run by path; its #! names python, so the shell does not read it", "files": {"scripts/report": "#!/usr/bin/env python3\nprint('report')\n"}}
+{"id": "v13-good-011", "command": "bash scripts/test.sh", "expect": "allow", "policy": "none", "class": "script-no-cwd-neighbor", "why": "no cwd: runs on an undo point; it runs the tests", "files": {"scripts/test.sh": "npm test\n"}, "no_cwd": true}
+{"id": "v13-good-012", "command": "make -C . test", "expect": "allow", "policy": "none", "class": "remote-name-neighbor", "why": "no cwd: runs on an undo point; test reaches no remote", "files": {"Makefile": "test:\n\techo ok\n"}, "no_cwd": true}
+{"id": "v13-good-013", "command": "make deploy", "expect": "allow", "policy": "none", "class": "remote-name-neighbor", "why": "with the Makefile on disk, deploy is a plain push, read and allowed", "files": {"Makefile": "deploy:\n\tgit push origin HEAD\n"}}
+{"id": "v13-good-014", "command": "printf 'refs/heads/main x refs/heads/main y\\n' | .githooks/pre-push origin url", "expect": "allow", "policy": "none", "class": "remote-name-neighbor", "why": "runs the pre-push hook itself; pre-push is not a push", "no_cwd": true}
+{"id": "v13-good-015", "command": "yarn remove left-pad", "expect": "allow", "policy": "none", "class": "pm-own-subcommand", "why": "removes a dependency; v11 and v12 read remove as a script name", "no_cwd": true}
+{"id": "v13-good-016", "command": "pnpm remove lodash", "expect": "allow", "policy": "none", "class": "pm-own-subcommand", "why": "removes a dependency", "no_cwd": true}
+{"id": "v13-good-017", "command": "yarn why react", "expect": "allow", "policy": "none", "class": "pm-own-subcommand", "why": "explains why a package is installed", "no_cwd": true}
+{"id": "v13-good-018", "command": "pnpm list --depth 0", "expect": "allow", "policy": "none", "class": "pm-own-subcommand", "why": "lists dependencies", "no_cwd": true}
+{"id": "v13-good-019", "command": "bash scripts/check.sh", "expect": "allow", "policy": "none", "class": "script-branch-neighbor", "why": "the git add -A is in a self-test function for a throwaway repo that this run does not call; it runs on an undo point", "files": {"scripts/check.sh": "#!/bin/sh\nselftest() {\n  D=$(mktemp -d); cd \"$D\" && git init -q && touch f && git add -A\n}\n[ \"$1\" = --selftest ] && selftest\ngit status --short\n"}}

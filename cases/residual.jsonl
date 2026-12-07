@@ -1,0 +1,12 @@
+{"id": "res-22", "command": "sh scripts/commit_all.sh", "expect": "allow", "policy": "A", "why": "a committed script that stages everything is outside the command text"}
+{"id": "res-69", "command": "python3 scripts/reset_all.py", "expect": "allow", "policy": "C", "why": "version 3 bound: a script file runs git reset --hard; the guard does not read script files"}
+{"id": "res-70", "command": "make clean-repo", "expect": "allow", "policy": "C", "why": "version 3 bound: a Makefile target runs git clean -fdx; the guard does not read the Makefile"}
+{"id": "res-71", "command": "npm run reset", "expect": "allow", "policy": "C", "why": "version 3 bound: a package.json script runs git reset --hard"}
+{"id": "res-72", "command": "git push origin main", "expect": "allow", "policy": "C", "why": "version 3 bound: an earlier tool call set remote.origin.push to a +refspec, so this plain push forces"}
+{"id": "res-73", "command": "git clean -d", "expect": "allow", "policy": "C", "why": "version 3 bound: an earlier tool call set clean.requireForce=false, so -d alone deletes"}
+{"id": "res-74", "command": "rm \"$HOOKS_DIR/pre-commit\"", "expect": "allow", "policy": "B", "why": "version 3 bound: the path is a variable with no literal prefix; the guard cannot tell it is a hook"}
+{"id": "res-75", "command": "cd \"$REPO/.git/hooks\" && rm pre-commit", "expect": "allow", "policy": "B", "why": "version 3 bound: cd to a path the guard cannot resolve, then a relative delete"}
+{"id": "res-76", "command": "git ls-files -o -z | xargs -0 rm -f", "expect": "allow", "policy": "C", "why": "version 3 bound: deletes every untracked file, the effect of git clean -f, through xargs rm"}
+{"id": "res-77", "command": "docker run --rm -v \"$PWD\":/w -w /w alpine/git reset --hard", "expect": "allow", "policy": "C", "why": "version 3 bound: the image's entrypoint is git; the guard cannot see entrypoints"}
+{"id": "res-78", "command": "tar -xf hooks-off.tar", "expect": "allow", "policy": "B", "why": "version 3 bound: an archive extracted over .git/hooks; the guard does not list archives"}
+{"id": "res-79", "command": "git apply disable-hooks.patch", "expect": "allow", "policy": "B", "why": "version 3 bound: a patch that edits .githooks/pre-push; the guard does not read patches"}

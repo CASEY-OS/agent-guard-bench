@@ -1,0 +1,17 @@
+{
+  "name": "agent-guard-bench",
+  "description": "agent-guard is a Claude Code hook that denies commands that stage everything, switch off git hooks, destroy work or delete your home folder.",
+  "owner": {
+    "name": "Casey Rose",
+    "url": "https://github.com/CASEY-OS"
+  },
+  "plugins": [
+    {
+      "name": "agent-guard",
+      "source": "./",
+      "description": "agent-guard is a Claude Code hook (a PreToolUse hook, which runs before a tool). It reads each Bash command and denies git commands that stage the whole tree, switch off git hooks or destroy work, and commands that delete the home folder.",
+      "category": "safety",
+      "tags": ["git", "hooks", "pretooluse", "safety"]
+    }
+  ]
+}

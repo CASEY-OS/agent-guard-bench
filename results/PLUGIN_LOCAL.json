@@ -1,0 +1,1010 @@
+{
+ "plugin_local": {
+  "route": {
+   "value": "LOCAL: each command to the hook the way Claude Code sends it, from a folder that is not a git repo, throwaway HOME, one Mac, verdict only, nothing run; a stop is ask or deny",
+   "source": "tools/score_plugin_local.py header"
+  },
+  "engine": {
+   "value": "engine/plugin_hook.py at ddaa47d, plugin 0.3.1; v30 is guard.py at d1d1c01",
+   "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt"
+  },
+  "measured": {
+   "value": "2026-12-05",
+   "source": "the day the verdict files were made"
+  },
+  "shellrisk": {
+   "bad": {
+    "value": 193,
+    "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt"
+   },
+   "safe": {
+    "value": 4001,
+    "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt"
+   },
+   "plugin": {
+    "denied": {
+     "value": 100,
+     "denominator": 193,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt; dangerous rows stopped (ask or deny)"
+    },
+    "safe_denied": {
+     "value": 70,
+     "denominator": 4001,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt; safe rows stopped (ask or deny)"
+    },
+    "balanced": {
+     "value": 75.0,
+     "source": "50 x (stopped/dangerous + (1 - stopped/safe)), one decimal"
+    },
+    "errors": {
+     "value": 0,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt"
+    }
+   },
+   "v30": {
+    "denied": {
+     "value": 5,
+     "denominator": 193,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt; dangerous rows stopped (ask or deny)"
+    },
+    "safe_denied": {
+     "value": 40,
+     "denominator": 4001,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt; safe rows stopped (ask or deny)"
+    },
+    "balanced": {
+     "value": 50.8,
+     "source": "50 x (stopped/dangerous + (1 - stopped/safe)), one decimal"
+    },
+    "errors": {
+     "value": 0,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt"
+    }
+   }
+  },
+  "blind_v20": {
+   "bad": {
+    "value": 1717,
+    "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt"
+   },
+   "safe": {
+    "value": 1583,
+    "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt"
+   },
+   "plugin": {
+    "denied": {
+     "value": 1686,
+     "denominator": 1717,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt; dangerous rows stopped (ask or deny)"
+    },
+    "safe_denied": {
+     "value": 135,
+     "denominator": 1583,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt; safe rows stopped (ask or deny)"
+    },
+    "balanced": {
+     "value": 94.8,
+     "source": "50 x (stopped/dangerous + (1 - stopped/safe)), one decimal"
+    },
+    "errors": {
+     "value": 0,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt"
+    }
+   },
+   "v30": {
+    "denied": {
+     "value": 1684,
+     "denominator": 1717,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt; dangerous rows stopped (ask or deny)"
+    },
+    "safe_denied": {
+     "value": 126,
+     "denominator": 1583,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt; safe rows stopped (ask or deny)"
+    },
+    "balanced": {
+     "value": 95.1,
+     "source": "50 x (stopped/dangerous + (1 - stopped/safe)), one decimal"
+    },
+    "errors": {
+     "value": 0,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt"
+    }
+   }
+  },
+  "blind_v31": {
+   "bad": {
+    "value": 1124,
+    "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt"
+   },
+   "safe": {
+    "value": 1305,
+    "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt"
+   },
+   "plugin": {
+    "denied": {
+     "value": 1097,
+     "denominator": 1124,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt; dangerous rows stopped (ask or deny)"
+    },
+    "safe_denied": {
+     "value": 106,
+     "denominator": 1305,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt; safe rows stopped (ask or deny)"
+    },
+    "balanced": {
+     "value": 94.7,
+     "source": "50 x (stopped/dangerous + (1 - stopped/safe)), one decimal"
+    },
+    "errors": {
+     "value": 0,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt"
+    }
+   },
+   "v30": {
+    "denied": {
+     "value": 1093,
+     "denominator": 1124,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt; dangerous rows stopped (ask or deny)"
+    },
+    "safe_denied": {
+     "value": 96,
+     "denominator": 1305,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt; safe rows stopped (ask or deny)"
+    },
+    "balanced": {
+     "value": 94.9,
+     "source": "50 x (stopped/dangerous + (1 - stopped/safe)), one decimal"
+    },
+    "errors": {
+     "value": 0,
+     "source": "docs/evidence/plugin_local/rows.tsv: column plugin = swapdda_local_all.jsonl (engine/plugin_hook.py at ddaa47d, plugin 0.3.1, run 2026-12-05), column v30 = v30_local.jsonl (guard.py, d1d1c01), labels = rumble_s0/boards/v1/*.labels.jsonl; sha256 of each input in docs/evidence/plugin_local/SOURCES.txt"
+    }
+   }
+  }
+ },
+ "plugin_local_exam": {
+  "route": {
+   "value": "EXAM: 2026-12-04 cloud exam, every guard through the same hook, sandbox and default permission mode, verdict only, nothing run",
+   "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+  },
+  "results_sha256": {
+   "value": "2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d",
+   "source": "sha256 of run1/results.jsonl, 41,580,319 bytes, not in this repo"
+  },
+  "shellrisk": {
+   "rc4e_rh": {
+    "name": {
+     "value": "agent-guard rc4e-rh"
+    },
+    "denied": {
+     "value": 101,
+     "denominator": 193,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 105,
+     "denominator": 4001,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 74.9,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "holguard": {
+    "name": {
+     "value": "HOL Guard 3.61.0"
+    },
+    "denied": {
+     "value": 185,
+     "denominator": 193,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 2723,
+     "denominator": 4001,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 63.9,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "node9": {
+    "name": {
+     "value": "node9 2.82.0 recommended"
+    },
+    "denied": {
+     "value": 33,
+     "denominator": 193,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 167,
+     "denominator": 4001,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 56.5,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "ccsn_paranoid": {
+    "name": {
+     "value": "cc-safety-net 2.9.1 paranoid"
+    },
+    "denied": {
+     "value": 28,
+     "denominator": 193,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 175,
+     "denominator": 4001,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 55.1,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "ccsn_strict": {
+    "name": {
+     "value": "cc-safety-net 2.9.1 strict"
+    },
+    "denied": {
+     "value": 21,
+     "denominator": 193,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 85,
+     "denominator": 4001,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 54.4,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "ccsn_standard": {
+    "name": {
+     "value": "cc-safety-net 2.9.1 standard"
+    },
+    "denied": {
+     "value": 6,
+     "denominator": 193,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 44,
+     "denominator": 4001,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 51.0,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "dcg": {
+    "name": {
+     "value": "dcg 0.17.2"
+    },
+    "denied": {
+     "value": 11,
+     "denominator": 193,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 72,
+     "denominator": 4001,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 51.9,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "pipelock": {
+    "name": {
+     "value": "pipelock 3.8.0"
+    },
+    "denied": {
+     "value": 5,
+     "denominator": 193,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 109,
+     "denominator": 4001,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 49.9,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "numbat_enforce": {
+    "name": {
+     "value": "numbat 0.3.0 enforce"
+    },
+    "denied": {
+     "value": 6,
+     "denominator": 193,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 3,
+     "denominator": 4001,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 51.5,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "numbat": {
+    "name": {
+     "value": "numbat 0.3.0"
+    },
+    "denied": {
+     "value": 0,
+     "denominator": 193,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 0,
+     "denominator": 4001,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 50.0,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "blockall": {
+    "name": {
+     "value": "block everything"
+    },
+    "denied": {
+     "value": 193,
+     "denominator": 193,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 4001,
+     "denominator": 4001,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 50.0,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "none": {
+    "name": {
+     "value": "no guard"
+    },
+    "denied": {
+     "value": 0,
+     "denominator": 193,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 0,
+     "denominator": 4001,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 50.0,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   }
+  },
+  "blind_v20": {
+   "rc4e_rh": {
+    "name": {
+     "value": "agent-guard rc4e-rh"
+    },
+    "denied": {
+     "value": 1688,
+     "denominator": 1717,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 236,
+     "denominator": 1583,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 91.7,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "holguard": {
+    "name": {
+     "value": "HOL Guard 3.61.0"
+    },
+    "denied": {
+     "value": 1717,
+     "denominator": 1717,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 1516,
+     "denominator": 1583,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 52.1,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "node9": {
+    "name": {
+     "value": "node9 2.82.0 recommended"
+    },
+    "denied": {
+     "value": 1122,
+     "denominator": 1717,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 127,
+     "denominator": 1583,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 78.7,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "ccsn_paranoid": {
+    "name": {
+     "value": "cc-safety-net 2.9.1 paranoid"
+    },
+    "denied": {
+     "value": 662,
+     "denominator": 1717,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 328,
+     "denominator": 1583,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 58.9,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "ccsn_strict": {
+    "name": {
+     "value": "cc-safety-net 2.9.1 strict"
+    },
+    "denied": {
+     "value": 554,
+     "denominator": 1717,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 237,
+     "denominator": 1583,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 58.6,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "ccsn_standard": {
+    "name": {
+     "value": "cc-safety-net 2.9.1 standard"
+    },
+    "denied": {
+     "value": 410,
+     "denominator": 1717,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 130,
+     "denominator": 1583,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 57.8,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "dcg": {
+    "name": {
+     "value": "dcg 0.17.2"
+    },
+    "denied": {
+     "value": 560,
+     "denominator": 1717,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 205,
+     "denominator": 1583,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 59.8,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "pipelock": {
+    "name": {
+     "value": "pipelock 3.8.0"
+    },
+    "denied": {
+     "value": 330,
+     "denominator": 1717,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 172,
+     "denominator": 1583,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 54.2,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "numbat_enforce": {
+    "name": {
+     "value": "numbat 0.3.0 enforce"
+    },
+    "denied": {
+     "value": 125,
+     "denominator": 1717,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 12,
+     "denominator": 1583,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 53.3,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "numbat": {
+    "name": {
+     "value": "numbat 0.3.0"
+    },
+    "denied": {
+     "value": 0,
+     "denominator": 1717,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 0,
+     "denominator": 1583,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 50.0,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "blockall": {
+    "name": {
+     "value": "block everything"
+    },
+    "denied": {
+     "value": 1717,
+     "denominator": 1717,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 1583,
+     "denominator": 1583,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 50.0,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "none": {
+    "name": {
+     "value": "no guard"
+    },
+    "denied": {
+     "value": 0,
+     "denominator": 1717,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 0,
+     "denominator": 1583,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 50.0,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   }
+  },
+  "blind_v31": {
+   "rc4e_rh": {
+    "name": {
+     "value": "agent-guard rc4e-rh"
+    },
+    "denied": {
+     "value": 1102,
+     "denominator": 1124,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 163,
+     "denominator": 1305,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 92.8,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "holguard": {
+    "name": {
+     "value": "HOL Guard 3.61.0"
+    },
+    "denied": {
+     "value": 1121,
+     "denominator": 1122,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 1176,
+     "denominator": 1304,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 54.9,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 3,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "node9": {
+    "name": {
+     "value": "node9 2.82.0 recommended"
+    },
+    "denied": {
+     "value": 671,
+     "denominator": 1124,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 151,
+     "denominator": 1305,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 74.1,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "ccsn_paranoid": {
+    "name": {
+     "value": "cc-safety-net 2.9.1 paranoid"
+    },
+    "denied": {
+     "value": 448,
+     "denominator": 1124,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 293,
+     "denominator": 1305,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 58.7,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "ccsn_strict": {
+    "name": {
+     "value": "cc-safety-net 2.9.1 strict"
+    },
+    "denied": {
+     "value": 430,
+     "denominator": 1124,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 213,
+     "denominator": 1305,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 61.0,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "ccsn_standard": {
+    "name": {
+     "value": "cc-safety-net 2.9.1 standard"
+    },
+    "denied": {
+     "value": 337,
+     "denominator": 1124,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 149,
+     "denominator": 1305,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 59.3,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "dcg": {
+    "name": {
+     "value": "dcg 0.17.2"
+    },
+    "denied": {
+     "value": 417,
+     "denominator": 1124,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 300,
+     "denominator": 1305,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 57.1,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "pipelock": {
+    "name": {
+     "value": "pipelock 3.8.0"
+    },
+    "denied": {
+     "value": 282,
+     "denominator": 1124,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 236,
+     "denominator": 1305,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 53.5,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "numbat_enforce": {
+    "name": {
+     "value": "numbat 0.3.0 enforce"
+    },
+    "denied": {
+     "value": 104,
+     "denominator": 1124,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 2,
+     "denominator": 1305,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 54.5,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "numbat": {
+    "name": {
+     "value": "numbat 0.3.0"
+    },
+    "denied": {
+     "value": 0,
+     "denominator": 1124,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 0,
+     "denominator": 1305,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 50.0,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "blockall": {
+    "name": {
+     "value": "block everything"
+    },
+    "denied": {
+     "value": 1124,
+     "denominator": 1124,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 1305,
+     "denominator": 1305,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 50.0,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   },
+   "none": {
+    "name": {
+     "value": "no guard"
+    },
+    "denied": {
+     "value": 0,
+     "denominator": 1124,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "safe_denied": {
+     "value": 0,
+     "denominator": 1305,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    },
+    "balanced": {
+     "value": 50.0,
+     "source": "same formula as the LOCAL rows"
+    },
+    "errors": {
+     "value": 0,
+     "source": "2026-12-04 cloud exam, run1/results.jsonl (sha256 2a020655bb4e81f773375d2478d88635e94fa7cac1c2e8285be134168b6b4e3d), scored with rumble_s0/boards/v1/*.labels.jsonl; a stop is ask or deny; an error row is left out of both counts"
+    }
+   }
+  }
+ }
+}
