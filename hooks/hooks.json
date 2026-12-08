@@ -1,5 +1,5 @@
 {
-  "description": "agent-guard is a Claude Code hook that reads each Bash command before it runs and denies commands that stage everything, switch off git hooks, destroy work or delete your home folder.",
+  "description": "agent-guard is a Claude Code hook that reads each Bash command, web fetch, MCP tool call and subagent launch before it runs (and a file write, to stop an edit that switches the guard off) and denies commands that stage everything, switch off git hooks, destroy work or delete your home folder.",
   "hooks": {
     "SessionStart": [
       {
@@ -15,7 +15,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit",
+        "matcher": "^(?:Bash|Write|Edit|MultiEdit|NotebookEdit|WebFetch|Agent|Task|mcp__.*)$",
         "hooks": [
           {
             "type": "command",

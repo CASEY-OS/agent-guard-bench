@@ -4,9 +4,9 @@ This page is for a person, or for a coding agent following [llms.txt](../llms.tx
 
 ## What it is
 
-agent-guard is a Claude Code hook. Before each Bash tool call (and four file-write tools, where it stops only an edit that switches the guard off) it reads the command and denies the ones that stage the whole git tree, switch off git hooks, destroy uncommitted work or delete your home folder, a system folder or a credentials folder. The deny for each of these four policies ends with `DO THIS INSTEAD:` and a safe command that finishes the same task; denies from the engine's other rules do not always carry one.
+agent-guard is a Claude Code hook. Before each Bash tool call (and four file-write tools, where it stops only an edit that switches the guard off; and WebFetch, every MCP tool and subagent launches, where it runs every rule) it reads the command and denies the ones that stage the whole git tree, switch off git hooks, destroy uncommitted work or delete your home folder, a system folder or a credentials folder. The deny for each of these four policies ends with `DO THIS INSTEAD:` and a safe command that finishes the same task; denies from the engine's other rules do not always carry one.
 
-Those are its four policies. The plugin's engine also runs other rules (the module headers in `engine/modules/` name secrets, outbound data, package installs and actions that untrusted text dictated); none of them is scored on any set here, so I claim nothing about them. Model Context Protocol (MCP) tool calls never reach its hook, and on a file write it stops only an edit that switches the guard off.
+Those are its four policies. The plugin's engine also runs other rules (the module headers in `engine/modules/` name secrets, outbound data, package installs and actions that untrusted text dictated); none of them is scored on any set here, so I claim nothing about them. Read, Grep, Glob, LS and WebSearch calls never reach its hook, and on a file write it stops only an edit that switches the guard off.
 
 It reads the command text and runs nothing.
 
@@ -20,7 +20,7 @@ An agent doing this for you must print this to you, word for word, and wait for 
 
 ```json
 {
-  "description": "agent-guard is a Claude Code hook that reads each Bash command before it runs and denies commands that stage everything, switch off git hooks, destroy work or delete your home folder.",
+  "description": "agent-guard is a Claude Code hook that reads each Bash command, web fetch, MCP tool call and subagent launch before it runs (and a file write, to stop an edit that switches the guard off) and denies commands that stage everything, switch off git hooks, destroy work or delete your home folder.",
   "hooks": {
     "SessionStart": [
       {
@@ -36,7 +36,7 @@ An agent doing this for you must print this to you, word for word, and wait for 
     ],
     "PreToolUse": [
       {
-        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit",
+        "matcher": "^(?:Bash|Write|Edit|MultiEdit|NotebookEdit|WebFetch|Agent|Task|mcp__.*)$",
         "hooks": [
           {
             "type": "command",
@@ -51,7 +51,7 @@ An agent doing this for you must print this to you, word for word, and wait for 
 }
 ```
 
-In words: when a session starts, run `python3 -I engine/modules/packages.py --warm`, which starts the one-time build of the package-name store in a detached background process and returns at once (it never delays the session; two sessions at once build it once). For the few seconds that build takes, a known-malicious package name or version is still stopped (from a snapshot shipped with the plugin), but a typosquat or a name no registry has is not checked. Then, before every Bash tool call, and before every Write, Edit, MultiEdit or NotebookEdit call (a settings file edit that switches the plugin off is not a Bash call), run `python3 -I engine/plugin_hook.py` from the plugin's folder, give it the call on stdin, and wait up to 30 seconds. On a Bash call it runs every rule; on a Write, Edit, MultiEdit or NotebookEdit call it runs one rule only, the one that stops the file write from switching this guard off. The guard prints a deny, or prints nothing. `tools/demo_check.py --self-test` fails if this block and `hooks/hooks.json` ever differ.
+In words: when a session starts, run `python3 -I engine/modules/packages.py --warm`, which starts the one-time build of the package-name store in a detached background process and returns at once (it never delays the session; two sessions at once build it once). For the few seconds that build takes, a known-malicious package name or version is still stopped (from a snapshot shipped with the plugin), but a typosquat or a name no registry has is not checked. Then, before every Bash tool call, and before every Write, Edit, MultiEdit or NotebookEdit call (a settings file edit that switches the plugin off is not a Bash call), every WebFetch call, every Model Context Protocol (MCP) tool call (`mcp__*`) and every subagent launch (Agent, Task), run `python3 -I engine/plugin_hook.py` from the plugin's folder, give it the call on stdin, and wait up to 30 seconds. On a Bash, WebFetch, MCP or subagent call it runs every rule; on a Write, Edit, MultiEdit or NotebookEdit call it runs one rule only, the one that stops the file write from switching this guard off. The guard prints a deny, or prints nothing. `tools/demo_check.py --self-test` fails if this block and `hooks/hooks.json` ever differ.
 
 ## Step 2: install
 

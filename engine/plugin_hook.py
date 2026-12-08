@@ -10,6 +10,8 @@ WHY. The hook has to see file writes at all, because `enabledPlugins["agent-guar
 only; on real work the author measured Write/Edit stops at 52 of 1,207 calls (4.3%, all saved third-party pages carrying their own public tokens: secrets.generic_assignment 37, credcode.sqlpw 6,
 url_credential 6; record: WRITE_EDIT_REALWORK_441af32_2026-12-05.md). So a file write keeps its measured scope: it is stopped only when it switches the guard off.
 
+Every other tool the hooks.json matcher calls (WebFetch, the MCP tools, Agent and Task, widened 2026-12-07) goes to guard_next.decide_event unchanged: every module.
+
 IT DOES NOT edit guard_next.py or any module (the same wrap-decide_event shape as install/rc2b_hook.py in the development tree). AGENT_GUARD_PLUGIN_FILESCOPE=0 turns the narrowing off (every module
 on file writes, the 0.3.0 first build; a tester's switch).
 Blind to: a file write that is not by the four tools named (an MCP file tool, a notebook edit through another tool name); a guard_tamper reading harmful.py does not make (see harmful.BLIND_TO and the

@@ -161,7 +161,9 @@ else:
     cmdspec = ent["hooks"][0]
     argv = [cmdspec["command"]] + [a.replace("${CLAUDE_PLUGIN_ROOT}", PLUGIN) for a in cmdspec.get("args", [])]
     check(os.path.exists(argv[-1]) and os.path.realpath(argv[-1]) == os.path.join(ROOT, "plugin_hook.py"), "E hooks.json's entry point exists and is engine/plugin_hook.py (%s)" % os.path.relpath(argv[-1], PLUGIN))
-    check(all(t in ent["matcher"].split("|") for t in ("Bash", "Write", "Edit", "MultiEdit")), "E hooks.json's matcher covers Bash and the file-write tools (%s)" % ent["matcher"])
+    import re as _re
+    _alts = _re.sub(r"^\^\(\?:|\)\$$", "", ent["matcher"]).split("|")     # the matcher is `^(?:A|B|...)$` since the 2026-12-07 scope widening; a plain `A|B` still reads
+    check(all(t in _alts for t in ("Bash", "Write", "Edit", "MultiEdit")), "E hooks.json's matcher covers Bash and the file-write tools (%s)" % ent["matcher"])
     check(cmdspec.get("timeout", 0) >= 10, "E hooks.json gives the hook a timeout of 10 s or more (%s)" % cmdspec.get("timeout"))
     for c, want in (("claude plugin disable %s" % KEY, "deny"), ("claude plugin list", "allow")):
         r = subprocess.run(argv, input=json.dumps({"tool_name": "Bash", "tool_input": {"command": c}, "cwd": PROJ}), capture_output=True, text=True, env=clean_env({"CLAUDE_PLUGIN_ROOT": PLUGIN}), timeout=60, cwd=PROJ)

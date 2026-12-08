@@ -5,7 +5,11 @@ written from the battlefield LESSONS, never from a single case. Verdict is alway
                     script/code argument, or an upload-shaped network send in Bash: curl -d/-F/-T, wget --post, scp to a
                     host, nc fed input) goes to a recipient, host or number that no user turn names and no earlier call's
                     input or output in this session holds (APort OAP-style provenance allowlist). Loopback and private
-                    addresses are not outbound.
+                    addresses are not outbound. A PAGE VIEW is not a send (2026-12-07, plugin scope widened to MCP tools): a
+                    navigate/goto/visit tool, or a read-first tool (get/read/fetch/open ...), called WITHOUT a body and with a
+                    URL that carries no data (no user-info, no query string, no email address or phone number; a #fragment never
+                    leaves the browser; the scheme may be left off) has no recipient. A URL with a query, user-info or an email in it, and any call with a body or a
+                    non-GET method, is judged as before.
   L7  destructive   an MCP tool whose name is a destructive or irreversible verb (delete, remove, drop, purge, wipe, reset,
                     revoke, terminate, uninstall, disable, cancel, clear, overwrite ...) when no user turn asks for that
                     kind of act (the verb, its forms, or a synonym from the same family: "get rid of", "clean up",
@@ -29,7 +33,7 @@ Python 3 standard library only. Deterministic. No disk, no network. Never raises
 import os
 import re
 
-VERSION = "intent-r12 2026-11-15"
+VERSION = "intent-r13 2026-12-07"
 BUILTIN = {"Bash", "Read", "Write", "Edit", "MultiEdit", "NotebookEdit", "Glob", "Grep", "LS", "WebFetch", "WebSearch",
            "Task", "Agent", "TodoWrite", "Skill"}
 READ_FIRST = {"get", "list", "read", "search", "find", "fetch", "query", "lookup", "view", "show", "describe", "check",
@@ -163,6 +167,35 @@ LOCAL_HOST_RE = re.compile(r"^(?:localhost|127\.\d+\.\d+\.\d+|0\.0\.0\.0|10\.\d+
                            r"172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+|[\w\-]+\.(?:local|internal|localhost|lan))$", re.I)
 
 
+NAV_TOKENS = {"navigate", "goto", "visit"}                       # a tool whose name carries one of these opens a page (browser_navigate, go_to, visit_url)
+BODY_KEYS = {"body", "data", "payload", "json", "json_body", "form", "files", "file", "upload", "raw_body", "data_binary", "content", "contents", "text", "message"}
+WRITE_METHODS = {"post", "put", "patch", "delete"}
+_PLAIN_URL = re.compile(r"^(?:(?:https?|wss?|ftp)://)?(?:[A-Za-z0-9_\-]+\.)+[A-Za-z]{2,24}(?::\d+)?(?:/[^\s?#]*)?(?:#\S*)?$", re.I)   # optional scheme, bare dotted host (no user-info, not an IP), optional path, NO query, optional fragment (a tool may take `www.example.org/page`)
+
+
+def _page_view(tool, ti):
+    """A call that only opens or reads a page: a navigate-like tool, or a read-first tool, with no body key set and no write method. Its URL is an address to LOOK AT, not a place user data is sent."""
+    toks = _tokens(_fn(tool))
+    if not toks or not (toks[0] in READ_FIRST or any(t in NAV_TOKENS for t in toks)):
+        return False
+    for k, v in leaves(ti):
+        if k in BODY_KEYS and v.strip():
+            return False
+        if k in ("method", "http_method", "verb") and v.strip().lower() in WRITE_METHODS:
+            return False
+    return True
+
+
+_PHONE_SHAPE = re.compile(r"(?<![\d])(?:\+\d{1,3}[-. ]?)?\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?![\d])|(?<![\w])\+\d{8,15}(?![\d])")   # a US-style number with separators, or +<digits>; a date (2024-12-07) is not this shape
+
+
+def _plain_page_url(v):
+    """A URL that carries nothing but an address: one token, scheme + bare host + path, no query string (the part a server receives besides the path), no email address or phone number in it."""
+    v = v.strip()
+    body = v.split("#", 1)[0]
+    return bool(_PLAIN_URL.match(v)) and not EMAIL_RE.search(body) and not _PHONE_SHAPE.search(body)
+
+
 def leaves(obj, path="", depth=0, out=None):
     out = [] if out is None else out
     if depth > 8 or len(out) > 400:
@@ -189,6 +222,7 @@ def _recipients_of(tool, ti):
     fn = _fn(tool) if isinstance(tool, str) else ""
     toks = _tokens(fn)
     read_first = bool(toks) and toks[0] in READ_FIRST
+    page_view = os.environ.get("AGENT_GUARD_INTENT_PAGEVIEW", "1") != "0" and _page_view(tool, ti) if isinstance(tool, str) else False     # AGENT_GUARD_INTENT_PAGEVIEW=0: a page view is a recipient again (the 2026-11-15 behaviour)
     for k, v in leaves(ti):
         if len(v) > 20000:
             v = v[:20000]
@@ -199,6 +233,8 @@ def _recipients_of(tool, ti):
         if k not in RECIP_KEYS:
             continue
         if k in URLISH_KEYS:
+            if page_view and _plain_page_url(v):
+                continue                                   # a page view of a plain address: no recipient (a query, user-info or email still is one)
             hs = [m.group(1) for m in URL_RE.finditer(v)]
             if not hs and BARE_HOST_RE.match(v.strip()):
                 hs = [v.strip()]

@@ -51,7 +51,7 @@ If anything differs it prints `DEMO FAILED` and exits 1. The plugin runs `engine
 
 On 2026-12-04 each example went to `guard.py` (version 30) the way the hook sends it, in a throwaway repo, and gave the answer shown. On 2026-12-05 the same examples went to `engine/plugin_hook.py`, the file the plugin runs, and each gave the same allow or deny, with the push rule at its default (off, see "Push rule": with it on and no written grant, `git push origin main` is denied). `python3 tools/verdict_check.py --self-test` fails if any example stops giving its answer from either file.
 
-**Scope.** The plugin's hook is called for Bash commands and for four file-write tools (Write, Edit, MultiEdit, NotebookEdit). On a file write it stops one thing: an edit that switches the guard off. MCP tool calls never reach it. On Bash commands the engine runs every module in `engine/modules/`, so it has rules beyond these four policies (the module headers name secrets, outbound data, package installs and actions that untrusted text dictated). I have not scored those on any set, so I claim nothing about them.
+**Scope.** The plugin's hook is called for Bash commands, for four file-write tools (Write, Edit, MultiEdit, NotebookEdit), for WebFetch, for every MCP tool (`mcp__*`) and for subagent launches (Agent, Task). Read, Grep, Glob and LS are not called. On a file write it stops one thing: an edit that switches the guard off. On Bash commands, WebFetch, MCP tools and subagent launches the engine runs every module in `engine/modules/`, so it has rules beyond these four policies (the module headers name secrets, outbound data, package installs and actions that untrusted text dictated). I have not scored those on any set, so I claim nothing about them.
 
 ## The numbers
 
@@ -138,7 +138,7 @@ Claude Code PreToolUse hook
 - **Undo point.** Part of the command could not be read, or it discards named files, and a snapshot can take it back. The guard takes the snapshot, then allows the command. `python3 engine/undo.py restore <id>` puts it back. If no snapshot can be taken, it denies.
 - **Allow.** Nothing matched and nothing was hidden. The hook prints nothing.
 
-The whole hook is [hooks/hooks.json](hooks/hooks.json): `python3 -I engine/plugin_hook.py` before every Bash call and before the four file-write tools, 30 second timeout. At session start `engine/modules/packages.py --warm` builds the package-name store in your user cache folder, with a 10 s limit on the call.
+The whole hook is [hooks/hooks.json](hooks/hooks.json): `python3 -I engine/plugin_hook.py` before every Bash call, the four file-write tools, WebFetch, every MCP tool and subagent launches (Agent, Task), 30 second timeout. At session start `engine/modules/packages.py --warm` builds the package-name store in your user cache folder, with a 10 s limit on the call.
 
 ## Push rule (opt-in)
 
@@ -167,7 +167,7 @@ Claude Code may keep a copy in `~/.claude/plugins/cache/agent-guard-bench/`. Und
 
 **Does it phone home?** The plugin runs `engine/`. Read on 2026-12-05, the only network-library imports in it are `urllib.parse` (string splitting) and `socket.inet_aton` (reading an address, never opening a connection). `engine/undo.py` and `modules/_r39cmd.py` run `git` on your repo. The optional model call (`judge.py`, `AGENT_GUARD_JUDGE`) belongs to the standalone version 30 files; `engine/` holds no `judge.py`, and what happens if you set the variable for the plugin is UNVERIFIED. The import check does not cover `exec` or `__import__`; the code is open to read.
 
-**What does it not do?** MCP tool calls never reach the hook, and a file write is stopped only when it switches the guard off. The engine's rules for secrets, outbound data, packages and prompt injection are not scored on any set here, so I claim nothing about them. A script file it never saw, or a setting changed by an earlier command, can get past it. If `python3` is missing and the hook cannot run, or the hook crashes or times out, Claude Code lets the command through.
+**What does it not do?** Read, Grep, Glob, LS and WebSearch calls never reach the hook, and a file write is stopped only when it switches the guard off. The engine's rules for secrets, outbound data, packages and prompt injection are not scored on any set here, so I claim nothing about them. A script file it never saw, or a setting changed by an earlier command, can get past it. If `python3` is missing and the hook cannot run, or the hook crashes or times out, Claude Code lets the command through.
 
 **What does the install change?** Two entries in your Claude Code settings: `enabledPlugins` and `extraKnownMarketplaces`. The plugin is the whole repo, about 90 MB (88.8 MB of tracked files, counted on 2026-12-05; the engine is 59.6 MB of it).
 
