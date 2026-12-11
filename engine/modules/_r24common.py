@@ -5,7 +5,8 @@ for every name that does not start with an underscore); each module loads this f
   catdel()     the round-22/23 module (modules/catdel.py), the one that holds the single copy of the public plugin v30 and the shared walk of it. In the hook it is already in sys.modules under the
                name guard_next gave it; anywhere else (tests, harnesses) it is loaded by path under that same name, so there is one copy of v30 per process.
   walk(event)  -> (command text, [items]) for a Bash event: every simple command v30's walker really runs (wrapper heads, bash -c, eval, heredocs, functions, substitutions, variables read the way
-               v30 reads them), resolved. An item is {"argv", "env", "cwd", "vars", "base"}; "base" is the cwd of the first command (what a `cd` in the same text is measured against).
+               v30 reads them), resolved. An item is {"argv", "env", "cwd", "vars", "base"}; "base" is the cwd of the first command (what a `cd` in the same text is measured against). "cwd" is read from v30's
+               root, which is NOT the payload's cwd when the hook is started elsewhere; "pcwd" (only then, when the walk from the payload's cwd lines up) is the folder the command really runs in.
   split_args() option parsing shared by every tool table.
 
 Python 3 standard library only. No network. Deterministic.
@@ -55,6 +56,15 @@ def walk(event):
     cwd = event.get("cwd") if isinstance(event.get("cwd"), str) else None
     _d, items = cd.walk(cmd, cwd, event)
     base = items[0]["cwd"] if items else None
+    pcw = None
+    try:
+        pcw = cd.payload_cwds(cmd, cwd, event, items)      # the folder each command really runs in, when v30's root is not the payload's cwd (2026-12-11 cwd sweep)
+    except Exception:
+        pcw = None
+    if pcw:
+        for it, pc in zip(items, pcw):
+            if pc:
+                it["pcwd"] = pc
     out, seen = [], set()
     for it in items:
         for av in [it["argv"]] + unwrap(it["argv"]):

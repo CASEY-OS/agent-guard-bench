@@ -460,6 +460,9 @@ def _item_cwd(it, event):
     """v30's walker measures cwd from the process cwd; the hook's process cwd is the session cwd, a harness's may not be. Re-base the item's cwd on the event's cwd."""
     ecwd = event.get("cwd") if isinstance(event.get("cwd"), str) and event.get("cwd").startswith("/") else None
     c, base = it.get("cwd"), it.get("base")
+    pcw = it.get("pcwd")
+    if ecwd and isinstance(pcw, str) and pcw.startswith("/"):
+        return pcw          # the folder the command really runs in, from the walk from the payload's cwd (catdel.payload_cwds); the re-basing below assumed v30 starts in the hook process's cwd, which is not so when CLAUDE_PROJECT_DIR is set (2026-12-11 cwd sweep)
     if not ecwd or not isinstance(c, str):
         return c if isinstance(c, str) else ecwd
     pc = os.getcwd()

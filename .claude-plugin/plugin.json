@@ -1,6 +1,6 @@
 {
   "name": "agent-guard",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "agent-guard is a Claude Code hook that reads each Bash command before Claude Code runs it and denies commands that stage everything, switch off git hooks, destroy work or delete your home folder, with a safe command to run instead. It takes an undo point (a snapshot of your repo) before it allows a risky command. Pushing without a written grant is opt-in (AGENT_GUARD_PUSH_GRANT=1).",
   "author": {
     "name": "Casey Rose",

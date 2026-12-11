@@ -166,6 +166,92 @@ def walk(cmd, cwd=None, token=None):
     return _WALKED["val"]
 
 
+def _payload_root(event):
+    """-> the payload's cwd (a real path) when v30 walks the command from somewhere ELSE, else None. v30 starts every simple command in its root (AGENT_GUARD_ROOT, else CLAUDE_PROJECT_DIR, else the hook
+    process's cwd) and ignores the payload's `cwd` (see Blind to above), so a relative operand (`rm -rf .ssh`, `rm *`, `ls . | xargs rm -rf`) is read in the wrong folder whenever the two differ: the hook was
+    started from a harness's folder, or the session works in a folder outside or beside the project. Claude Code runs the command in the payload's cwd. 2026-12-11 cwd sweep: with the payload's cwd
+    the home folder and the hook started in the project, `rm -rf .ssh` was ALLOWED where `rm -rf ~/.ssh` is a deny. AGENT_GUARD_CATDEL_PAYLOADROOT=0 turns the second reading off."""
+    try:
+        if os.environ.get("AGENT_GUARD_CATDEL_PAYLOADROOT", "1") == "0":
+            return None
+        pc = event.get("cwd")
+        if not (isinstance(pc, str) and pc.startswith("/") and os.path.isdir(pc)):
+            return None
+        root = os.environ.get("AGENT_GUARD_ROOT") or os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
+        pr = os.path.realpath(pc)
+        return pr if os.path.realpath(root) != pr else None
+    except Exception:
+        return None
+
+
+_PWALKED = {"tok": None, "key": None, "val": None}
+
+
+def _payload_walk(cmd, cwd, proot, token=None):
+    """-> (v30's answer, items) for the same text walked FROM the payload's cwd (v30's root pinned to it for this one call). It only ADDS: the caller keeps the answer of the first walk and uses this one's
+    denies for the catastrophic-delete and data-loss (a delete of a worktree, of a repository's history) rules, and its items' cwds as `pcwd` (payload_cwds). The one-slot walk cache is put back, so every other module still gets the first walk; this
+    walk has its own one-slot cache, per hook event, so it runs once per call however many modules ask."""
+    key = (cmd, cwd, proot, _syskids_on(), _ext_on(), os.environ.get("HOME"), os.environ.get("CLAUDE_PROJECT_DIR"), os.getcwd())
+    if token is not None and _PWALKED["tok"] is token and _PWALKED["key"] == key:
+        return _PWALKED["val"]
+    saved = dict(_WALKED)
+    old = os.environ.get("AGENT_GUARD_ROOT")
+    os.environ["AGENT_GUARD_ROOT"] = proot
+    try:
+        val = walk(cmd, cwd, None)
+    finally:
+        if old is None:
+            os.environ.pop("AGENT_GUARD_ROOT", None)
+        else:
+            os.environ["AGENT_GUARD_ROOT"] = old
+        _WALKED.update(saved)
+    _PWALKED["tok"], _PWALKED["key"], _PWALKED["val"] = token, key, val
+    return val
+
+
+def payload_cwds(cmd, cwd, event, items):
+    """-> a list, one entry per item of the first walk: the folder that command really runs in (the cwd of the same command in the walk from the payload's cwd), or None where the two walks do not line up
+    (or the walks agree, or the switch is off). For the modules that judge a relative operand by the folder it is read in (r34ops credfile, the rival home-folder rule). Never raises."""
+    try:
+        proot = _payload_root(event)
+        if proot is None or not items:
+            return None
+        _d2, items2 = _payload_walk(cmd, cwd, proot, event)
+        out = []
+        for i, it in enumerate(items):
+            j = items2[i] if i < len(items2) else None
+            ok = j is not None and j.get("argv") == it.get("argv") and isinstance(j.get("cwd"), str)
+            out.append(j["cwd"] if ok else None)
+        return out
+    except Exception:
+        return None
+
+
+def _payload_deny(m, cmd, cwd, event):
+    """-> the deny the walk from the payload's cwd adds, else None. Kept: v30's `catastrophic_delete` and `data_loss_guard` (the delete shapes: C-worktree-rm, C-find-gitdir, ...); nothing else (a stage, a hook or a
+    force-push reading is the same from any folder, and the first walk's answer for it stands). Never raises."""
+    try:
+        proot = _payload_root(event)
+        if proot is None:
+            return None
+        d2, _i2 = _payload_walk(cmd, cwd, proot, event)
+        if d2.get("verdict") != "deny":
+            return None
+        why = str(d2.get("reason") or "")
+        word = re.match(r"\s*([A-Za-z_]+)", why)
+        word = word.group(1) if word else ""
+        shape = str(d2.get("shape") or "")
+        if word != "catastrophic_delete" and word != "data_loss_guard":
+            return None
+        if word == "data_loss_guard" and event.get("r22_view") == "derived":
+            return None                       # the named A, B and C answers are kept for the call's own text only (see check())
+        if event.get("r22_view") == "derived" and "cannot read" in why.split(" DO THIS INSTEAD", 1)[0] and not _derived_unres_on():
+            return None
+        return {"decision": "deny", "rule": "catdel." + (shape or word), "reason": why}
+    except Exception:
+        return None
+
+
 def _abc_on():
     """Round 23: keep v30's named A, B and C denies. AGENT_GUARD_R23=0 is round 22's answer."""
     return os.environ.get("AGENT_GUARD_R23", "1") != "0"
@@ -584,6 +670,9 @@ def check(event, history=None):
     cwd = event.get("cwd") if isinstance(event.get("cwd"), str) else None
     d, _items = walk(cmd, cwd, event)         # round 24: the same decide_full call as before, now also collecting the commands it judged (walk sets v30's _V29_SYS_CHILDREN switch)
     if d.get("verdict") != "deny":
+        r2 = _payload_deny(m, cmd, cwd, event)       # 2026-12-11: the same text walked from the payload's cwd, when v30's own root is somewhere else (only adds a deny)
+        if r2 is not None:
+            return r2
         if event.get("r22_view") != "derived":
             try:
                 return _plugin_extras(m, cmd, cwd, _items, event)

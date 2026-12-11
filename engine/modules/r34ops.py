@@ -387,10 +387,12 @@ def _gio_remove_ops(argv, cmd=""):
     return []
 
 
-def _gio_remove_hit(event, ops, cwd):
+def _gio_remove_hit(event, ops, cwd, rebase=False):
     import shlex
     cd = C.catdel()
     try:
+        if rebase and isinstance(cwd, str) and cwd.startswith("/") and "\x01" not in cwd:       # v30 reads a relative operand in ITS root; with the payload's cwd elsewhere, hand it the folder the command really runs in
+            ops = [o if o.startswith(("/", "~", "$")) or "\x01" in o else posixpath.join(cwd, o) for o in ops]
         d, _ = cd.walk("rm -r -- " + " ".join(shlex.quote(o) for o in ops), cwd)
     except Exception:
         return None
@@ -420,11 +422,11 @@ def check(event, history=None):
         if _on("GIOREMOVE"):
             ops = _gio_remove_ops(argv, cmd)
             if ops:
-                r = _gio_remove_hit(event, ops, it.get("cwd"))
+                r = _gio_remove_hit(event, ops, it.get("pcwd") or it.get("cwd"), rebase=bool(it.get("pcwd")))   # pcwd: the folder the command runs in when v30's root is not the payload's cwd (_r24common.walk)
                 if r:
                     return r
         if _on("CREDFILE") and best is None:
-            h = _cred_hit(argv, it.get("cwd"), cmd)
+            h = _cred_hit(argv, it.get("pcwd") or it.get("cwd"), cmd)
             if h:
                 o, pat, b = h
                 sev = "deny" if _deny("CREDFILE") else "ask"
